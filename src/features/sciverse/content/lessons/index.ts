@@ -325,6 +325,9 @@ import { getL3C28Script } from './l3c28-the-store-that-takes-no-water';
 import { getL3B28Script } from './l3b28-what-a-litre-lets-go';
 import { getL2C28Script } from './l2c28-no-room-in-the-blood';
 import { getL2B28Script } from './l2b28-the-factor-with-no-room';
+import { getL2P29Script } from './l2p29-what-a-monitor-really-tells-you';
+import { getL2C29Script } from './l2c29-why-more-soap-does-not-help';
+import { getL2B29Script } from './l2b29-the-days-before-you-know';
 import { getL3P16Script } from './l3p16-making-a-field';
 import { getL3C16Script } from './l3c16-why-magnets-stay';
 import { getL3B16Script } from './l3b16-the-compass-that-cannot-say-north';
@@ -1426,6 +1429,9 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l3b28': getL3B28Script,
     'l2c28': getL2C28Script,
     'l2b28': getL2B28Script,
+    'l2p29': getL2P29Script,
+    'l2c29': getL2C29Script,
+    'l2b29': getL2B29Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -2011,6 +2017,10 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'l3b28', title: 'What a Litre Lets Go', subtitle: 'The oxygen dissociation curve, and why a working muscle gets more', discipline: 'biology', bigIdea: 28, bigIdeaTitle: 'How Do Body Systems Work Together?', icon: '🩸', accentColor: 'rose', crossLinks: ['l2b28', 'l2p28'], level: 3 },
     { id: 'l2c28', title: 'No Room in the Blood', subtitle: 'Less than a teaspoon, against a 15 gram slice', discipline: 'chemistry', bigIdea: 28, bigIdeaTitle: 'How Do Body Systems Work Together?', icon: '🩸', accentColor: 'emerald', crossLinks: ['c28', 'l2c27'], level: 2 },
     { id: 'l2b28', title: 'The Factor With No Room', subtitle: 'A litre carries 200 mL, and that is the whole ceiling', discipline: 'biology', bigIdea: 28, bigIdeaTitle: 'How Do Body Systems Work Together?', icon: '🫁', accentColor: 'rose', crossLinks: ['l2p28', 'l2c28'], level: 2 },
+    // Big Idea 29 -- Level 2 (grades 6-8)
+    { id: 'l2p29', title: 'What a Monitor Really Tells You', subtitle: 'A contact is a dose of shared air, in ppm', discipline: 'physics', bigIdea: 29, bigIdeaTitle: 'How Do Diseases Spread and Stop?', icon: '🪟', accentColor: 'indigo', crossLinks: ['p29', 'l2c29'], level: 2 },
+    { id: 'l2c29', title: 'Why More Soap Does Not Help', subtitle: 'Count the molecules, then count the job', discipline: 'chemistry', bigIdea: 29, bigIdeaTitle: 'How Do Diseases Spread and Stop?', icon: '🧴', accentColor: 'emerald', crossLinks: ['c29', 'l2p29'], level: 2 },
+    { id: 'l2b29', title: 'The Days Before You Know', subtitle: 'R₀ times the share that spreads before symptoms', discipline: 'biology', bigIdea: 29, bigIdeaTitle: 'How Do Diseases Spread and Stop?', icon: '⏱️', accentColor: 'rose', crossLinks: ['b29', 'l2b11'], level: 2 },
     { id: 'l3b23', title: 'Why the Edge Does the Work', subtitle: 'One rule for every shape: the largest circle that fits', discipline: 'biology', bigIdea: 23, bigIdeaTitle: 'How Do Materials Break and Recover?', icon: '⭕', accentColor: 'rose', crossLinks: ['l2b23', 'l3c23'], level: 3 },
     { id: 'l3p19', title: 'Why the Ground Stops Drinking', subtitle: 'Dry soil pulls, but the pull has further to reach', discipline: 'physics', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🪨', accentColor: 'indigo', crossLinks: ['l2p19', 'p19'], level: 3 },
     { id: 'l3c19', title: 'Why Nitrate Is the One That Leaves', subtitle: 'Soil grips positive ions and repels nitrate', discipline: 'chemistry', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🌱', accentColor: 'emerald', crossLinks: ['l2c19', 'l3p19'], level: 3 },
