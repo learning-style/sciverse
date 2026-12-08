@@ -59,6 +59,17 @@ def prose(path):
 # explained where they are used. Matched through inflections by ordinary().
 ORDINARY_STEMS = set("""
 remark remarks remarkable
+# Everyday words Big Idea 29 turned up, all of them words a grades 9-12 reader has had
+# for years. The hyphenated ones only needed their longer half: compound_ordinary()
+# clears a part under five letters for free, so 'near-useless' wanted 'useless' and
+# 'straight-sided' wanted both halves. New everyday words belong HERE and not in
+# ORDINARY, which inflection and compound matching never consult.
+background backgrounds identical improve improves improved improvement improvements
+neighbour neighbours neighbouring neighbor neighbors neighboring laboratory laboratories
+almost clean cleans cleaner useless straight sided bloodstream
+seventeenth eighteenth nineteenth twentieth thirtieth fortieth fiftieth
+fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth
+fourteenth fifteenth sixteenth
 # 'ocean' is 5 letters, so compound_ordinary()'s len <= 4 shortcut does not reach it
 # and 'open-ocean' -- 10 characters -- reported as a hard word. It had been passing
 # only because a DEFINING verb happened to sit inside the 140 characters after it,
@@ -343,6 +354,19 @@ def selftest():
         'open-ocean reported: ' + repr(hard_words('Perch and cod are open-ocean fish.'))
     # ...and widening it must not clear a compound whose halves are not everyday.
     assert not compound_ordinary('enteric-coated'), 'the compound rule went too wide'
+
+    # Big Idea 29's crop: everyday words the matcher did not know, including three
+    # hyphenated compounds whose longer half was the only thing missing.
+    ordinary_now = ('A straight-sided cone, a near-useless rule, almost-clean hands, '
+                    'the background reading, an improvement, identically placed, '
+                    'the neighbouring cells, a laboratory, the bloodstream, '
+                    'and the seventeenth of them.')
+    assert not hard_words(ordinary_now), \
+        'everyday words still reported: ' + repr(hard_words(ordinary_now))
+    # ...and the same additions must not quiet the technical words beside them.
+    for jargon in ('The inflammation was severe.', 'It shows containability.',
+                   'A colligative property appeared.'):
+        assert hard_words(jargon), 'the word list went too wide: ' + jargon
 
     print('selftest ok')
     return 0
