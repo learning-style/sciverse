@@ -1132,7 +1132,14 @@ def main():
     print(str(len(tiny)) + ' string(s) cannot reach 11px at a ' + str(PANEL)
           + 'px panel, in ' + str(len({t[0] for t in tiny})) + ' lab(s)'
           + ' -- a backlog; this number should only ever go down')
-    return 1 if total or mism or ends else 0
+    # L2C30 shipped with haloed text that this checker had already caught: the run was
+    # piped through `tail -5`, which cut the count line off above the standing backlogs.
+    # So the verdict is repeated LAST, where any truncation still shows it.
+    bad = total + len(mism) + len(ends)
+    print()
+    print('RESULT: ' + ('FAIL -- ' + str(bad) + ' problem(s) to fix'
+                        if bad else 'clean, 0 problem(s)'))
+    return 1 if bad else 0
 
 
 if __name__ == '__main__':

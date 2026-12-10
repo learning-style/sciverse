@@ -16,7 +16,12 @@ interface Props {
 // silent failure the lesson is about.
 const PILL = '#065f46';
 const OPEN = '#f59e0b';
-const ACID = '#fb7185';
+const ACID = '#fb7185';     // the acidic stretch, as a fill
+// Words need a DARK shade of the same hue. outlineText haloes anything brighter
+// than 0.6 in near-black, and ACID sits at 0.614 -- bright enough to be haloed and
+// too dark to show through it, so the glyphs came out hollow. A reader sent a
+// screenshot of exactly that. Same colour family, readable weight.
+const ACID_INK = '#9f1239';
 const NEUTRAL = '#6ee7b7';
 const INK = '#1f2937';
 const LINE = '#1f2937';
@@ -127,7 +132,7 @@ export const L2C30SwitchLab = ({ state, onStateChange }: Props) => {
                 : inStomach ? 'it opens in the stomach'
                     : 'it opens past the stomach',
                 safeRight / 2, rowY(0), 'bold 11px monospace',
-                never || inStomach ? ACID : PILL, 'center', safeRight - 24);
+                never || inStomach ? ACID_INK : PILL, 'center', safeRight - 24);
         }
 
         outlineText(ctx, 'stomach pH ' + stomach.toFixed(1) + ', needs ' + release.toFixed(1),
@@ -136,7 +141,7 @@ export const L2C30SwitchLab = ({ state, onStateChange }: Props) => {
             : inStomach ? 'the stomach is high enough'
                 : 'the stomach is too acid',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace',
-            never || inStomach ? ACID : PILL, 'center', safeRight - 30);
+            never || inStomach ? ACID_INK : PILL, 'center', safeRight - 30);
 
         fitText(ctx, never ? 'Never opens' : inStomach ? 'Opens in the stomach'
             : 'Opens in the intestine', safeRight / 2, 94, safeRight - 24, 16);

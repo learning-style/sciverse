@@ -1194,6 +1194,26 @@ quote and never consumed it, so the next pass reopened on that quote and ran to 
 of the file. Its `--selftest` now pins a `toFixed` label, a ternary label, a bare
 variable, a wordless number, and a comma inside a string.
 
+**A checker whose output you truncate is not read.** L2C30 shipped with rose `#fb7185`
+text -- brightness **0.614**, inside the haloed band -- and a reader sent a screenshot of
+the hollow glyphs. `check-visual.py` **had already caught it**: the per-lab list named the
+colour, the brightness and the string. The final run before committing was piped through
+`tail -5`, which showed the two standing backlogs and cut off the line above them. The
+count went **16 to 17** and nobody looked.
+
+So the rule that mattered was not about colour at all. CLAUDE.md already says a checker
+that is not in the list is not run; the corollary is that **a checker read through `tail`
+is not run either**, because its verdict sits in the middle of the output with the
+standing counts printed after it. `check-visual.py` now repeats the verdict as its **last**
+line -- `RESULT: clean` or `RESULT: FAIL -- n problem(s) to fix` -- so a truncated read
+still shows it. Prefer `| tail -3` over `| tail -1` when reading any of the others, and
+never pipe a checker through `head`.
+
+The colour fix is the one CLAUDE.md already prescribes: **the pale shade stays for the
+drawing and the words get a dark shade of the same hue.** `ACID = '#fb7185'` still fills
+the acidic stretch of gut, where pale is right, and `ACID_INK = '#9f1239'` (brightness
+**0.253**) paints the words.
+
 **A mid-tone is unreadable as text, and the halo that was meant to help is what
 destroys it.** A reader sent a screenshot of L3B11 in which two lines were hollow
 outlines rather than letters, and the font was not the problem -- the same monospace
