@@ -331,6 +331,9 @@ import { getL2B29Script } from './l2b29-the-days-before-you-know';
 import { getL3P29Script } from './l3p29-how-far-the-jet-still-matters';
 import { getL3C29Script } from './l3c29-the-twenty-seconds';
 import { getL3B29Script } from './l3b29-the-curve-behind-the-share';
+import { getL2P30Script } from './l2p30-what-arrives-is-not-what-you-swallowed';
+import { getL2C30Script } from './l2c30-a-coating-that-knows-where-it-is';
+import { getL2B30Script } from './l2b30-the-wrong-lock-fits-too';
 import { getL3P16Script } from './l3p16-making-a-field';
 import { getL3C16Script } from './l3c16-why-magnets-stay';
 import { getL3B16Script } from './l3b16-the-compass-that-cannot-say-north';
@@ -1438,6 +1441,9 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l3p29': getL3P29Script,
     'l3c29': getL3C29Script,
     'l3b29': getL3B29Script,
+    'l2p30': getL2P30Script,
+    'l2c30': getL2C30Script,
+    'l2b30': getL2B30Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -2031,6 +2037,10 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'l3p29', title: 'How Far the Jet Still Matters', subtitle: 'A breath is a widening cone, so its share falls as 1/d²', discipline: 'physics', bigIdea: 29, bigIdeaTitle: 'How Do Diseases Spread and Stop?', icon: '💨', accentColor: 'indigo', crossLinks: ['l2p29', 'l2p12'], level: 3 },
     { id: 'l3c29', title: 'The Twenty Seconds', subtitle: 'First order in germs, so a share goes every second', discipline: 'chemistry', bigIdea: 29, bigIdeaTitle: 'How Do Diseases Spread and Stop?', icon: '⏲️', accentColor: 'emerald', crossLinks: ['l2c29', 'l3p29'], level: 3 },
     { id: 'l3b29', title: 'The Curve Behind the Share', subtitle: 'Viral load, a threshold, and the share as an area', discipline: 'biology', bigIdea: 29, bigIdeaTitle: 'How Do Diseases Spread and Stop?', icon: '📈', accentColor: 'rose', crossLinks: ['l2b29', 'l3b11'], level: 3 },
+    // Big Idea 30 -- Level 2 (grades 6-8)
+    { id: 'l2p30', title: 'What Arrives Is Not What You Swallowed', subtitle: 'Dose times the gut share times the liver share', discipline: 'physics', bigIdea: 30, bigIdeaTitle: 'How Do Medicines Reach the Right Place?', icon: '💊', accentColor: 'indigo', crossLinks: ['p30', 'l2c30'], level: 2 },
+    { id: 'l2c30', title: 'A Coating That Knows Where It Is', subtitle: 'A pH switch, because the body keeps bad time', discipline: 'chemistry', bigIdea: 30, bigIdeaTitle: 'How Do Medicines Reach the Right Place?', icon: '🧪', accentColor: 'emerald', crossLinks: ['c30', 'l2p30'], level: 2 },
+    { id: 'l2b30', title: 'The Wrong Lock Fits Too', subtitle: 'Selectivity, and the route that multiplies it', discipline: 'biology', bigIdea: 30, bigIdeaTitle: 'How Do Medicines Reach the Right Place?', icon: '🔑', accentColor: 'rose', crossLinks: ['b30', 'l2b11'], level: 2 },
     { id: 'l3b23', title: 'Why the Edge Does the Work', subtitle: 'One rule for every shape: the largest circle that fits', discipline: 'biology', bigIdea: 23, bigIdeaTitle: 'How Do Materials Break and Recover?', icon: '⭕', accentColor: 'rose', crossLinks: ['l2b23', 'l3c23'], level: 3 },
     { id: 'l3p19', title: 'Why the Ground Stops Drinking', subtitle: 'Dry soil pulls, but the pull has further to reach', discipline: 'physics', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🪨', accentColor: 'indigo', crossLinks: ['l2p19', 'p19'], level: 3 },
     { id: 'l3c19', title: 'Why Nitrate Is the One That Leaves', subtitle: 'Soil grips positive ions and repels nitrate', discipline: 'chemistry', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🌱', accentColor: 'emerald', crossLinks: ['l2c19', 'l3p19'], level: 3 },

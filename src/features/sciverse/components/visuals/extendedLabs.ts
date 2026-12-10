@@ -227,6 +227,9 @@ import { L2B29ClockLab } from './L2B29ClockLab';
 import { L3P29JetLab } from './L3P29JetLab';
 import { L3C29DecadeLab } from './L3C29DecadeLab';
 import { L3B29CurveLab } from './L3B29CurveLab';
+import { L2P30TollLab } from './L2P30TollLab';
+import { L2C30SwitchLab } from './L2C30SwitchLab';
+import { L2B30LockLab } from './L2B30LockLab';
 import { L2C17SteelLab } from './L2C17SteelLab';
 import { L2B17HollowLab } from './L2B17HollowLab';
 import { L3P17BucklingLab } from './L3P17BucklingLab';
@@ -470,6 +473,9 @@ export const EXTENDED_LAB_COMPONENTS: Record<string, ComponentType<LabProps>> = 
     l3p29: L3P29JetLab,
     l3c29: L3C29DecadeLab,
     l3b29: L3B29CurveLab,
+    l2p30: L2P30TollLab,
+    l2c30: L2C30SwitchLab,
+    l2b30: L2B30LockLab,
     l2c17: L2C17SteelLab,
     l2b17: L2B17HollowLab,
     l3p17: L3P17BucklingLab,
