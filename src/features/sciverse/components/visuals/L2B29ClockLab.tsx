@@ -10,6 +10,12 @@ interface Props {
 // happens before anybody knows; the dark part is what isolation removes, so it is drawn
 // struck through. Underneath, what survives is laid against a marked line at 1.
 //
+// A reader asked what R nought actually is, having met it only as a dial. So the top band
+// now DRAWS it: one ill figure on the left, an arrow, and the people that one case
+// infects -- whole figures for the whole part and a small one for the fraction, because
+// a fraction is exactly what an average of people means. Nothing has to be read to see
+// that 3.0 is three people, or that 1.0 is one.
+//
 // The comparison is the whole lesson, so it is built into the geometry: the surviving
 // bar and the threshold line are drawn on one scale from one total, so 'above 1' is
 // something the eye settles before any text is read. The colour follows the arithmetic
@@ -21,6 +27,8 @@ const ALARM = '#b91c1c';
 const INK = '#1f2937';
 const LINE = '#1f2937';
 const HOLD = '#b45309';
+const CASE = '#9f1239';     // the one ill person R nought counts from
+const CAUGHT = '#fb7185';   // the people that one case infects
 
 const shareOf = (dial: number): number => Math.max(0, Math.min(60, Math.round(dial / 5) * 5));
 const r0Of = (dial: number): number => Math.max(10, Math.min(60, Math.round(dial / 5) * 5)) / 10;
@@ -51,9 +59,55 @@ export const L2B29ClockLab = ({ state, onStateChange }: Props) => {
         const artH = Math.max(12, band - fit * LBL - 4);
         const artBase = artTop + 2 + artH;
 
-        // ---- the top half: one case's spreading, split by the day symptoms begin
-        const topH = Math.max(6, artH * 0.42);
-        const topY = artTop + 2;
+        // The R nought band is the explanation, so it is the LAST thing dropped: only a
+        // stage too short to hold a figure loses it, and the dial's own label still
+        // defines R nought there.
+        const r0H = artH >= 108 ? Math.max(14, artH * 0.2) : 0;
+        if (r0H > 0) {
+            const cy = artTop + 2 + r0H / 2;
+            const fr = Math.max(3, Math.min(r0H * 0.3, 9));
+            const sickX = left + fr + 2;
+            // the one ill case
+            ctx.fillStyle = CASE;
+            ctx.beginPath();
+            ctx.arc(sickX, cy, fr, 0, Math.PI * 2);
+            ctx.fill();
+            // an arrow across to the people it infects
+            const fanL = sickX + fr + Math.max(10, fullW * 0.06);
+            ctx.strokeStyle = CASE;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(sickX + fr + 3, cy);
+            ctx.lineTo(fanL - 4, cy);
+            ctx.lineTo(fanL - 9, cy - 3.5);
+            ctx.moveTo(fanL - 4, cy);
+            ctx.lineTo(fanL - 9, cy + 3.5);
+            ctx.stroke();
+            // one figure per whole case, and a small one for the fraction
+            const whole = Math.floor(r0 + 1e-9);
+            const frac = r0 - whole;
+            const slot = Math.max(fr * 2.3, Math.min((left + fullW - fanL - 4) / 6, fr * 3.4));
+            for (let k = 0; k < whole; k++) {
+                ctx.fillStyle = CAUGHT;
+                ctx.beginPath();
+                ctx.arc(fanL + fr + k * slot, cy, fr, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            if (frac > 0.01) {
+                ctx.fillStyle = CAUGHT;
+                ctx.globalAlpha = 0.55;
+                ctx.beginPath();
+                ctx.arc(fanL + fr + whole * slot, cy, Math.max(2, fr * frac), 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+            outlineText(ctx, 'one case infects ' + r0.toFixed(1), left + 2, cy + r0H / 2 + 1,
+                'bold 11px monospace', INK, 'left', fullW - 6);
+        }
+
+        // ---- the middle: one case's spreading, split by the day symptoms begin
+        const topH = Math.max(6, (artH - r0H) * 0.46);
+        const topY = artTop + 2 + r0H;
         const splitX = left + fullW * pct / 100;
         ctx.fillStyle = BEFORE;
         ctx.fillRect(left, topY, Math.max(0, splitX - left), topH);
@@ -80,7 +134,8 @@ export const L2B29ClockLab = ({ state, onStateChange }: Props) => {
 
         // ---- the bottom half: what survives, against a marked line at 1 case
         const barTop = topY + topH + Math.max(8, artH * 0.16);
-        const barH = Math.max(5, Math.min(artH * 0.26, artBase - barTop - 4));
+        // floored at 2, not 5: a 5px floor overran a 168px stage by a hair
+        const barH = Math.max(2, Math.min(artH * 0.26, artBase - barTop - 4));
         const SCALE = 3.6;                       // cases across the full width
         const oneX = left + fullW / SCALE;
         ctx.fillStyle = verdict;
@@ -120,7 +175,7 @@ export const L2B29ClockLab = ({ state, onStateChange }: Props) => {
                 safeRight / 2, rowY(0), 'bold 11px monospace', verdict, 'center', safeRight - 24);
         }
         if (fit >= 2) {
-            outlineText(ctx, 'the struck part is isolated',
+            outlineText(ctx, 'above 1 grows, below 1 dies out',
                 safeRight / 2, rowY(1), 'bold 11px monospace', INK, 'center', safeRight - 24);
         }
 
@@ -157,12 +212,12 @@ export const L2B29ClockLab = ({ state, onStateChange }: Props) => {
             controlInitial={44}
             controlDisplay={raw => shareOf(raw) + '%'}
             control2={{
-                label: 'R Nought',
+                label: 'R Nought: Cases From One Case',
                 key: 'b29R0',
                 min: 10,
                 max: 60,
                 initial: 30,
-                display: raw => r0Of(raw).toFixed(1) + ' cases',
+                display: raw => r0Of(raw).toFixed(1) + ' new cases',
             }}
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}

@@ -167,10 +167,10 @@ export const L3B29CurveLab = ({ state, onStateChange }: Props) => {
                 high: 'keeps growing',
                 stops: [SAFE, '#fcd34d', ALARM] as [string, string, string],
             },
-            note: 'The viral load of one infection, shaded where it is high enough to pass on and'
-                + ' split by the day symptoms begin: the pale area is the part nobody can act on. '
-                + 'It is ' + (share * 100).toFixed(0) + '% of the total, so ' + rIso.toFixed(2)
-                + ' cases survive isolating.',
+            note: 'The viral load of one infection, shaded where it can pass on and cut by the'
+                + ' day symptoms begin: the pale part is what nobody can act on. R nought '
+                + r0.toFixed(1) + ' means one case infects ' + r0.toFixed(1) + ', and '
+                + (share * 100).toFixed(0) + '% of it is invisible.',
         };
     };
 
@@ -190,12 +190,12 @@ export const L3B29CurveLab = ({ state, onStateChange }: Props) => {
             controlInitial={-7}
             controlDisplay={raw => peakOf(raw).toFixed(1) + ' days'}
             control2={{
-                label: 'R Nought',
+                label: 'R Nought: Cases From One Case',
                 key: 'b29cR0',
                 min: 10,
                 max: 60,
                 initial: 30,
-                display: raw => r0Of(raw).toFixed(1) + ' cases',
+                display: raw => r0Of(raw).toFixed(1) + ' new cases',
             }}
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
