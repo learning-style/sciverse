@@ -176,6 +176,10 @@ cooperatively suppose punish
 swallow swallowing respond responding medicine surroundings fist arithmetic repair unfinished finish open broken pendulum
 happen leave push let accept dispose grid zoom factory block
 behind reverse one-way rebuild ingredient steady unsteadily fast-moving magnet magnetism travel
+# Big Idea 30. Two words a grades 9-12 reader has had for years, and both appear across
+# the corpus already: 'decision' only reported because the inflection matcher has no
+# -sion -> -de rule, and 'curriculum' is the word these lessons use about themselves.
+decision decisions curriculum
 """.split())
 
 # Words the curriculum leans on everywhere, and that a Level 1 reader meets as
@@ -367,6 +371,15 @@ def selftest():
     for jargon in ('The inflammation was severe.', 'It shows containability.',
                    'A colligative property appeared.'):
         assert hard_words(jargon), 'the word list went too wide: ' + jargon
+
+    # Big Idea 30's two: 'decision' only reported because the matcher has no
+    # -sion -> -de rule, and 'curriculum' is the word a lesson uses about itself.
+    bi30 = 'A decision about the curriculum changed two of its decisions.'
+    assert not hard_words(bi30), 'everyday words still reported: ' + repr(hard_words(bi30))
+    # and they must not quiet the latinate words they sit nearest
+    for jargon in ('The conjugation was complete.', 'Its selectivity was measured.',
+                   'A colligative decision.'):
+        assert hard_words(jargon), 'the Big Idea 30 additions went too wide: ' + jargon
 
     print('selftest ok')
     return 0

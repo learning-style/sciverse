@@ -462,6 +462,125 @@ has collapsed, and why lying flat is the treatment.
 factor** -- and in two cases of three the answer is that the factors were never
 independent. That question is worth carrying to the next Big Idea.
 
+**It was carried, and Big Idea 30's Level 3 answered it a third time -- but the headline
+is something else: it is the first trio where a lesson answers a confession made by a
+different DISCIPLINE's lesson.** L2P30 admitted that its gut share and liver share were
+*measured for each drug rather than worked out*. It could not have worked them out, and
+saying so is the useful part: **those shares are not physics.** They belong to the
+molecule, so the lesson that derives them has to be the chemistry one. **Before assigning
+a Level 3 lesson from a Level 2 confession, check whose subject the confessed constant
+actually belongs to** -- the three *still standing* lines do not have to be answered by
+their own discipline, and forcing them to be would have left L3C30 deriving a release pH
+nobody needed while the interesting question went unasked.
+
+**L3P30 is the cheapest Mechanism lesson in the curriculum, because its whole method is
+one division and an absurd answer.** Inject 1,000 ug of digoxin, measure 2.0 ug/L in the
+plasma, divide: **500 litres**, for a patient who is about **70**. Seven whole people.
+Nothing is wrong with either measurement, so **an impossible answer is a disproof rather
+than a failure** -- the division assumed the drug stayed in the blood, and that is the
+assumption that is false. Read backwards it is obvious: 3 L of plasma at 2.0 ug/L holds
+**6 ug of the 1,000**, so **0.6%** is in the blood that was sampled. The mechanism is
+P30's own Level 1 rule with one word added: **diffusion equalises what is free, not what
+is held**, and 30 kg of muscle gripping digoxin means the crowding never equalises. Then
+two decisions fall out of the same number -- the **loading dose** is target x volume, so
+1.5 ug/L x 500 L = **750 ug** against a 125 ug daily dose, and **dialysis is a filter on a
+pipe** that can only remove what comes down it, which is 6 ug of 1,000.
+
+**L3C30 is the third trio running to find that two factors were never independent**, and
+this time one number sets both. A drug must dissolve in **grease** to cross the gut wall
+and in **water** to leave in urine -- and the kidney tubule wall is a membrane too, so
+anything that crosses one crosses the other. **Greasy gets in, watery gets out, and no
+molecule is both.** `P = concentration in oil / concentration in water` makes it
+countable: propranolol's log P of 3.0 is **P = 1,000**, and that single number answers
+**four** questions because each is really *can it cross a membrane?* -- the gut wall, the
+kidney, the blood-brain barrier, and the fat L3P30 was measuring. So **the liver's rule is
+not *is this dangerous?* but *is this greasy?***, which is why L2P30 was right that it
+cannot tell a medicine from a poison and also why it does not need to. **The liver is the
+exit, not a toll booth.** Propranolol `0.95 x 0.27 = 26%` against atenolol
+`0.50 x 0.95 = 48%`: **the greasier drug crosses the gut nearly twice as well and delivers
+1.8 times less**, and reaches the brain as well. So **L2P30's advice to perfect the gut
+share could not be followed** -- the property that improves one share wrecks the other.
+And atenolol pays: a drug the liver ignores must leave by the **kidney**, so the exit
+moved organs rather than disappearing.
+
+**L3B30 answers L2B30's question and reverses its conclusion while keeping every figure.**
+L2B30 asked how many receptors must be occupied and could not say. The answer comes from
+structure: a molecule in the pocket changes the protein's shape on the **inner** face of
+the membrane, which switches on a **G protein**, an **enzyme**, thousands of **cyclic
+AMP** messengers and thousands of **kinase** proteins -- so one pocket's binding is
+answered thousands of times and the cell carries a **receptor reserve**. The quantitative
+half needs no algebra at all: **nothing sticks**, so occupancy is a *share of time*, and
+since settling in happens oftener with more drug while falling out does not care,
+**occupied : empty = concentration : the drug's grip number**. 1:1 is half, 5:1 is 83%,
+10:1 is 91%, and **a pocket can never be full all of the time** -- which is L3B15's lynx
+out of hours and L3B28's 200 mL ceiling again, a thing that runs out of room.
+
+**Then the reversal, and it is a measurement rather than a flourish.** Airway grip 1 unit,
+heart grip 20 -- L2B30's own selectivity. Of twenty pockets each, **2 puffs fills 10 and
+1; 20 puffs fills 18 and 7.** Ten times the dose is **1.8x** the airway response and
+**7x** the heart's, and the grip numbers were 1 and 20 in every row: **the molecule did
+not change, the room left did.** So **selectivity is a property of the molecule and the
+dose together** -- the same twentyfold grip gives an aim of **10.5** at two puffs and
+**2.7** at twenty. L2B30 said a divider is not a ceiling and ten puffs is five times at
+both: **right about the dose and wrong about the effect**, which is the tremor and racing
+pulse of an over-used reliever with nothing wrong with the medicine. The Big Idea therefore
+closes on a condition attached to Level 2's 800-fold aim: the route, the trigger and the
+shape **make the dose smaller everywhere**, and a small dose is the only place on the curve
+where a grip is doing any aiming. **Aiming is not something a medicine does; it is
+something a small enough dose allows.**
+
+Two more entries in running lists. L3B30's **pair of saturating curves whose gap closes**
+is the next closing-biology shape after L3B24's flat-bottomed optimum. And the **receptor
+reserve** is the **fourth** apparent waste to turn out to be the mechanism, after L3B21's
+tiny energy store, L3B22's faint echoes and L3B27's contractions that go nowhere -- a cell
+carrying locks it will never use is what lets a 100 ug puff do a 4,000 ug tablet's work.
+
+**A verdict has boundaries too, and a boundary is still the setting most likely to be
+broken.** L3C30's lab gates on `logP >= IN_GATE` and `logOut <= OUT_GATE`, both 0.5 at
+first -- so at a log P of **exactly 0.5** a drug passed *both*, and the lesson's central
+claim that nothing gets in and out unaided was false at one dial position. Separating the
+gates to 0.5 and 0.0 fixed it, and then the sweep earned the lab: across every setting
+**three of the four verdicts are reachable and the fourth never is**, and the *in through
+the gut, out through the kidney* verdict **never appears with no groups bolted on**. So
+the picture proves *the liver is not optional* instead of asserting it. The rule CLAUDE.md
+already had was about a threshold in a formula; **it applies just as hard to a threshold
+in a word.**
+
+**Check every figure the prose singles out against what the dial can actually reach, not
+just the extremes.** Two of L3B30's explore bullets named states the lab cannot produce:
+*find the dose where the heart reaches 10 of 20* needs **40 puffs** at the default
+selectivity of 20 against a dial that stops at 20, and *the airway is pinned at 19 or 20
+by then* is wrong at every selectivity where it is reachable at all (it is 10 to 18). The
+replacement -- selectivity **10** at **20 puffs**, heart **10 of 20** while the airway sits
+at **18** -- is better anyway, because it says the heart has caught up to exactly where the
+airway was at two puffs. Both were found by enumerating the reachable set, which is cheap;
+neither is visible by reading.
+
+**And the lesson said rings while the lab drew rows.** Three times, in the node that
+describes the picture. Every checker passed it: the words are all in the lesson, the canvas
+prints none of them, and nothing compares a lesson's *description of its own visual* to the
+visual. Worth a read of the `explore` node against the lab's draw calls before committing.
+
+**The rough main-path scan is trustworthy on lessons you have just written.** CLAUDE.md
+records it as reporting 87 candidates in 55 lessons and too noisy to wire in, which is
+still true corpus-wide. But narrowed -- take each bolded claim in `discovery`, keep its
+words over four letters, and require that *all* of them appear off the main path and *not
+all* on it -- it found **four real gaps in three new lessons**, the worst being that
+**L3C30's definition of the partition coefficient sat only on the misconception branch**.
+A learner who answered the opening question correctly would have met `P = 1,000` in a table
+without ever being told what P was. L3P30 was hiding *an impossible answer is a disproof*
+and L3B30 the synthesis about climbing a worsening curve. **Run it while the intent is
+fresh and the false positives are obvious; the corpus backlog can wait for a better scan.**
+
+**`check-visual`'s `est_len` scores an interpolation as five characters, which is a
+deliberate over-estimate and will occasionally flag a string that really fits.**
+`log P 3.0 - 2 = log P -1.0` estimates at 33 and renders at 10px by that measure, while
+its true maximum is 27 characters and renders at 12. The right response was not to widen
+the checker but to shorten the string: `log P 3.0 to -1.0` is 20, names the quantity once
+for both numbers, and the size of each step was already on the stage as the groups label.
+**Where the over-estimate is cheap to satisfy, satisfy it** -- the backlog count only means
+something if nobody argues with it.
+
 **Four closing biology lessons now turn on a shape rather than a fact**, and each
 says so: L3B18's two curves gave a **ratio** that collapses, L3B19's two factors a
 **product** that peaks, L3B20's a **reciprocal** that turns a steady decline into a

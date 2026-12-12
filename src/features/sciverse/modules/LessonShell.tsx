@@ -217,6 +217,7 @@ const LESSONS_WITH_NATIVE_CONTROLS = new Set([
     'l2p29', 'l2c29', 'l2b29',
     'l3p29', 'l3c29', 'l3b29',
     'l2p30', 'l2c30', 'l2b30',
+    'l3p30', 'l3c30', 'l3b30',
     'l3p17', 'l3c17', 'l3b17',
 ]);
 
