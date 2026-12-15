@@ -1,0 +1,172 @@
+import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import type { LabScene } from './LabCanvas';
+
+interface Props {
+    state: Record<string, unknown>;
+    onStateChange: (key: string, value: unknown) => void;
+}
+
+// A slice through the pipe wall, magnified, because the lesson's finding is a DEPTH:
+// oxygen reaches about a tenth of a millimetre into a living layer and stops. Drawing
+// the film to scale against that penetration makes the result true by construction --
+// grow the film and a dark band appears from the bottom and spreads, with nothing about
+// the water having changed.
+//
+// Penetration goes as the square root of the oxygen outside, which is why the lesson
+// can say that more oxygen buys a slightly deeper skin and nothing more: four times the
+// oxygen doubles the skin, and the skin was a tenth of a millimetre.
+const PEN_AT_9 = 0.1;          // mm of oxygen penetration at 9 mg/L in the water
+const MAX_MM = 2.2;            // top of the drawn scale
+const INK = '#0f172a';
+const WALL = '#475569';        // brightness 0.33
+const AEROBIC = '#a7f3d0';     // pale, drawing only
+const AEROBIC_INK = '#047857'; // brightness 0.37 -- the words
+const DARK = '#9f1239';        // brightness 0.25 -- the anaerobic layer
+const WATERFILL = '#dbeafe';
+const MUTED = '#475569';
+
+const filmOf = (dial: number): number => Math.max(0.05, Math.min(2, Math.round(dial * 20) / 20));
+const oxyOf = (dial: number): number => Math.max(0, Math.min(12, Math.round(dial)));
+
+export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
+    const phase = (state.phase as string) || 'intro';
+
+    const drawScene = ({ ctx, safeRight, t, raw, raw2, stageTop, stageBottom }: LabScene) => {
+        const film = filmOf(raw);
+        const oxy = oxyOf(raw2);
+        const pen = PEN_AT_9 * Math.sqrt(oxy / 9);
+        const aerobic = Math.min(film, pen);
+        const anaerobic = Math.max(0, film - aerobic);
+        const share = anaerobic / film;
+        const sulfide = anaerobic > 0.001;
+
+        const artTop = stageTop + 18;
+        const artBottom = stageBottom - 52;
+        const LBL = 15;
+        const left = 26;
+        const fullW = Math.max(80, safeRight - 52);
+        const band = artBottom - artTop;
+        const roomy = band >= 24;
+        const fit = roomy ? Math.max(0, Math.min(3, Math.floor((band - 24) / LBL))) : 0;
+        const artH = Math.max(2, band - fit * LBL - 4);
+        const artBase = artTop + 2 + artH;
+
+        const wallH = Math.max(3, Math.min(artH * 0.16, 18));
+        const filmBase = artBase - wallH;
+        const mmToPx = (artH - wallH - 2) / MAX_MM;
+        const yOfMm = (mm: number) => filmBase - mm * mmToPx;
+
+        if (roomy) {
+            // the water flowing past, above everything
+            ctx.fillStyle = WATERFILL;
+            ctx.fillRect(left, artTop + 2, fullW, Math.max(1, yOfMm(film) - artTop - 2));
+
+            // the pipe wall at the bottom, hatched so it reads as solid
+            ctx.fillStyle = WALL;
+            ctx.fillRect(left, filmBase, fullW, wallH);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 0.8;
+            for (let x = left + 4; x < left + fullW; x += 8) {
+                ctx.beginPath();
+                ctx.moveTo(x, filmBase + wallH);
+                ctx.lineTo(x + 4, filmBase);
+                ctx.stroke();
+            }
+
+            // the film: anaerobic from the wall up, then the aerobic skin on top
+            if (anaerobic > 0) {
+                ctx.fillStyle = DARK;
+                ctx.fillRect(left, yOfMm(anaerobic), fullW, anaerobic * mmToPx);
+            }
+            ctx.fillStyle = AEROBIC;
+            ctx.fillRect(left, yOfMm(film), fullW, Math.max(0.6, aerobic * mmToPx));
+            ctx.strokeStyle = AEROBIC_INK;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(left, yOfMm(film), fullW, film * mmToPx);
+
+            // oxygen arriving from the water and getting no further than the skin
+            const cols = Math.max(3, Math.floor(fullW / 42));
+            ctx.strokeStyle = AEROBIC_INK;
+            ctx.lineWidth = 1.2;
+            for (let i = 0; i < cols; i++) {
+                const x = left + (i + 0.5) * (fullW / cols);
+                const drop = ((t * 22 + i * 13) % 26);
+                const y0 = Math.max(artTop + 2, yOfMm(film) - 24 + drop);
+                const y1 = Math.min(yOfMm(film - aerobic), y0 + 6);
+                if (y1 > y0) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, y0);
+                    ctx.lineTo(x, y1);
+                    ctx.stroke();
+                }
+            }
+
+            const rowY = (i: number) => artBase + 13 + i * LBL;
+            if (fit >= 1) {
+                outlineText(ctx, 'water above, pipe wall below',
+                    safeRight / 2, rowY(0), 'bold 11px monospace', MUTED, 'center', safeRight - 24);
+            }
+            if (fit >= 2) {
+                outlineText(ctx, 'oxygen reaches ' + pen.toFixed(2) + ' mm in',
+                    safeRight / 2, rowY(1), 'bold 11px monospace', AEROBIC_INK, 'center', safeRight - 24);
+            }
+            if (fit >= 3) {
+                outlineText(ctx, sulfide ? 'the dark layer makes sulfide' : 'oxygen reaches it all',
+                    safeRight / 2, rowY(2), 'bold 11px monospace',
+                    sulfide ? DARK : AEROBIC_INK, 'center', safeRight - 24);
+            }
+        }
+
+        outlineText(ctx, 'film ' + film.toFixed(2) + ' mm, skin ' + aerobic.toFixed(2) + ' mm',
+            safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
+        outlineText(ctx, 'no oxygen in ' + anaerobic.toFixed(2) + ' mm of it',
+            safeRight / 2, stageBottom - 14, 'bold 12px monospace',
+            sulfide ? DARK : AEROBIC_INK, 'center', safeRight - 30);
+
+        fitText(ctx, Math.round(share * 100) + '% has no oxygen', safeRight / 2, 94, safeRight - 24, 16);
+        fitText(ctx, 'the living layer on the wall', safeRight / 2, 118, safeRight - 24, 13);
+
+        return {
+            meter: {
+                fraction: Math.max(0, Math.min(1, share)),
+                caption: 'Film With No Oxygen',
+                low: 'fully oxygenated',
+                high: 'mostly anaerobic',
+                stops: ['#d1fae5', '#fcd34d', DARK] as [string, string, string],
+            },
+            note: 'A slice through a pipe wall: water above, the wall below, and the '
+                + 'living film between them. Oxygen reaches ' + pen.toFixed(2)
+                + ' mm into a film ' + film.toFixed(2) + ' mm thick, so '
+                + Math.round(share * 100) + '% of it has none.',
+        };
+    };
+
+    return (
+        <LabCanvas
+            title="A Slice Through the Wall"
+            readout={({ raw }) => 'Film ' + filmOf(raw).toFixed(2) + ' mm thick'}
+            controlLabel="Film Thickness"
+            controlKey="filmThick"
+            controlMin={0.05}
+            controlMax={2}
+            controlInitial={1}
+            controlDisplay={raw => filmOf(raw).toFixed(2) + ' mm'}
+            control2={{
+                label: 'Oxygen in the Water Flowing Past',
+                key: 'filmOxy',
+                min: 0,
+                max: 12,
+                initial: 9,
+                display: raw => oxyOf(raw) + ' mg/L',
+            }}
+            accent="rose"
+            sky={['#fff1f2', '#f8fafc']}
+            completeTitle="Level 3 Complete!"
+            completeSubtitle="How Do Cities Move Water and Waste?"
+            completeNote="The water does no living!"
+            phase={phase}
+            onStateChange={onStateChange}
+            drawScene={drawScene}
+        />
+    );
+};

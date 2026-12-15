@@ -233,6 +233,12 @@ import { L2B30LockLab } from './L2B30LockLab';
 import { L3P30VolumeLab } from './L3P30VolumeLab';
 import { L3C30GateLab } from './L3C30GateLab';
 import { L3B30PocketLab } from './L3B30PocketLab';
+import { L2P31TowerLab } from './L2P31TowerLab';
+import { L2C31RiverLab } from './L2C31RiverLab';
+import { L2B31LadderLab } from './L2B31LadderLab';
+import { L3P31SewerLab } from './L3P31SewerLab';
+import { L3C31LadderLab } from './L3C31LadderLab';
+import { L3B31FilmLab } from './L3B31FilmLab';
 import { L2C17SteelLab } from './L2C17SteelLab';
 import { L2B17HollowLab } from './L2B17HollowLab';
 import { L3P17BucklingLab } from './L3P17BucklingLab';
@@ -482,6 +488,12 @@ export const EXTENDED_LAB_COMPONENTS: Record<string, ComponentType<LabProps>> = 
     l3p30: L3P30VolumeLab,
     l3c30: L3C30GateLab,
     l3b30: L3B30PocketLab,
+    l2p31: L2P31TowerLab,
+    l2c31: L2C31RiverLab,
+    l2b31: L2B31LadderLab,
+    l3p31: L3P31SewerLab,
+    l3c31: L3C31LadderLab,
+    l3b31: L3B31FilmLab,
     l2c17: L2C17SteelLab,
     l2b17: L2B17HollowLab,
     l3p17: L3P17BucklingLab,

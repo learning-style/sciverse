@@ -581,6 +581,128 @@ for both numbers, and the size of each step was already on the stage as the grou
 **Where the over-estimate is cheap to satisfy, satisfy it** -- the backlog count only means
 something if nobody argues with it.
 
+**Big Idea 31 needed the collision scan to ask a question it had never asked before: is
+another Big Idea the SAME question?** Its listed ground is water treatment, and
+**Big Idea 36 is *How Do We Make Water Safe to Drink?*** -- which owns chlorination,
+coagulation, pH, filtration, the indicator species, *E. coli* and the zero limit
+outright. Worse, Big Idea 31's own **Level 1** lessons teach chlorine and clumping too,
+so the Level 1 corpus contains a real duplication that nobody had noticed. The way out
+was in 31's own title: it asks about water **and waste**, and **the waste side was
+entirely unowned**. So before assuming a topic is free because no lesson names it, check
+whether a later Big Idea is already asking the same question -- a grep for the topic
+finds the words, not the overlap.
+
+**And a still-standing line in a different Big Idea can commission a lesson.** L3C29 ends
+by admitting *it is still silent on which germs matter: 1,400 norovirus particles is an
+infectious dose and 1,400 of many others is nothing at all.* That is precisely L2B31, so
+the lesson was asked for rather than invented -- and it keeps L3C29's **1,400** instead of
+the textbook range, which turns a cross-reference from a liability into an asset.
+**Grepping the corpus's *still standing* lines is a better way to find what a new Big Idea
+should teach than reading its Level 1 lessons.**
+
+**L2P31 is the Big Idea 28 shape again -- one structure doing two jobs -- with a sting:
+the two are spent together.** Pressure from a column of water is just the height of that
+column, so it is measured in **metres of water** and compared with a height directly, the
+way L3P27 measures a swallow in centimetres of water: `pressure = surface height - tap
+height`. **The legs sell pressure and the tank sells time**, bought with different steel --
+but the surface falls as the time is spent, so a tap 25 m up has **15 m** full and **5 m**
+empty against the 10 m a shower needs. **The highest tap in town fails while 3,000 m³ is
+still overhead**, and a second identical tower buys the complaining taps **0.7 m** where
+3 m of extra height fixes them outright.
+
+**L2C31's finding is that the danger in used water is not the dirt, it is the food.**
+Organic matter is what a bacterium eats, and eating costs oxygen: a litre of river holds
+**9 mg** and eating a litre of raw sewage takes **300**, so `300 / 9 = 33 litres of river
+per litre of sewage`. That is what a sewage works is actually for -- not clarity, not
+germs (Big Idea 36 does germs, for water going the other way) but **eating the meal early,
+in a tank, breathing from a blower instead of from a trout's water**. The line worth
+keeping: **the most damaging thing you can put in a river is something harmless that
+bacteria enjoy** -- milk at 100,000 mg/L needs **11,000 litres of stream per litre**, so a
+2,000 litre spill is more than two days of a small one.
+
+**L3P31 overturns the proudest claim Level 1 makes anywhere.** P31 said sewers need no
+pumps. A drinking main is full and pressurised so it can cross a hill; **a sewer is an
+open channel and cannot climb, anywhere, ever**, so `fall = length x slope` accumulates
+and is never given back. The slope cannot be zero because solids settle below about
+0.6 m/s, and the trench cannot pass about 6 m -- so the pipe is squeezed from both sides.
+**A bigger pipe is allowed to be flatter**, because doubling the diameter multiplies the
+water carried by four and the wall it drags on by only two: 200 mm needs 1 in 250 and
+900 mm needs 1 in 2,174. Hence the counter-intuitive repair -- **a bigger pipe is the
+shallower trench** -- and the correction of the obvious one: **steeper is worse, because
+speed is not what runs out, depth is, and steepness is the rate at which you spend it.**
+That makes it the fourth lesson of Big Idea 23's shape, something spent at a rate, and
+what is spent here is the ground itself.
+
+**L3C31's central finding came out of checking a number, not out of designing one.** The
+plan was a redox ladder -- oxygen, nitrate, sulfate, carbon dioxide, taken in order
+because the top available rung grows fastest and out-competes the rest. Verifying it with
+a plausible 5 mg/L of nitrate gave **174 minutes** on rung two, which flattened the story.
+Asking what form sewage nitrogen is actually in produced the real answer: **it is ammonium,
+not nitrate, so the second rung is EMPTY.** The sewer therefore falls from 20 minutes of
+oxygen straight onto sulfate and spends the rest of the journey making hydrogen sulfide,
+which gasses into the air space that an open channel always has, and becomes sulfuric acid
+on the wet crown, eating **2.5 to 10 mm of concrete a year**. **The verification did not confirm the
+design, it replaced it with a better one** -- and the cure follows from the ladder's shape
+rather than from chemistry: oxygen cannot be stockpiled and nitrate can, so **you cannot
+stop bacteria eating but you can choose what they eat with.**
+
+**The two Level 3 lessons were written by the same geometry, and neither could have found
+it alone.** L3P31's minimum slope sets 0.6 m/s; the speed and the 6 m trench limit set a
+shortest permitted run of **1.2 km**; and 1.2 km at 0.6 m/s is **33 minutes** against
+**20 minutes** of oxygen. **Every gravity sewer is anaerobic by its own design code**, and
+none of them is faulty.
+
+**L3B31 closes it by relocating everything the other five lessons measured.** Bacteria
+given a surface stop drifting: they attach, secrete strands into a matrix and build a
+**biofilm**, and **oxygen diffuses only about 0.1 mm into it** before it is all consumed --
+L3B2's limit again. So a 1 mm sewer film is **90% anaerobic while the water above it is
+fully oxygenated**, which is where L3C31's sulfide is really made, and a 200 mm main gives
+**20 m² of wall per m³** of water, so a 3,000 km network has nearly **two square kilometres
+of living surface**. That is what a chlorine residual is for -- **not the water, which left
+the works clean, but the wall** -- and it barely reaches them, since the matrix consumes it
+and the slow-growing cells inside resist it anyway. **The water does no living**, which is
+the third time naming the place a thing does NOT happen has been the clearest way to say
+what a structure is for, after L3B5's sweat gland and L3B16's bird.
+
+**Three process findings, all of which would have shipped.**
+
+**A lesson's table and its lab must be computed from the same expression.** L3P31's
+`worked` table gave the distance to the 6 m limit as `depth / slope` while the lab added a
+realistic 1.2 m starting depth, so the lesson said **1.5 km** where the lab drew **1.2**,
+and 13 km against 10.4. Nothing catches that: both are internally consistent and the words
+are all in the lesson. Reconciling them also moved L3C31's lock from 42 minutes to 33, and
+the lock still held -- but it held by luck rather than by construction.
+
+**Two labs named figures their dials could not reach.** L3P31's explore sent the learner
+to **13 km** on a dial that stopped at 8, and L2C31's sent them to **11.3** and **7.6 mg/L**
+on a dial that moves in halves from 6. Both were found by enumerating the reachable set
+against the prose, which is now worth doing as a matter of course rather than only at the
+extremes.
+
+**And the lesson said *ladder* while the lab drew a timeline** -- the second instance of
+the rings-against-rows defect in two Big Ideas running. Every checker passes it, because
+the words are in the lesson and the canvas prints none of them. **Read the `explore` node
+against the lab's draw calls before committing**, every time; it has now cost two sittings.
+
+**The main-path scan is no longer optional, and run as routine it found fifteen claims.**
+The habit that produces them is writing `misconception` as the full explanation and
+`defining` as the payoff -- which reads beautifully to the author and gives the learner who
+answered correctly the worse lesson. In **L2B31 the entire stomach-acid mechanism** sat on
+the wrong-answer branch, and in **L3B31 the 0.1 mm penetration** did, which is the whole
+result. **If the wrong-answer branch is where the mechanism lives, the lesson is
+backwards.**
+
+Both word-list checkers were widened, each measured first. `check-biology` was blind to
+microbial structure exactly as it was once blind to `bone`: adding `biofilm`, `attach`,
+`secrete`, `matrix`, `microb` and `bacteri` flips **one** row of 31, and it is the true
+positive (L3B31, 8.6 -> 16.9). `colonis` and `coloniz` were dropped from the set because
+neither matched anything, and **a dead entry quietly weakens the list it is meant to
+widen**. `check-plainness` gained 27 everyday inflections off stems it already had -- it
+knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 rows and
+-149 words**, and with the genuine jargon reworded the corpus finished at **151 lessons and
+394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
+the backlog went down.
+
 **Four closing biology lessons now turn on a shape rather than a fact**, and each
 says so: L3B18's two curves gave a **ratio** that collapses, L3B19's two factors a
 **product** that peaks, L3B20's a **reciprocal** that turns a steady decline into a

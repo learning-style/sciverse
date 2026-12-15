@@ -180,6 +180,14 @@ behind reverse one-way rebuild ingredient steady unsteadily fast-moving magnet m
 # the corpus already: 'decision' only reported because the inflection matcher has no
 # -sion -> -de rule, and 'curriculum' is the word these lessons use about themselves.
 decision decisions curriculum
+# Big Idea 31. Everyday words the matcher did not know, most of them an inflection off a
+# stem it already had: it knew 'divide' and not 'division', 'destroy' and not
+# 'destructive'. Measured before adding, across all 340 lesson files: NO lesson row
+# flips and 149 fewer words are flagged, so this widens the list without softening it.
+subtract subtracts subtracting division divisions assume assumption assumptions
+complain complains complaint coincidence glance scatter scatters profit profitable
+destructive discharge discharges nuisance inevitable inevitably contradict contradicts
+neutralise neutralises neutralize
 """.split())
 
 # Words the curriculum leans on everywhere, and that a Level 1 reader meets as
@@ -376,6 +384,16 @@ def selftest():
     # -sion -> -de rule, and 'curriculum' is the word a lesson uses about itself.
     bi30 = 'A decision about the curriculum changed two of its decisions.'
     assert not hard_words(bi30), 'everyday words still reported: ' + repr(hard_words(bi30))
+    # Big Idea 31's crop, nearly all of them an inflection off a stem already known.
+    bi31 = ('Subtracting one height from another is a division, and the assumption was '
+            'that a coincidence had scattered the profit. It is inevitable and '
+            'destructive, so at a glance the complaint contradicts the nuisance, and '
+            'the discharge was neutralised.')
+    assert not hard_words(bi31), 'everyday words still reported: ' + repr(hard_words(bi31))
+    # and they must not quiet the technical words these lessons sit among
+    for jargon in ('The coagulation was complete.', 'Its chlorination was measured.',
+                   'A bicarbonate oocyst appeared.'):
+        assert hard_words(jargon), 'the Big Idea 31 additions went too wide: ' + jargon
     # and they must not quiet the latinate words they sit nearest
     for jargon in ('The conjugation was complete.', 'Its selectivity was measured.',
                    'A colligative decision.'):

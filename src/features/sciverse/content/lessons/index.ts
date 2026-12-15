@@ -337,6 +337,12 @@ import { getL2B30Script } from './l2b30-the-wrong-lock-fits-too';
 import { getL3P30Script } from './l3p30-the-volume-that-cannot-exist';
 import { getL3C30Script } from './l3c30-greasy-going-in-watery-coming-out';
 import { getL3B30Script } from './l3b30-how-many-locks-must-turn';
+import { getL2P31Script } from './l2p31-the-tower-does-two-jobs';
+import { getL2C31Script } from './l2c31-the-problem-is-not-the-dirt';
+import { getL2B31Script } from './l2b31-how-many-germs-does-it-take';
+import { getL3P31Script } from './l3p31-a-sewer-cannot-climb';
+import { getL3C31Script } from './l3c31-when-the-oxygen-runs-out';
+import { getL3B31Script } from './l3b31-the-life-is-on-the-wall';
 import { getL3P16Script } from './l3p16-making-a-field';
 import { getL3C16Script } from './l3c16-why-magnets-stay';
 import { getL3B16Script } from './l3b16-the-compass-that-cannot-say-north';
@@ -1450,6 +1456,12 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l3p30': getL3P30Script,
     'l3c30': getL3C30Script,
     'l3b30': getL3B30Script,
+    'l2p31': getL2P31Script,
+    'l2c31': getL2C31Script,
+    'l2b31': getL2B31Script,
+    'l3p31': getL3P31Script,
+    'l3c31': getL3C31Script,
+    'l3b31': getL3B31Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -2050,6 +2062,12 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'l3p30', title: 'The Volume That Cannot Exist', subtitle: 'Dose over blood level, and why it beats the patient', discipline: 'physics', bigIdea: 30, bigIdeaTitle: 'How Do Medicines Reach the Right Place?', icon: '💊', accentColor: 'indigo', crossLinks: ['l2p30', 'l3c30'], level: 3 },
     { id: 'l3c30', title: 'Greasy Going In, Watery Coming Out', subtitle: 'One number sets both of L2P30 shares', discipline: 'chemistry', bigIdea: 30, bigIdeaTitle: 'How Do Medicines Reach the Right Place?', icon: '🧪', accentColor: 'emerald', crossLinks: ['l2c30', 'l3p30'], level: 3 },
     { id: 'l3b30', title: 'How Many Locks Must Turn', subtitle: 'Occupancy is a share of time, and it saturates', discipline: 'biology', bigIdea: 30, bigIdeaTitle: 'How Do Medicines Reach the Right Place?', icon: '🔑', accentColor: 'rose', crossLinks: ['l2b30', 'l3c30'], level: 3 },
+    { id: 'l2p31', title: 'The Tower Does Two Jobs', subtitle: 'Height buys pressure, volume buys time', discipline: 'physics', bigIdea: 31, bigIdeaTitle: 'How Do Cities Move Water and Waste?', icon: '🚰', accentColor: 'indigo', crossLinks: ['p31', 'l2c31'], level: 2 },
+    { id: 'l2c31', title: 'The Problem Is Not the Dirt', subtitle: 'Used water is full of food, and eating costs oxygen', discipline: 'chemistry', bigIdea: 31, bigIdeaTitle: 'How Do Cities Move Water and Waste?', icon: '💧', accentColor: 'emerald', crossLinks: ['c31', 'l2p31'], level: 2 },
+    { id: 'l2b31', title: 'How Many Germs Does It Take', subtitle: 'The infectious dose, and why the limit is zero', discipline: 'biology', bigIdea: 31, bigIdeaTitle: 'How Do Cities Move Water and Waste?', icon: '🦠', accentColor: 'rose', crossLinks: ['b31', 'l2c31'], level: 2 },
+    { id: 'l3p31', title: 'A Sewer Cannot Climb', subtitle: 'An open channel spends depth and never earns it back', discipline: 'physics', bigIdea: 31, bigIdeaTitle: 'How Do Cities Move Water and Waste?', icon: '🚰', accentColor: 'indigo', crossLinks: ['l2p31', 'l3c31'], level: 3 },
+    { id: 'l3c31', title: 'When the Oxygen Runs Out', subtitle: 'A ladder of acceptors with an empty second rung', discipline: 'chemistry', bigIdea: 31, bigIdeaTitle: 'How Do Cities Move Water and Waste?', icon: '💧', accentColor: 'emerald', crossLinks: ['l2c31', 'l3p31'], level: 3 },
+    { id: 'l3b31', title: 'The Life Is on the Wall', subtitle: 'A biofilm, and the tenth of a millimetre oxygen reaches', discipline: 'biology', bigIdea: 31, bigIdeaTitle: 'How Do Cities Move Water and Waste?', icon: '🦠', accentColor: 'rose', crossLinks: ['l2b31', 'l3c31'], level: 3 },
     { id: 'l3b23', title: 'Why the Edge Does the Work', subtitle: 'One rule for every shape: the largest circle that fits', discipline: 'biology', bigIdea: 23, bigIdeaTitle: 'How Do Materials Break and Recover?', icon: '⭕', accentColor: 'rose', crossLinks: ['l2b23', 'l3c23'], level: 3 },
     { id: 'l3p19', title: 'Why the Ground Stops Drinking', subtitle: 'Dry soil pulls, but the pull has further to reach', discipline: 'physics', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🪨', accentColor: 'indigo', crossLinks: ['l2p19', 'p19'], level: 3 },
     { id: 'l3c19', title: 'Why Nitrate Is the One That Leaves', subtitle: 'Soil grips positive ions and repels nitrate', discipline: 'chemistry', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🌱', accentColor: 'emerald', crossLinks: ['l2c19', 'l3p19'], level: 3 },

@@ -47,6 +47,13 @@ STRUCTURE = (
     # organismal
     'stomach', 'gut', 'digest', 'litter', 'gestation', 'jaw', 'claw', 'beak', 'lung',
     'gill', 'bone', 'skeleton', 'anatom', 'leaf', 'seed', 'kidney', 'liver', 'heart',
+    # microbial, which the list was blind to in exactly the way it was once blind to
+    # 'bone': L3B31 is about where organisms attach, what they secrete and how the
+    # layer they build is structured, and scored 8.6 for it. Measured before adding:
+    # of 31 L3B lessons, ONE row flips, and it is that one, 8.6 -> 17.5. 'colonis'
+    # and 'coloniz' were dropped from the set, because neither matched anything and
+    # a dead entry quietly weakens the list it is meant to widen.
+    'biofilm', 'attach', 'secrete', 'matrix', 'microb', 'bacteri',
 )
 FLOOR = 10.0          # structural words per 1,000 words
 MAX_FORMULAS = 2
@@ -101,6 +108,29 @@ def selftest():
     w2, h2, perk2, f2 = score(explained)
     want('explained lesson clears the floor', perk2 >= FLOOR, True)
     want('explained lesson has no formulas', f2, 0)
+
+    # The microbial additions, both directions. A lesson about where bacteria live
+    # and what they build must clear the floor; arithmetic wearing one microbial noun
+    # must not, or the widening has turned the list into a rubber stamp.
+    microbial = ('content: "The cells attach to the surface of the wall and secrete '
+                 'long strands into a matrix, so the biofilm is a structure rather '
+                 'than a smear. Anchored cells deeper in are short of oxygen, and a '
+                 'slow-growing bacterium resists what kills a dividing one.",\n')
+    w3, h3, perk3, f3 = score(microbial)
+    want('microbial structure clears the floor', perk3 >= FLOOR, True)
+    # Long enough to be a fair test: one microbial noun cannot carry a passage that
+    # is otherwise all arithmetic. A two-line fixture would pass on density alone.
+    thin = ('content: "One bacterium divides every 20 minutes, so after 6 hours the '
+            'count has doubled 18 times and 2 to the 18th is 262,144. Over a working '
+            'day of 8 hours that is 24 doublings, or 16.8 million, and over 12 hours '
+            'it is 36 doublings, which comes to 68.7 billion. Divide the final count '
+            'by the starting count and the answer is always a power of two, so the '
+            'only quantity that matters is how many 20 minute periods have gone by. '
+            'At 30 minutes a doubling the same 12 hours gives 24 doublings instead '
+            'of 36, and the total falls from 68.7 billion to 16.8 million, which is '
+            'a factor of 4,096, or 2 to the 12th, exactly as the difference of 12 '
+            'doublings predicts.",\n')
+    want('arithmetic with one microbial noun stays under', score(thin)[2] < FLOOR, True)
 
     # The matcher is anchored at a word start, in both directions: a verb that merely
     # contains a structural word must not count, and a prefix must still take its
