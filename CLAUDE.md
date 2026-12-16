@@ -1760,6 +1760,33 @@ newline. It knows to ignore JSX text (`You've mastered`) and union types
 (`target: 'plant' | 'puppy'`), and both exclusions are regression-tested against
 the real failure so they cannot silently disarm it.
 
+**And the apostrophe check had a hole in it the whole time: it could only see one property
+per line.** `bad_property_quotes` is anchored `^key: 'value',$`, which fits a lesson file
+and fits nothing else -- so when a **registry row** got a new subtitle reading
+`subtitle: 'A cell's tiny energy store'`, one line carrying a dozen quoted properties, the
+pattern never matched and **CI went red on the exact failure this checker exists to
+prevent**. The single fixture that existed was a one-property line and had passed happily
+for months.
+
+`inline_property_quotes` now walks a line string-aware and applies the rule that works
+inside one: **when a single-quoted value closes, look at the next character.** A real
+delimiter is followed by punctuation, a pipe, a plus or the end of the line; if it is
+followed by a **letter or a digit**, the quote closed in the middle of a word, which is
+what a stray apostrophe does and what nothing legal does.
+
+**Getting it to zero false positives took two passes and both were instructive.** The first
+version reported **59** findings across the source tree, every one of them legal: prose in
+`//` and `/** */` **comments**, and apostrophes inside **template literals**, where a
+backtick makes them perfectly fine. A checker that reports 59 legal lines is worse than one
+that reports nothing, so it now skips comments and backtick spans and reports **0 across
+816 files** -- which is the only calibration that counts, because CI is green.
+
+**check-strings.py had no `--selftest` at all**, which is a large part of why the hole
+survived. It has one now, pinning the lone-property failure, the registry-row failure, the
+same row escaped, and seven shapes that must stay quiet: a union type, a concatenation, an
+array of ids, a line comment, a doc comment, a template literal and JSX text. **Every
+checker that has ever let something reach CI should be the next one to get a selftest.**
+
 **Quoting prose inside a lesson string is the third way to break the build, and
 the best hidden.** L3C18 reached CI with `content: "... chooses between "nearly
 pure" and "barely thinner"."` The bare quotes close the literal early and then

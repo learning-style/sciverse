@@ -153,6 +153,73 @@ def bad_property_quotes(path):
         if all(re.search(r'\+', b) for b in between):
             continue
         out.append((no, m.group(1), line.strip()[:110]))
+    out.extend(inline_property_quotes(path))
+    return out
+
+
+def inline_property_quotes(path):
+    """The same fault on a line carrying MANY properties.
+
+    The pattern above is anchored to a whole line, so it cannot see a registry
+    row -- one line holding a dozen quoted values. `subtitle: 'A cell's tiny
+    store', discipline: 'biology'` never matched `^key: 'value',$` and sailed
+    straight past into a broken build, while the one-property-per-line fixture
+    passed the entire time.
+
+    The rule that works inside a line: walk it string-aware, and when a
+    single-quoted value closes, look at the next character. A real delimiter is
+    followed by punctuation, a pipe, a plus or the end of the line. If it is
+    followed by a letter or a digit, the quote closed in the middle of a word --
+    which is exactly what a stray apostrophe does and what nothing legal does.
+    """
+    out = []
+    in_block = False
+    for no, raw in enumerate(open(path), 1):
+        line = raw.rstrip('\n')
+        # Block comments carry prose, and prose carries apostrophes.
+        if in_block:
+            if '*/' in line:
+                in_block = False
+                line = line.split('*/', 1)[1]
+            else:
+                continue
+        if '/*' in line and '*/' not in line.split('/*', 1)[1]:
+            in_block = True
+            line = line.split('/*', 1)[0]
+        # the whole-line form is already covered above
+        if re.match(r"^\s*[A-Za-z_]\w*\s*:\s*'(.*)'\s*,?\s*$", line):
+            continue
+        i = 0
+        while i < len(line):
+            c = line[i]
+            if c == '/' and line[i:i + 2] == '//':
+                break                          # a line comment: prose, not code
+            if c == '/' and line[i:i + 2] == '/*':
+                j = line.find('*/', i + 2)
+                if j < 0:
+                    break
+                i = j + 2
+                continue
+            if c in '"`':                      # skip a double-quoted or template span
+                q = c
+                i += 1
+                while i < len(line) and line[i] != q:
+                    i += 2 if line[i] == '\\' else 1
+                i += 1
+                continue
+            if c != "'":
+                i += 1
+                continue
+            j = i + 1
+            while j < len(line) and line[j] != "'":
+                j += 2 if line[j] == '\\' else 1
+            if j >= len(line):
+                break
+            nxt = line[j + 1] if j + 1 < len(line) else ''
+            if nxt.isalnum():
+                out.append((no, 'inline', line.strip()[:110]))
+                break
+            i = j + 1
     return out
 
 
@@ -198,7 +265,61 @@ def bad_double_quotes(path):
     return out
 
 
+def selftest():
+    """Both directions, on the shapes that have actually broken this build.
+
+    This checker had no selftest until a registry row slipped past it: one line
+    holding a dozen quoted properties, with a bare apostrophe in the middle of
+    one of them. The whole-line pattern could not see it, the single fixture
+    that existed was a one-property line, and CI went red.
+    """
+    import tempfile
+    bad = 0
+
+    def want(label, got, expect):
+        nonlocal bad
+        if got != expect:
+            bad += 1
+            print('  FAIL %s: got %r, wanted %r' % (label, got, expect))
+
+    def run(body):
+        with tempfile.NamedTemporaryFile('w', suffix='.ts', delete=False) as fh:
+            fh.write(body)
+            name = fh.name
+        return len(unterminated(name)) + len(bad_property_quotes(name)) \
+            + len(bad_double_quotes(name))
+
+    # the original failure: one property on its own line
+    want('a bare apostrophe in a lone property is caught',
+         run("export const x = {\n    lens: 'A magnet's pull is strong',\n};\n") > 0, True)
+    # the one that got through: many properties on one line
+    row = ("export const L = [\n    { id: 'l2b21', title: 'How Much?', "
+           "subtitle: 'A cell's tiny store', discipline: 'biology', level: 2 },\n];\n")
+    want('a bare apostrophe in a REGISTRY ROW is caught', run(row) > 0, True)
+    ok = row.replace("A cell's", "A cell\\'s")
+    want('the same row, escaped, is quiet', run(ok), 0)
+
+    # and the shapes that must stay quiet, all of them legal
+    quiet = {
+        'a union type': "    target: 'plant' | 'puppy',\n",
+        'a concatenation': "    note: 'At ' + degC + ' C and ' + pct + '% left',\n",
+        'an array of ids': "    crossLinks: ['b21', 'l2c21'],\n",
+        'a line comment': "    // The fish's density against the water's\n",
+        'a doc comment': "/** The page's own thread, left out of the row. */\n",
+        'a template literal': "    note: `the model home's 10 kWh`,\n",
+        'JSX text': "            <p>You've mastered this</p>\n",
+        'a double-quoted prop': '    title="A Sewer Runs Out of Oxygen"\n',
+    }
+    for label, body in quiet.items():
+        want(label + ' stays quiet', run('export const x = {\n' + body + '};\n'), 0)
+
+    print('selftest ok' if not bad else 'selftest FAILED (' + str(bad) + ')')
+    return 1 if bad else 0
+
+
 def main():
+    if '--selftest' in sys.argv:
+        return selftest()
     files = sys.argv[1:] or changed()
     files = [f for f in files if f.endswith(('.ts', '.tsx'))]
     if not files:
