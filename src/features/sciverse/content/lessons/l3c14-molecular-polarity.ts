@@ -21,7 +21,7 @@ export function getL3C14Script(): Record<string, DialogNode> {
         root: {
             id: 'root',
             speaker: 'AI',
-            content: "L2C14 gave you the rule: subtract the two electronegativities, and between 0.4 and 1.7 the bond is **polar** -- shared electrons pulled to one side.\n\nCarbon is 2.5 and oxygen is 3.5, so each C=O bond in **carbon dioxide** has a difference of **1.0**. Both its bonds are polar.\n\nAnd yet carbon dioxide behaves as a completely **nonpolar** substance: it barely dissolves in water, and it does not line up in an electric field. Water, whose O-H difference is only **1.4**, is one of the most polar liquids there is.\n\nHow can a molecule made of polar bonds have no polarity?",
+            content: "L2C14 gave you the rule: subtract the two electronegativities, and between 0.4 and 1.7 the bond is **polar** -- shared electrons pulled to one side.\n\nCarbon is 2.5 and oxygen is 3.5, so each C=O bond in **carbon dioxide, O=C=O (CO₂)**, has a difference of **1.0**. Both its bonds are polar.\n\nAnd yet carbon dioxide behaves as a completely **nonpolar** substance: it barely dissolves in water, and it does not line up in an electric field. Water, whose O-H difference is only **1.4**, is one of the most polar liquids there is.\n\nHow can a molecule made of polar bonds have no polarity?",
             onEnterAction: { type: 'SET_VISUAL', payload: { phase: 'intro' } },
             options: [
                 { id: 'good', label: "The pulls must be cancelling. Each bond pulls in a direction, and if two equal pulls point opposite ways, the molecule as a whole is pulled nowhere.", nextNodeId: 'defining', sentiment: 'positive' },
@@ -55,7 +55,7 @@ export function getL3C14Script(): Record<string, DialogNode> {
         math_check: {
             id: 'math_check',
             speaker: 'AI',
-            content: "**Your turn.** Hydrogen sulfide is bent, with **A = 92.1°** between its two bonds, and each S-H bond dipole is about **0.68 D**.\n\nWhat is the molecule's dipole? (cos 46.05° = 0.695)",
+            content: "**Your turn.** **Hydrogen sulfide, H₂S**, is bent, with **A = 92.1°** between its two bonds, and each S-H bond dipole is about **0.68 D**.\n\nWhat is the molecule's dipole? (cos 46.05° = 0.695)",
             options: [
                 { id: 'right', label: "About 0.94 D. 2 x 0.68 x 0.695 = 0.945.", nextNodeId: 'explore', sentiment: 'positive' },
                 { id: 'no_half', label: "About 0.05 D, using cos 92.1° = 0.037.", nextNodeId: 'math_wrong' },
@@ -82,7 +82,7 @@ export function getL3C14Script(): Record<string, DialogNode> {
         checkpoint: {
             id: 'checkpoint',
             speaker: 'AI',
-            content: "**Checkpoint.** In **tetrachloromethane** a central carbon holds **four** chlorine atoms at the corners of a tetrahedron. Carbon is 2.5 and chlorine is 3.0, so every bond is polar by L2C14's rule.\n\nThe molecule's measured dipole is **0 D**.\n\nNow replace **one** chlorine with a hydrogen, making **trichloromethane**. Its dipole is **1.04 D**.\n\nOne atom swapped. Why does that change everything?",
+            content: "**Checkpoint.** In **tetrachloromethane, CCl₄**, a central carbon holds **four** chlorine atoms at the corners of a tetrahedron. Carbon is 2.5 and chlorine is 3.0, so every bond is polar by L2C14's rule.\n\nThe molecule's measured dipole is **0 D**.\n\nNow replace **one** chlorine with a hydrogen, making **trichloromethane**. Its dipole is **1.04 D**.\n\nOne atom swapped. Why does that change everything?",
             options: [
                 { id: 'right', label: "The cancelling depended on the four arrows being identical and symmetrically arranged. Swapping one for a different atom breaks the symmetry -- a C-H arrow has a different length from a C-Cl arrow, and now the four no longer sum to zero. The shape barely changed; the balance did.", nextNodeId: 'checkpoint_correct', sentiment: 'positive' },
                 { id: 'wrong', label: "Because hydrogen is much smaller than chlorine, so the molecule becomes lopsided in size, and a lopsided molecule is polar.", nextNodeId: 'checkpoint_wrong' }
@@ -99,7 +99,7 @@ export function getL3C14Script(): Record<string, DialogNode> {
         checkpoint_correct: {
             id: 'checkpoint_correct',
             speaker: 'AI',
-            content: "Correct. **A molecule's polarity is the vector sum of its bond dipoles, so shape and symmetry decide it -- polar bonds can add up to nothing.**\n\nSo Level 3 removed L2C14's simplification. **A polar bond does not make a polar molecule.** L2C14's rule was never wrong about bonds; it simply stopped at the bond, and the property you can actually measure -- whether a substance dissolves salt, absorbs infrared light, boils high or low -- belongs to the whole molecule.\n\n**What is still standing in this lesson:** only **bonds** were added up. A molecule's **lone pairs** of electrons are also lopsided distributions of charge, and they contribute arrows of their own. That is why water's sum came out at 1.84 D against a measured 1.85 D -- close, but arrived at by leaving something out that happens to point much the same way. In ammonia the lone pair points along the same axis as the bonds and adds; in some molecules it opposes them, and the arrow sum misses badly.\n\nB14 at Level 3 closes the Big Idea, on the one code that cannot be redesigned: what happens when a letter of it is copied wrongly.",
+            content: "Correct. **A molecule's polarity is the vector sum of its bond dipoles, so shape and symmetry decide it -- polar bonds can add up to nothing.**\n\nSo Level 3 removed L2C14's simplification. **A polar bond does not make a polar molecule.** L2C14's rule was never wrong about bonds; it simply stopped at the bond, and the property you can actually measure -- whether a substance dissolves salt, absorbs infrared light, boils high or low -- belongs to the whole molecule.\n\n**What is still standing in this lesson:** only **bonds** were added up. A molecule's **lone pairs** of electrons are also lopsided distributions of charge, and they contribute arrows of their own. That is why water's sum came out at 1.84 D against a measured 1.85 D -- close, but arrived at by leaving something out that happens to point much the same way. In **ammonia, NH₃**, the lone pair points along the same axis as the bonds and adds; in some molecules it opposes them, and the arrow sum misses badly.\n\nB14 at Level 3 closes the Big Idea, on the one code that cannot be redesigned: what happens when a letter of it is copied wrongly.",
             onEnterAction: { type: 'SET_VISUAL', payload: { phase: 'checkpoint' } },
             options: [
                 { id: 'disc', label: "Add the arrows, not the bonds!", nextNodeId: 'discovery' }

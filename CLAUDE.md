@@ -902,6 +902,47 @@ every Big Idea without a closing biology lesson, orphan roughly 100 assessment q
 and dangle every L3P and L3C *still standing* line that hands over to them. Rewrite one,
 park its predecessor, move on.
 
+**Every substance a chemistry lesson names gets its formula, and every reaction it
+describes gets a balanced equation.** A reader asked for this on L3C31 -- *ammonium,
+nitrate, sulfide need formulas, making hydrogen sulfide requires a balanced chemical
+equation* -- and the audit behind it found the gap was wider than one lesson: of 65
+chemistry lessons at Levels 2 and 3, **twelve named three or more substances and printed
+no formula at all.** The worst were the ones describing a balanced equation in words and
+never writing it: L2C15 said *three hydrogen molecules and one nitrogen make two ammonia*
+without ever printing **N₂ + 3H₂ ⇌ 2NH₃**, and L2C25 set out the chlorine-ozone chain as
+three numbered sentences with no **Cl + O₃ → ClO + O₂** anywhere.
+
+All twelve are fixed, and two of the additions turned out to be worth more than the
+formulas themselves. **L2C25's net equation is the lesson's own punchline**: add its two
+steps, cancel the ClO, and **O₃ + O → 2O₂** is left with *the chlorine not in the net
+equation at all* -- which is what being handed back means, and names the word catalyst.
+And **L3C32's net equation IS the lesson.** Summing the three photochemical steps gives
+nothing, every species cancelling; swap a peroxy radical into step 3 and the same sum
+leaves **RO₂ + O₂ → RO + O₃** -- one ozone made, with the nitrogen oxides gone from the
+answer entirely. That single line says more than the three paragraphs around it.
+
+**Verify equations with a balancer rather than by eye.** `scratchpad/bal.py` parses
+formulas including bracket groups (`Ca(OH)₂`) and free electrons, checks atoms **and
+charge**, and a companion pulls every bolded reaction arrow out of the corpus and balances
+it. That sweep reports **33 real chemical equations across the lessons, 0 unbalanced** --
+which is the calibration that matters, because it covers the pre-existing ones as well as
+the new. Two cautions learned building it: splitting a reaction on a bare `+` tears the
+charge off `4H⁺`, and a filter tight enough to reject *Light energy → Electrical energy*
+will also reject real equations if it forgets that `->` contains a `>`.
+
+**And the Python-heredoc newline trap caught me again, for the fourth time in this file's
+history.** Writing `\n` inside a normal Python string makes a **real** newline, so two
+summary-table edits put literal line breaks inside `content:` strings in L3C31 and L3C32.
+Braces balanced, every quote closed, and `check-lessons` passed all three -- but
+`check-syntax` and `check-strings` both reported it immediately, which is the system
+working exactly as designed. **The rule stands: escape it as `\\n`, or rewrite by hand.**
+
+**A glob prefix is not a lesson id.** `glob.glob('l2c3*.ts')` matches **l2c3, l2c30, l2c31,
+l2c32 and l2c33**, and `[0]` picks whichever the filesystem offers first -- so a scripted
+edit aimed at L2C3 can silently open L2C30. It threw an assertion here rather than
+corrupting anything, and only because every replacement asserted `count == 1` first.
+**Use the full filename for a scripted lesson edit**, and keep the assertion.
+
 ## Writing a lesson
 
 **Content**

@@ -188,6 +188,17 @@ subtract subtracts subtracting division divisions assume assumption assumptions
 complain complains complaint coincidence glance scatter scatters profit profitable
 destructive discharge discharges nuisance inevitable inevitably contradict contradicts
 neutralise neutralises neutralize
+# Big Idea 32. Everyday words, again nearly all an inflection off a stem the list did not
+# have at all: it knew neither 'calculate' nor 'calculation', neither 'except' nor
+# 'exception'. Measured across all 346 lesson files before adding: +0 lesson rows and
+# 187 fewer words flagged.
+calculate calculates calculated calculating calculation calculations
+celebrate celebrates celebrating force forceful forcefully
+proportion proportional proportionally accelerate accelerates accelerating
+defence discuss discusses discussion distinct distinction
+except exception exceptions disagree disagrees disagreement
+guarantee guarantees guaranteeing guaranteed incidental incidentally
+responsible responsibility aggressive
 """.split())
 
 # Words the curriculum leans on everywhere, and that a Level 1 reader meets as
@@ -385,6 +396,17 @@ def selftest():
     bi30 = 'A decision about the curriculum changed two of its decisions.'
     assert not hard_words(bi30), 'everyday words still reported: ' + repr(hard_words(bi30))
     # Big Idea 31's crop, nearly all of them an inflection off a stem already known.
+    # Big Idea 32's crop, the same shape again.
+    bi32 = ('The calculation is proportional, so except for one distinction the '
+            'discussion guarantees a defence: nobody is celebrating, and the '
+            'responsibility for an aggressive force accelerates incidentally.')
+    assert not hard_words(bi32), 'everyday words still reported: ' + repr(hard_words(bi32))
+    # 'A peroxy radical appeared' is NOT a valid fixture here -- both words clear the
+    # everyday test on their own, so it proves nothing about the additions.
+    for jargon in ('The photolysis was complete.', 'Its electronegativity was measured.',
+                   'The stoichiometry was wrong.'):
+        assert hard_words(jargon), 'the Big Idea 32 additions went too wide: ' + jargon
+
     bi31 = ('Subtracting one height from another is a division, and the assumption was '
             'that a coincidence had scattered the profit. It is inevitable and '
             'destructive, so at a glance the complaint contradicts the nuisance, and '
