@@ -125,7 +125,7 @@ export const L3P25MapLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Where the Doubling Comes From"
+            title="Why a Forecast Error Doubles"
             readout={({ raw }) => 'Breeding rate r = ' + rateOf(raw).toFixed(2)}
             controlLabel="Breeding Rate r"
             controlKey="breedingRate"

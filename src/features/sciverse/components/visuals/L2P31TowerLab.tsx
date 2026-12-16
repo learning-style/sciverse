@@ -173,7 +173,7 @@ export const L2P31TowerLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Gap Is the Pressure"
+            title="A Water Tower and a Tall Tap"
             readout={({ raw }) => 'Tap ' + tapOf(raw) + ' m above the ground'}
             controlLabel="Height of the Tap"
             controlKey="towerTap"

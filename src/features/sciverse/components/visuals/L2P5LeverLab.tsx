@@ -142,7 +142,7 @@ export const L2P5LeverLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="The Lever's Bargain"
+            completeSubtitle="How Can a Small Force Do a Big Job?"
             completeNote="Less force, more distance -- work in = work out!"
             phase={phase}
             onStateChange={onStateChange}

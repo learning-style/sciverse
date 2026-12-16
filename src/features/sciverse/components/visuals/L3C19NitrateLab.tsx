@@ -126,7 +126,7 @@ export const L3C19NitrateLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why Nitrate Is the One That Leaves"
+            title="Why Nitrate Leaves the Soil"
             readout={({ raw }) => 'A surplus of ' + surplusOf(raw) + ' kg/ha'}
             controlLabel="Surplus Nitrogen"
             controlKey="surplusNitrogen"

@@ -91,7 +91,7 @@ export const L3P11ArteryLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why Narrow Arteries Matter So Much"
+            title="Why Narrow Arteries Matter"
             readout={({ raw }) => `An artery at ${radiusOf(raw)}% of its normal radius`}
             controlLabel="Radius"
             controlKey="radius"
@@ -110,7 +110,7 @@ export const L3P11ArteryLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#fef2f2', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Narrow Arteries Matter So Much"
+            completeSubtitle="How Do We Stay Healthy?"
             completeNote="Square, then square again!"
             phase={phase}
             onStateChange={onStateChange}

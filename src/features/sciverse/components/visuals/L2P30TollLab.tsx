@@ -133,7 +133,7 @@ export const L2P30TollLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="What Arrives Is Not What You Swallowed"
+            title="How Much of a Tablet Arrives"
             readout={({ raw }) => doseOf(raw) + ' mg swallowed'}
             controlLabel="Dose Swallowed"
             controlKey="p30Dose"

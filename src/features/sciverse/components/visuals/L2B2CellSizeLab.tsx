@@ -118,7 +118,7 @@ export const L2B2CellSizeLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Why Cells Are Small"
+            completeSubtitle="What Is Everything Made Of?"
             completeNote="SA/V = 6/L, and that is why cells are small!"
             phase={phase}
             onStateChange={onStateChange}

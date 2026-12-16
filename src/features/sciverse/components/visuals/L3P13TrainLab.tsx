@@ -104,7 +104,7 @@ export const L3P13TrainLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Gear Trains: Ratios Multiply, and So Do the Losses"
+            title="Gear Trains: Ratios Multiply"
             readout={({ raw }) => `A train of ${stagesOf(raw)} stages`}
             controlLabel="Stages"
             controlKey="stages"
@@ -123,7 +123,7 @@ export const L3P13TrainLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Gear Trains: Ratios Multiply, and So Do the Losses"
+            completeSubtitle="How Does Structure Shape Function?"
             completeNote="Multiply the ratios, multiply the losses!"
             phase={phase}
             onStateChange={onStateChange}

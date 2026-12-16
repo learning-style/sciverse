@@ -122,7 +122,7 @@ export const L3P6PressureLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Where the Buoyant Force Comes From"
+            title="Where Buoyant Force Comes From"
             readout={({ raw }) => `Top of the cube ${depthOf(raw)} m down`}
             controlLabel="Depth"
             controlKey="cubeDepth"
@@ -141,7 +141,7 @@ export const L3P6PressureLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Where the Buoyant Force Comes From"
+            completeSubtitle="Why Do Things Float or Sink?"
             completeNote="A difference of pressures: ρ x g x V!"
             phase={phase}
             onStateChange={onStateChange}

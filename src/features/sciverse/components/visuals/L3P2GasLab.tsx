@@ -95,7 +95,7 @@ export const L3P2GasLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="When Density Stops Working"
+            title="A Gas Changes Its Density"
             readout={({ raw }) => `A fixed amount of gas in ${Math.max(20, Math.round(raw))} cm³`}
             controlLabel="Volume"
             controlKey="gasVolume"
@@ -114,7 +114,7 @@ export const L3P2GasLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="When Density Stops Working"
+            completeSubtitle="What Is Everything Made Of?"
             completeNote="pV/T = constant -- in kelvin!"
             phase={phase}
             onStateChange={onStateChange}

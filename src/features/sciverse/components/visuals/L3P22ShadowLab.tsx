@@ -139,7 +139,7 @@ export const L3P22ShadowLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="What the Missing Waves Proved"
+            title="The Earth's Core in Shadow"
             readout={({ raw }) => 'A station ' + angleOf(raw) + ' degrees round'}
             controlLabel="Angle From the Quake"
             controlKey="arcDeg"

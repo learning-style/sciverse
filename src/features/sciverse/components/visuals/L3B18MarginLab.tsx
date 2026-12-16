@@ -122,7 +122,7 @@ export const L3B18MarginLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Both Ends of the Squeeze"
+            title="Oxygen a River Can Spare"
             readout={({ raw }) => 'Water at ' + tempOf(raw) + ' °C'}
             controlLabel="Water Temperature"
             controlKey="marginTemp"

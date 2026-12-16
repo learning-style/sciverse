@@ -114,7 +114,7 @@ export const L2B10DiversityLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Which Meadow Is More Diverse?"
+            completeSubtitle="How Do We Protect Our Planet?"
             completeNote="Square, add, take from 1!"
             phase={phase}
             onStateChange={onStateChange}

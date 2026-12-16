@@ -121,7 +121,7 @@ export const L2P9GrowthLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Two Ways to Measure Growth"
+            completeSubtitle="How Do Things Grow?"
             completeNote="Change over start, times 100%!"
             phase={phase}
             onStateChange={onStateChange}

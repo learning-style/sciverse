@@ -92,7 +92,7 @@ export const L3B17StiffnessLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Fourth Power"
+            title="A Hollow Bone's Stiffness"
             readout={({ raw }) => 'A wall of ' + wallOf(raw) + ' mm'}
             controlLabel="Wall Thickness"
             controlKey="stiffWall"
@@ -111,7 +111,7 @@ export const L3B17StiffnessLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="The Fourth Power"
+            completeSubtitle="How Do Structures Stay Standing?"
             completeNote="Distance to the fourth power!"
             phase={phase}
             onStateChange={onStateChange}

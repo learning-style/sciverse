@@ -142,7 +142,7 @@ export const L3C8CloudLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0f9ff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Clouds Have Flat Bottoms"
+            completeSubtitle="Why Does Weather Change?"
             completeNote="125 m for each degree of gap!"
             phase={phase}
             onStateChange={onStateChange}

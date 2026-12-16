@@ -143,7 +143,7 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="A Slice Through the Wall"
+            title="The Living Film on a Pipe Wall"
             readout={({ raw }) => 'Film ' + filmOf(raw).toFixed(2) + ' mm thick'}
             controlLabel="Film Thickness"
             controlKey="filmThick"

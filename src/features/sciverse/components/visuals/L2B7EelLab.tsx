@@ -100,7 +100,7 @@ export const L2B7EelLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="How an Electric Eel Makes 600 Volts"
+            title="How an Eel Makes 600 Volts"
             readout={({ raw }) => `${cellsOf(raw).toLocaleString()} cells in series`}
             controlLabel="Cells in Series"
             controlKey="cellsInSeries"
@@ -119,7 +119,7 @@ export const L2B7EelLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How an Electric Eel Makes 600 Volts"
+            completeSubtitle="How Does Electricity Work?"
             completeNote="Thousands of tiny pushes in series!"
             phase={phase}
             onStateChange={onStateChange}

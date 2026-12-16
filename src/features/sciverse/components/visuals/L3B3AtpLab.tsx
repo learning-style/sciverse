@@ -116,7 +116,7 @@ export const L3B3AtpLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why Life Pays in Small Change"
+            title="Why a Cell Spends ATP"
             readout={({ raw }) => `${Math.max(1, Math.round(raw))} ATP made from one mole of glucose`}
             controlLabel="ATP per Glucose"
             controlKey="atpPerGlucose"
@@ -135,7 +135,7 @@ export const L3B3AtpLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Life Pays in Small Change"
+            completeSubtitle="Where Does Energy Come From?"
             completeNote="Catch the energy in ATP-sized pieces!"
             phase={phase}
             onStateChange={onStateChange}

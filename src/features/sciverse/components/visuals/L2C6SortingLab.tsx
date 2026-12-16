@@ -146,7 +146,7 @@ export const L2C6SortingLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Sorting Plastic by Floating It"
+            completeSubtitle="Why Do Things Float or Sink?"
             completeNote="Total mass over measured volume!"
             phase={phase}
             onStateChange={onStateChange}

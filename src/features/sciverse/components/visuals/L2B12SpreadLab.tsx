@@ -113,7 +113,7 @@ export const L2B12SpreadLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#f8fafc', '#f5f5f4']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Fast Can a Trait Spread?"
+            completeSubtitle="How Do Hidden Rules Shape Big Patterns?"
             completeNote="Out of the survivors!"
             phase={phase}
             onStateChange={onStateChange}

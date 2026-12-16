@@ -111,7 +111,7 @@ export const L3B4LogSensesLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Senses That Count in Powers of Ten"
+            title="Senses Counting in Powers of Ten"
             readout={({ raw }) => `Weber fraction k = ${weberOf(raw).toFixed(2)}`}
             controlLabel="Weber Fraction"
             controlKey="weberFraction"
@@ -130,7 +130,7 @@ export const L3B4LogSensesLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Senses That Count in Powers of Ten"
+            completeSubtitle="How Do We Sense the World?"
             completeNote="Equal ratios, equal steps!"
             phase={phase}
             onStateChange={onStateChange}

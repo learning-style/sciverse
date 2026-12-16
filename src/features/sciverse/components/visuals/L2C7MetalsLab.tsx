@@ -135,7 +135,7 @@ export const L2C7MetalsLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Choosing Metals for a Battery"
+            completeSubtitle="How Does Electricity Work?"
             completeNote="The + metal minus the − metal!"
             phase={phase}
             onStateChange={onStateChange}

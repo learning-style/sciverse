@@ -116,7 +116,7 @@ export const L2B33BackupLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="The Maths of a Backup Plan"
+            completeSubtitle="How Do Ecosystems Support Human Life?"
             completeNote="Independent defences, not names!"
             phase={phase}
             onStateChange={onStateChange}

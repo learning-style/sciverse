@@ -148,7 +148,7 @@ export const L2P28OutputLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Two Ways to Pump More"
+            title="How Much Blood a Heart Moves"
             readout={({ raw }) => rateOf(raw) + ' beats a minute'}
             controlLabel="Heart Rate"
             controlKey="heartRate"

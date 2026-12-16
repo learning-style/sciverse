@@ -125,7 +125,7 @@ export const L3C1HeatingCurveLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Energy a Thermometer Cannot See"
+            title="Melting Ice and Hidden Energy"
             readout={({ raw }) => `Heating ${Math.max(1, Math.round(raw))} g of water from ice at -20 °C`}
             controlLabel="Mass"
             controlKey="curveMass"
@@ -144,7 +144,7 @@ export const L3C1HeatingCurveLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfeff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="The Energy a Thermometer Cannot See"
+            completeSubtitle="Why Do Things Move?"
             completeNote="Q = mL, and latent means hidden from the thermometer!"
             phase={phase}
             onStateChange={onStateChange}

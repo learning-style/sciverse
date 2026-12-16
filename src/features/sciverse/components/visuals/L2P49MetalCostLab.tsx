@@ -123,7 +123,7 @@ export const L2P49MetalCostLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="The Energy Cost of Metal"
+            completeSubtitle="How Do We Use Earth Resources Responsibly?"
             completeNote="Grade divides everything -- depth only adds!"
             phase={phase}
             onStateChange={onStateChange}

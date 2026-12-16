@@ -162,7 +162,7 @@ export const L2B28OxygenLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Factor With No Room"
+            title="Oxygen a Working Muscle Gets"
             readout={({ raw }) => flowOf(raw) + ' L a minute'}
             controlLabel="Blood Flow"
             controlKey="oxyFlow"

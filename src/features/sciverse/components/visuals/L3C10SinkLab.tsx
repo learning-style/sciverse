@@ -100,7 +100,7 @@ export const L3C10SinkLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfeff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Where Does the CO₂ Go?"
+            completeSubtitle="How Do We Protect Our Planet?"
             completeNote="Turn ppm into tonnes!"
             phase={phase}
             onStateChange={onStateChange}

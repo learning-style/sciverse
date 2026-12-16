@@ -158,7 +158,7 @@ export const L3B24MurrayLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="What Shape Is Worth Building"
+            title="What Radius a Xylem Should Be"
             readout={({ raw }) => 'Vessel radius ' + radiusOf(raw) + ' micrometres'}
             controlLabel="Vessel Radius"
             controlKey="vesselRadius"

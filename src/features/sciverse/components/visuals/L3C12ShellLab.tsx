@@ -109,7 +109,7 @@ export const L3C12ShellLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why the Rows Are 2, 8, 8, 18"
+            title="Rows of the Periodic Table"
             readout={({ raw }) => `${SYMBOLS[atomicOf(raw) - 1]}, atomic number ${atomicOf(raw)}`}
             controlLabel="Atomic Number"
             controlKey="atomicNumber"
@@ -128,7 +128,7 @@ export const L3C12ShellLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why the Rows Are 2, 8, 8, 18"
+            completeSubtitle="How Do Hidden Rules Shape Big Patterns?"
             completeNote="2n², filled in energy order!"
             phase={phase}
             onStateChange={onStateChange}

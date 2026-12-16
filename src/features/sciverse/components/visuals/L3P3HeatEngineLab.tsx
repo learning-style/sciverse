@@ -131,7 +131,7 @@ export const L3P3HeatEngineLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="The Ceiling on Every Heat Engine"
+            completeSubtitle="Where Does Energy Come From?"
             completeNote="1 − Tc/Th, and always in kelvin!"
             phase={phase}
             onStateChange={onStateChange}

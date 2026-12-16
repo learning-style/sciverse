@@ -92,7 +92,7 @@ export const L2P13GearLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Gears and Pulleys: The Same Bargain"
+            title="Gears and Pulleys: One Bargain"
             readout={({ raw }) => `A driver with ${driverOf(raw)} teeth`}
             controlLabel="Driver Teeth"
             controlKey="driverTeeth"
@@ -111,7 +111,7 @@ export const L2P13GearLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Gears and Pulleys: The Same Bargain"
+            completeSubtitle="How Does Structure Shape Function?"
             completeNote="Torque x turns never moves!"
             phase={phase}
             onStateChange={onStateChange}

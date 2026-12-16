@@ -142,7 +142,7 @@ export const L2B31LadderLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Which Rungs Has It Passed?"
+            title="How Many Germs in a Glass?"
             readout={({ raw }) => show(concOf(raw)) + ' per litre'}
             controlLabel="Germs per Litre"
             controlKey="ladderConc"

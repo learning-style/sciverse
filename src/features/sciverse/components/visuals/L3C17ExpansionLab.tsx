@@ -106,7 +106,7 @@ export const L3C17ExpansionLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Steel, of All Metals"
+            completeSubtitle="How Do Structures Stay Standing?"
             completeNote="Steel matches concrete, and concrete protects steel!"
             phase={phase}
             onStateChange={onStateChange}

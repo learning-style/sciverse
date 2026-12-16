@@ -117,7 +117,7 @@ export const L2P29AirLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="What a Monitor Really Tells You"
+            title="Rebreathed Air in a Room"
             readout={({ raw }) => co2Of(raw) + ' ppm on the wall'}
             controlLabel="Room Carbon Dioxide"
             controlKey="p29Co2"

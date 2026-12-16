@@ -150,7 +150,7 @@ export const L2C16CurieLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Hot Before It Stops?"
+            completeSubtitle="How Do Magnets Help Us Navigate and Build Machines?"
             completeNote="Every material has its own Curie temperature!"
             phase={phase}
             onStateChange={onStateChange}

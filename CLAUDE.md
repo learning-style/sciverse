@@ -1390,6 +1390,42 @@ working on the canvas. `check-visual.py` now checks this: a printed
 is a rate, it is regression-tested against this exact line, and it reports 0 across
 the corpus.
 
+**A catchy title is not an orientation, and the FIRST place it has to stop being catchy
+is the title itself.** The entry below fixed L3P28 by rewriting its `note`, and left the
+headline reading *The Beat That Cannot Fill* -- so a later reader looked at L3C31 and said
+the same thing again: *nothing in the visual or at first glance tells me this rung and
+ladder are in a sewer pipe. Why this mystery? This seems to be your style in all lessons.*
+They were right that it is a style, and the audit found it everywhere.
+
+**So the rule is now: the title names the thing you are looking at.** Not the insight, not
+the paradox -- the object. *Falling Down the Ladder* became **A Sewer Runs Out of Oxygen**,
+*The Beat That Cannot Fill* became **A Heart Filling Between Beats**, *The Fourth Power*
+became **A Hollow Bone's Stiffness**, and *Why 6/L Was Not the Whole Story* became **The
+Size Limit on a Cell**. Sixty-eight titles were rewritten. A reader who sees only the
+headline should be able to say what the subject is, and the insight still has the whole
+lesson to arrive in.
+
+**It is also measurable, which is how it stopped being a matter of taste.** `fitText` draws
+the title starting at 22px and floors at 10, across 216px at the 240px panel -- so
+**32 characters is the point at which a headline drops below the 11px readability floor**,
+and **28 titles were already under it**, one of them at 50 characters. Shortening and
+naming the subject turn out to be the same edit nine times out of ten.
+
+**And the audit turned up a second fault nobody had looked for: 101 labs had
+`completeSubtitle` set to their own lab title.** It is supposed to carry the **Big Idea's**
+title -- the question shared by all three of its lessons -- which is exactly why
+`check-lessons` does not word-check it. So the completion screen was repeating the lab
+heading instead of telling the learner which of the fifty questions they had just
+finished, in every lab of Big Ideas 1 to 17. The registry already holds the right string
+in `bigIdeaTitle`, so the repair was mechanical and verifiable.
+
+`check-visual.py` now has `heading_scan`, which reports both: a title over 32 characters,
+and a `completeSubtitle` that is not its Big Idea's title (saying so explicitly when it is
+the lab title instead). It reports **0 across 190 labs**, and its `--selftest` pins a short
+correct heading as quiet, an over-long one as reported, and an echoed subtitle as reported
+-- because a scan that reads real files and finds nothing proves nothing until it has been
+shown to fail.
+
 **A catchy title is not an orientation, and the canvas has to supply one.** A reader
 looking at L3P28 asked the question the whole lab had assumed away: *The Beat That Cannot
 Fill -- filling with WHAT?* Nothing on that canvas said **heart** or **blood**. The

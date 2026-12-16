@@ -118,7 +118,7 @@ export const L2C3CalorimeterLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdfa', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Measuring a Reaction's Energy"
+            completeSubtitle="Where Does Energy Come From?"
             completeNote="Measure the water, divide by the fuel!"
             phase={phase}
             onStateChange={onStateChange}

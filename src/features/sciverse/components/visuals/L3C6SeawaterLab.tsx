@@ -119,7 +119,7 @@ export const L3C6SeawaterLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0f9ff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Cold, Salty Water Sinks"
+            completeSubtitle="Why Do Things Float or Sink?"
             completeNote="1 g/kg of salt is worth about 4 °C!"
             phase={phase}
             onStateChange={onStateChange}

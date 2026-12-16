@@ -140,7 +140,7 @@ export const L3P30VolumeLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Volume That Cannot Exist"
+            title="Where an Injected Drug Goes"
             readout={({ raw }) => doseOf(raw).toLocaleString() + ' ug injected'}
             controlLabel="Dose Injected"
             controlKey="volumeDose"

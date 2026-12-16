@@ -90,7 +90,7 @@ export const L2C10CarbonLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f1f5f9', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="More Carbon Dioxide Than Fuel"
+            completeSubtitle="How Do We Protect Our Planet?"
             completeNote="Carbon x 44 / 12!"
             phase={phase}
             onStateChange={onStateChange}

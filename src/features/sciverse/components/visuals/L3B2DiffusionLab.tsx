@@ -100,7 +100,7 @@ export const L3B2DiffusionLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why 6/L Was Not the Whole Story"
+            title="The Size Limit on a Cell"
             readout={({ raw }) => `Oxygen must wander ${Math.max(5, Math.round(raw))} µm to the centre`}
             controlLabel="Cell Size"
             controlKey="diffusionSize"
@@ -119,7 +119,7 @@ export const L3B2DiffusionLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why 6/L Was Not the Whole Story"
+            completeSubtitle="What Is Everything Made Of?"
             completeNote="t goes as L², and folding cannot help!"
             phase={phase}
             onStateChange={onStateChange}

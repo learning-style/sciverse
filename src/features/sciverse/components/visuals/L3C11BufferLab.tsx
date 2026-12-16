@@ -117,7 +117,7 @@ export const L3C11BufferLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="How Blood Holds Its pH"
+            completeSubtitle="How Do We Stay Healthy?"
             completeNote="Base over acid!"
             phase={phase}
             onStateChange={onStateChange}

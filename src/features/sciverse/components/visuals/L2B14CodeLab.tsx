@@ -149,7 +149,7 @@ export const L2B14CodeLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Why Three Letters?"
+            completeSubtitle="How Is Information Coded and Transmitted?"
             completeNote="letters to the power of positions!"
             phase={phase}
             onStateChange={onStateChange}

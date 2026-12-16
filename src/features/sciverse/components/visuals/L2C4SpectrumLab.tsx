@@ -145,7 +145,7 @@ export const L2C4SpectrumLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="The Numbers Behind the Rainbow"
+            completeSubtitle="How Do We Sense the World?"
             completeNote="f = c / λ, in less than one octave!"
             phase={phase}
             onStateChange={onStateChange}

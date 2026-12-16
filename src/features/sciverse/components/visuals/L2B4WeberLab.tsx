@@ -112,7 +112,7 @@ export const L2B4WeberLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="We Notice Ratios, Not Amounts"
+            title="The Smallest Change We Notice"
             readout={({ raw }) => `Holding ${Math.max(50, Math.round(raw)).toLocaleString()} g`}
             controlLabel="Starting Weight"
             controlKey="startWeight"
@@ -131,7 +131,7 @@ export const L2B4WeberLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="We Notice Ratios, Not Amounts"
+            completeSubtitle="How Do We Sense the World?"
             completeNote="k x starting amount -- the share, not the amount!"
             phase={phase}
             onStateChange={onStateChange}

@@ -871,6 +871,28 @@ def selftest():
              "outlineText(ctx, 'x y', a, b, 'f', ok ? A : B, 'c', w);")),
          ['#94a3b8', '#be123c'])
 
+    # heading_scan, both directions. A reader asked for the Big Idea to be named in the
+    # visual heading, and the audit found two separate faults: titles long enough to
+    # render under 11px, and 101 labs whose completeSubtitle repeated the lab title
+    # instead of naming the Big Idea the learner had just finished.
+    idx = ("    { id: 'l2p99', title: 'X', discipline: 'physics', bigIdea: 99, "
+           "bigIdeaTitle: 'Why Do Pipes Leak?', icon: 'x', accentColor: 'indigo', "
+           "crossLinks: [], level: 2 },\n")
+    ext = '    l2p99: L2P99Lab,\n'
+    good = 'title="A Sewer Runs Out of Oxygen"\ncompleteSubtitle="Why Do Pipes Leak?"\n'
+    long_title = ('title="Why the Smallest Line Is Always Reachable"\n'
+                  'completeSubtitle="Why Do Pipes Leak?"\n')
+    echoed = ('title="A Sewer Runs Out of Oxygen"\n'
+              'completeSubtitle="A Sewer Runs Out of Oxygen"\n')
+    want('a short title naming its Big Idea is quiet',
+         heading_scan(idx, ext, lambda c: good), [])
+    want('an over-long title is reported',
+         len(heading_scan(idx, ext, lambda c: long_title)), 1)
+    want('a completeSubtitle echoing the lab title is reported',
+         len(heading_scan(idx, ext, lambda c: echoed)), 1)
+    want('and it says so explicitly',
+         'it is the lab title' in heading_scan(idx, ext, lambda c: echoed)[0], True)
+
     print('selftest ok' if not bad else 'selftest FAILED (' + str(bad) + ')')
     return 1 if bad else 0
 
@@ -1084,6 +1106,51 @@ def accent_scan():
     return probs
 
 
+TITLE_MAX = 32          # characters: fitText starts at 22px and floors at 10, and
+                        # 216px / (11px * 0.6) is 32, so past this the headline is
+                        # rendering below the 11px readability floor on a phone.
+
+
+def heading_scan(index_src=None, ext_src=None, read_lab=None):
+    """Two things about the big headline, both of which a reader has had to point out.
+
+    A title over TITLE_MAX characters renders below 11px at the 240px panel, so it is
+    quietly illegible rather than loudly broken. And completeSubtitle is meant to carry
+    the BIG IDEA's title -- shared by all three lessons of that Big Idea -- so a lab
+    that repeats its own title there tells the learner nothing about what they finished.
+    101 labs did exactly that.
+    """
+    probs = []
+    if index_src is None or ext_src is None:
+        try:
+            index_src = open(os.path.normpath(LESSON_INDEX)).read()
+            ext_src = open(EXTENDED).read()
+        except OSError:
+            return probs
+    big = dict(re.findall(r"\{ id: '([^']+)'.*?bigIdeaTitle: '([^']+)'", index_src))
+    for lid, comp in re.findall(r'^\s*(l[23]?[pcb]\d+): (\w+),', ext_src, re.M):
+        if read_lab is not None:
+            src = read_lab(comp)
+            if src is None:
+                continue
+        else:
+            path = os.path.join(VISUALS, comp + '.tsx')
+            if not os.path.exists(path):
+                continue
+            src = open(path).read()
+        t = re.search(r'title="([^"]+)"', src)
+        if t and len(t.group(1)) > TITLE_MAX:
+            probs.append(lid + ': title is ' + str(len(t.group(1))) + ' characters, over '
+                         + str(TITLE_MAX) + ', so it renders under 11px: ' + t.group(1))
+        cs = re.search(r'completeSubtitle="([^"]+)"', src)
+        want = big.get(lid)
+        if cs and want and cs.group(1) != want:
+            same = ' (it is the lab title)' if t and cs.group(1) == t.group(1) else ''
+            probs.append(lid + ': completeSubtitle is "' + cs.group(1) + '"' + same
+                         + ' but the Big Idea is "' + want + '"')
+    return probs
+
+
 def main():
     if '--selftest' in sys.argv:
         return selftest()
@@ -1125,6 +1192,10 @@ def main():
     for e in ends:
         print('!! ' + e)
     print(str(len(ends)) + ' meter end-label pair(s) that overlap on a phone')
+    heads = heading_scan()
+    for h in heads:
+        print('!! ' + h)
+    print(str(len(heads)) + ' lab heading(s) too long to read or not naming their Big Idea')
     tiny = tiny_scan()
     orient = orientation_scan()
     print(str(len(orient)) + ' note(s) open with a reading rather than with what the'
@@ -1135,7 +1206,7 @@ def main():
     # L2C30 shipped with haloed text that this checker had already caught: the run was
     # piped through `tail -5`, which cut the count line off above the standing backlogs.
     # So the verdict is repeated LAST, where any truncation still shows it.
-    bad = total + len(mism) + len(ends)
+    bad = total + len(mism) + len(ends) + len(heads)
     print()
     print('RESULT: ' + ('FAIL -- ' + str(bad) + ' problem(s) to fix'
                         if bad else 'clean, 0 problem(s)'))

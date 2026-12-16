@@ -108,7 +108,7 @@ export const L3P17BucklingLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="When Tall Columns Bend"
+            completeSubtitle="How Do Structures Stay Standing?"
             completeNote="Height squared, and stiffness not strength!"
             phase={phase}
             onStateChange={onStateChange}

@@ -147,7 +147,7 @@ export const L2B6HoverLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How a Fish Hovers"
+            completeSubtitle="Why Do Things Float or Sink?"
             completeNote="Gas for volume, no mass!"
             phase={phase}
             onStateChange={onStateChange}

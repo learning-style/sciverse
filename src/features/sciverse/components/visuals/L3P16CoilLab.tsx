@@ -90,7 +90,7 @@ export const L3P16CoilLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Making a Field"
+            title="The Field Inside a Coil"
             readout={({ raw }) => `A coil of ${turnsOf(raw).toLocaleString()} turns per metre`}
             controlLabel="Turns per Metre"
             controlKey="turnsPerMetre"
@@ -109,7 +109,7 @@ export const L3P16CoilLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Making a Field"
+            completeSubtitle="How Do Magnets Help Us Navigate and Build Machines?"
             completeNote="B = μ₀ n I!"
             phase={phase}
             onStateChange={onStateChange}

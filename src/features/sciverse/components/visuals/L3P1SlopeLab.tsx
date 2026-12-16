@@ -133,7 +133,7 @@ export const L3P1SlopeLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Forces on a Slope"
+            completeSubtitle="Why Do Things Move?"
             completeNote="a = g(sin θ − μ cos θ), and the mass cancels!"
             phase={phase}
             onStateChange={onStateChange}

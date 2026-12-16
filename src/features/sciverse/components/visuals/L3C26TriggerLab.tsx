@@ -228,7 +228,7 @@ export const L3C26TriggerLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Day That Is Both"
+            title="When a Rising Bubble Storms"
             readout={({ raw }) => 'The air cools ' + rateOf(raw).toFixed(1) + ' °C/km'}
             controlLabel="The Surroundings' Cooling Rate"
             controlKey="triggerRate"

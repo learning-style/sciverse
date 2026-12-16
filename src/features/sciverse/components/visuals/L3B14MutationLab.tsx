@@ -125,7 +125,7 @@ export const L3B14MutationLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Which Mistakes Matter?"
+            completeSubtitle="How Is Information Coded and Transmitted?"
             completeNote="128 of 192 at the third position!"
             phase={phase}
             onStateChange={onStateChange}

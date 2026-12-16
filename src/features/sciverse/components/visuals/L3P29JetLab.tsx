@@ -178,7 +178,7 @@ export const L3P29JetLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="How Far the Jet Still Matters"
+            title="A Cough Jet Across a Room"
             readout={({ raw }) => distOf(raw) + ' cm from them'}
             controlLabel="Distance From the Mouth"
             controlKey="p29jDist"

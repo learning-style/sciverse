@@ -120,7 +120,7 @@ export const L2P11ColumnLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="What the Blood Pressure Numbers Mean"
+            title="What Blood Pressure Numbers Mean"
             readout={({ raw }) => `A point ${placeText(heightOf(raw))}`}
             controlLabel="Height Above Heart"
             controlKey="heightAboveHeart"
@@ -139,7 +139,7 @@ export const L2P11ColumnLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eff6ff', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="What the Blood Pressure Numbers Mean"
+            completeSubtitle="How Do We Stay Healthy?"
             completeNote="ρ x g x h!"
             phase={phase}
             onStateChange={onStateChange}

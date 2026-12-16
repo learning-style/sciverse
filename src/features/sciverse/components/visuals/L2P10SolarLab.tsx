@@ -113,7 +113,7 @@ export const L2P10SolarLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="How Many Solar Panels Power a Home?"
+            title="Solar Panels to Power a Home"
             readout={({ raw }) => `${areaOf(raw)} m² of panels at 20% efficiency`}
             controlLabel="Panel Area"
             controlKey="panelArea"
@@ -132,7 +132,7 @@ export const L2P10SolarLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#fefce8', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Many Solar Panels Power a Home?"
+            completeSubtitle="How Do We Protect Our Planet?"
             completeNote="Power x time!"
             phase={phase}
             onStateChange={onStateChange}

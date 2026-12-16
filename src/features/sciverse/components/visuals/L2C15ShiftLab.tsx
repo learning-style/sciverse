@@ -125,7 +125,7 @@ export const L2C15ShiftLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Which Way Will It Shift?"
+            completeSubtitle="How Do Systems Find Balance?"
             completeNote="Q against K!"
             phase={phase}
             onStateChange={onStateChange}

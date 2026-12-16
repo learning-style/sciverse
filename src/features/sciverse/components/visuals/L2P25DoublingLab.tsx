@@ -123,7 +123,7 @@ export const L2P25DoublingLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="How Far Ahead Can Anyone Predict?"
+            title="How Far Ahead Can We Forecast?"
             readout={({ raw }) => 'Starting error ' + startOf(raw).toFixed(6) + ' °C'}
             controlLabel="Starting Error"
             controlKey="startingError"

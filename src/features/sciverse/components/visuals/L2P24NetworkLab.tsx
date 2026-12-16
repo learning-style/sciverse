@@ -169,7 +169,7 @@ export const L2P24NetworkLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Which Pipe Should the City Replace?"
+            title="Which Pipe to Replace"
             readout={({ raw }) => 'Trunk pipe ' + trunkOf(raw) + ' L/min'}
             controlLabel="Trunk Pipe"
             controlKey="trunkPipe"

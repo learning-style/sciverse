@@ -110,7 +110,7 @@ export const L2B17HollowLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Why Bones Are Hollow"
+            completeSubtitle="How Do Structures Stay Standing?"
             completeNote="Where the material sits, not how much!"
             phase={phase}
             onStateChange={onStateChange}

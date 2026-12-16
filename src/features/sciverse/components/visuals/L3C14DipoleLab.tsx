@@ -154,7 +154,7 @@ export const L3C14DipoleLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Polar Bonds, Nonpolar Molecule"
+            completeSubtitle="How Is Information Coded and Transmitted?"
             completeNote="2 x bond dipole x cos(A/2)!"
             phase={phase}
             onStateChange={onStateChange}

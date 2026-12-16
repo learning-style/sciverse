@@ -127,7 +127,7 @@ export const L2B20ReadingLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="When Will You Need Reading Glasses?"
+            title="When You Need Reading Glasses"
             readout={({ raw }) => accomOf(raw).toFixed(1) + ' D of accommodation left'}
             controlLabel="Accommodation Left"
             controlKey="accommodationLeft"

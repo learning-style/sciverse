@@ -203,7 +203,7 @@ export const L2B29ClockLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Days Before You Know"
+            title="Spreading Before Symptoms"
             readout={({ raw }) => shareOf(raw) + '% spread before symptoms'}
             controlLabel="Spread Before Symptoms"
             controlKey="b29Share"

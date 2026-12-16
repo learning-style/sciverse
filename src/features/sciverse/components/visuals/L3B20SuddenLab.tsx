@@ -137,7 +137,7 @@ export const L3B20SuddenLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why It Feels Sudden"
+            title="Why Reading Glasses Feel Sudden"
             readout={({ raw }) => 'An eye aged ' + ageOf(raw)}
             controlLabel="Age"
             controlKey="eyeAge"

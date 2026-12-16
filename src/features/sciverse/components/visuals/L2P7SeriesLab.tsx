@@ -107,7 +107,7 @@ export const L2P7SeriesLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why Series Bulbs Glow at a Quarter"
+            title="Series Bulbs at a Quarter"
             readout={({ raw }) => `Battery ${voltsOf(raw).toFixed(1)} V`}
             controlLabel="Battery Voltage"
             controlKey="batteryVoltage"
@@ -126,7 +126,7 @@ export const L2P7SeriesLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Why Series Bulbs Glow at a Quarter"
+            completeSubtitle="How Does Electricity Work?"
             completeNote="I = V / R -- half the push, half the flow!"
             phase={phase}
             onStateChange={onStateChange}

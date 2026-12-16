@@ -124,7 +124,7 @@ export const L2B3LeafLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fefce8', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Much Sunlight a Leaf Keeps"
+            completeSubtitle="Where Does Energy Come From?"
             completeNote="Power x area x time, then one per cent!"
             phase={phase}
             onStateChange={onStateChange}

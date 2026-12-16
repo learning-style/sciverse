@@ -140,7 +140,7 @@ export const L3C7NernstLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why a Battery's Voltage Fades"
+            completeSubtitle="How Does Electricity Work?"
             completeNote="E = E° − (0.0592 / n) x log Q!"
             phase={phase}
             onStateChange={onStateChange}

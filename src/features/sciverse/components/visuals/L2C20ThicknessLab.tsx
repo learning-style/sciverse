@@ -121,7 +121,7 @@ export const L2C20ThicknessLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Thinner, But Heavier?"
+            title="A Thinner Lens, Denser Glass"
             readout={({ raw }) => 'A material with n = ' + indexOf(raw).toFixed(3)}
             controlLabel="Refractive Index"
             controlKey="materialIndex"

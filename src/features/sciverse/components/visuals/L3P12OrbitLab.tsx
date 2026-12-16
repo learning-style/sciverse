@@ -112,7 +112,7 @@ export const L3P12OrbitLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="How Fast Must It Orbit?"
+            completeSubtitle="How Do Hidden Rules Shape Big Patterns?"
             completeNote="v = √(g x r)!"
             phase={phase}
             onStateChange={onStateChange}

@@ -194,7 +194,7 @@ export const L3B6BladderLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Sac That Cannot Hold Still"
+            title="A Fish's Swim Bladder"
             readout={({ raw }) => depthOf(raw) + ' m down'}
             controlLabel="Depth Below the Surface"
             controlKey="bladderDepth"

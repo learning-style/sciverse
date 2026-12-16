@@ -133,7 +133,7 @@ export const L3C31LadderLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Falling Down the Ladder"
+            title="A Sewer Runs Out of Oxygen"
             readout={({ raw }) => 'A journey of ' + timeOf(raw) + ' hours'}
             controlLabel="Journey Time"
             controlKey="ladderHours"

@@ -107,7 +107,7 @@ export const L3C9OxideLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="What the P and K Numbers Really Mean"
+            title="What a Fertiliser Bag Means"
             readout={({ raw }) => `Label number ${numberOf(raw)}`}
             controlLabel="Label Number"
             controlKey="labelNumber"
@@ -126,7 +126,7 @@ export const L3C9OxideLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="What the P and K Numbers Really Mean"
+            completeSubtitle="How Do Things Grow?"
             completeNote="Oxide number times the share!"
             phase={phase}
             onStateChange={onStateChange}

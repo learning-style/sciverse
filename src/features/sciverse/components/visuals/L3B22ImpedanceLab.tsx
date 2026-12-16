@@ -178,7 +178,7 @@ export const L3B22ImpedanceLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why There Is an Echo at All"
+            title="Why Tissue Echoes a Scan"
             readout={({ raw }) => 'A pulse in ' + pick(raw)[0]}
             controlLabel="Near Side"
             controlKey="nearZ"

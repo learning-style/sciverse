@@ -202,7 +202,7 @@ export const L3C27BranchLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Where the Bond Count Comes From"
+            title="Counting Bonds in Starch"
             readout={({ raw }) => starchOf(raw) + ' g of starch'}
             controlLabel="Starch"
             controlKey="starchGrams"

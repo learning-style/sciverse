@@ -165,7 +165,7 @@ export const L2C8DewPointLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0f9ff', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Why Cold Things Get Wet"
+            completeSubtitle="Why Does Weather Change?"
             completeNote="Below the dew point, water condenses!"
             phase={phase}
             onStateChange={onStateChange}

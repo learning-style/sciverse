@@ -146,7 +146,7 @@ export const L3P10WindLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#e0f2fe', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Wind Speed Matters So Much"
+            completeSubtitle="How Do We Protect Our Planet?"
             completeNote="Average the power, not the speed!"
             phase={phase}
             onStateChange={onStateChange}

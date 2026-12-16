@@ -157,7 +157,7 @@ export const L3P28FillingLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Beat That Cannot Fill"
+            title="A Heart Filling Between Beats"
             readout={({ raw }) => 'a heart at ' + rateOf(raw) + ' beats a minute'}
             controlLabel="Heart Rate"
             controlKey="beatRate"

@@ -122,7 +122,7 @@ export const L3C13DensityLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="How Tightly Do the Chains Pack?"
+            completeSubtitle="How Does Structure Shape Function?"
             completeNote="f = (density − 0.85) / 0.15!"
             phase={phase}
             onStateChange={onStateChange}

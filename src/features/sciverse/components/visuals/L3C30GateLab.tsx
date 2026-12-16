@@ -177,7 +177,7 @@ export const L3C30GateLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Two Walls, Opposite Demands"
+            title="A Drug's Two Walls"
             readout={({ raw }) => 'log P ' + logOf(raw).toFixed(1)}
             controlLabel="How Greasy the Drug Is"
             controlKey="gateLogP"

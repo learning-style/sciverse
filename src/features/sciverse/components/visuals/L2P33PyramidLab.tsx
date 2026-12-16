@@ -109,7 +109,7 @@ export const L2P33PyramidLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="The Energy Pyramid, In Numbers"
+            completeSubtitle="How Do Ecosystems Support Human Life?"
             completeNote="Efficiency beats abundance -- every single time!"
             phase={phase}
             onStateChange={onStateChange}

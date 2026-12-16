@@ -127,7 +127,7 @@ export const L2P6FloatLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="How Much of an Iceberg Is Hidden?"
+            title="How Much Iceberg Is Hidden?"
             readout={({ raw }) => `Object density ${objectOf(raw).toFixed(2)} g/cm³`}
             controlLabel="Object Density"
             controlKey="objectDensity"
@@ -146,7 +146,7 @@ export const L2P6FloatLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Much of an Iceberg Is Hidden?"
+            completeSubtitle="Why Do Things Float or Sink?"
             completeNote="Object density over liquid density!"
             phase={phase}
             onStateChange={onStateChange}

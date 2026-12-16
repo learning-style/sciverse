@@ -137,7 +137,7 @@ export const L2C31RiverLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Count the River It Spends"
+            title="River Spent per Litre of Sewage"
             readout={({ raw }) => 'Oxygen demand ' + bodOf(raw) + ' mg/L'}
             controlLabel="Oxygen Demand of the Discharge"
             controlKey="riverBod"

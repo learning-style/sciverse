@@ -245,7 +245,7 @@ export const L3B5SkinLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Gland and the Air"
+            title="Where Sweat Does Its Cooling"
             readout={({ raw }) => humidOf(raw) + '% humidity'}
             controlLabel="Humidity"
             controlKey="skinHumidity"

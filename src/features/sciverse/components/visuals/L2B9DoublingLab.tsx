@@ -122,7 +122,7 @@ export const L2B9DoublingLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Many Doublings Make a Body?"
+            completeSubtitle="How Do Things Grow?"
             completeNote="Start x 2ⁿ!"
             phase={phase}
             onStateChange={onStateChange}

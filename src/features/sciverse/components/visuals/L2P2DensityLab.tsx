@@ -108,7 +108,7 @@ export const L2P2DensityLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="What Is It Made Of?"
+            completeSubtitle="What Is Everything Made Of?"
             completeNote="ρ = m/V, and the size cancels!"
             phase={phase}
             onStateChange={onStateChange}

@@ -114,7 +114,7 @@ export const L2P8ConductionLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Fast Heat Leaks"
+            completeSubtitle="Why Does Weather Change?"
             completeNote="k x A x ΔT / d!"
             phase={phase}
             onStateChange={onStateChange}

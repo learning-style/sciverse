@@ -91,7 +91,7 @@ export const L2B15BalanceLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="When Do the Numbers Hold Steady?"
+            title="Hares and Lynx in Balance"
             readout={({ raw }) => `A wood with ${lynxOf(raw)} lynx`}
             controlLabel="Number of Lynx"
             controlKey="lynxCount"
@@ -110,7 +110,7 @@ export const L2B15BalanceLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="When Do the Numbers Hold Steady?"
+            completeSubtitle="How Do Systems Find Balance?"
             completeNote="births minus losses!"
             phase={phase}
             onStateChange={onStateChange}

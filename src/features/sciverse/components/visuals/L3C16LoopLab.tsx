@@ -139,7 +139,7 @@ export const L3C16LoopLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Some Magnets Stay"
+            completeSubtitle="How Do Magnets Help Us Navigate and Build Machines?"
             completeNote="Loop area is the heat per lap!"
             phase={phase}
             onStateChange={onStateChange}

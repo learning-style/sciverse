@@ -110,7 +110,7 @@ export const L2B16CuesLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Two Cues Beat One"
+            title="A Bird Combining Two Cues"
             readout={({ raw }) => `A bird averaging ${cuesOf(raw)} cue${cuesOf(raw) === 1 ? '' : 's'}`}
             controlLabel="Number of Cues"
             controlKey="cueCount"
@@ -129,7 +129,7 @@ export const L2B16CuesLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Two Cues Beat One"
+            completeSubtitle="How Do Magnets Help Us Navigate and Build Machines?"
             completeNote="error / √n!"
             phase={phase}
             onStateChange={onStateChange}

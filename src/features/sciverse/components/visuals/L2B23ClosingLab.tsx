@@ -120,7 +120,7 @@ export const L2B23ClosingLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Round or a Line?"
+            title="Closing a Wound: Round or Long"
             readout={({ raw }) => 'A wound of ' + areaOf(raw) + ' square millimetres'}
             controlLabel="Wound Area"
             controlKey="woundArea"

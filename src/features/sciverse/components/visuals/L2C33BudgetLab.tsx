@@ -138,7 +138,7 @@ export const L2C33BudgetLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0f9ff', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="The Carbon Budget"
+            completeSubtitle="How Do Ecosystems Support Human Life?"
             completeNote="Energy compounds. Matter balances."
             phase={phase}
             onStateChange={onStateChange}

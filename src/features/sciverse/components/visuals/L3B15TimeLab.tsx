@@ -144,7 +144,7 @@ export const L3B15TimeLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Ceiling a Body Sets"
+            title="A Lynx: Hunting or Handling"
             readout={({ raw }) => haresOf(raw) + ' hares'}
             controlLabel="Hares in the Wood"
             controlKey="woodHares"

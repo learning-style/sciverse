@@ -141,7 +141,7 @@ export const L2C5HenryLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Much Gas a Drink Can Hold"
+            completeSubtitle="How Can a Small Force Do a Big Job?"
             completeNote="Dissolved gas = k x pressure!"
             phase={phase}
             onStateChange={onStateChange}

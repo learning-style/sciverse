@@ -191,7 +191,7 @@ export const L3B27BrushBorderLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Enzyme That Cannot Leave"
+            title="Enzymes Anchored in the Gut"
             readout={({ raw }) => villiOf(raw) + ' microvilli'}
             controlLabel="Microvilli"
             controlKey="brushVilli"

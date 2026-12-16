@@ -128,7 +128,7 @@ export const L2P17ColumnLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Much Can It Carry?"
+            completeSubtitle="How Do Structures Stay Standing?"
             completeNote="Force per area, not force alone!"
             phase={phase}
             onStateChange={onStateChange}

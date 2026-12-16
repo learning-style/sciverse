@@ -159,7 +159,7 @@ export const L3C22LadderLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Where the Lines Come From"
+            title="Hydrogen's Spectral Lines"
             readout={({ raw }) => 'An electron falling from n = ' + upOf(raw)}
             controlLabel="Upper Level"
             controlKey="upperN"

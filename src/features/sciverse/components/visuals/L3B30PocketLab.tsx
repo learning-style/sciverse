@@ -127,7 +127,7 @@ export const L3B30PocketLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Count the Pockets That Are Full"
+            title="Receptors: Airway and Heart"
             readout={({ raw }) => puffsOf(raw) + (puffsOf(raw) === 1 ? ' puff' : ' puffs')}
             controlLabel="Dose, in Puffs"
             controlKey="pocketPuffs"

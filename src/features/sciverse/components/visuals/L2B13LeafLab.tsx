@@ -124,7 +124,7 @@ export const L2B13LeafLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="The Leaf's Bargain"
+            completeSubtitle="How Does Structure Shape Function?"
             completeNote="One hole, two jobs!"
             phase={phase}
             onStateChange={onStateChange}

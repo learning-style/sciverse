@@ -116,7 +116,7 @@ export const L3B13StomataLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Stomata Sit Half Open"
+            completeSubtitle="How Does Structure Shape Function?"
             completeNote="Straight line against a bending curve!"
             phase={phase}
             onStateChange={onStateChange}

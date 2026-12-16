@@ -125,7 +125,7 @@ export const L2B1LeverLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="The Lever in Your Arm"
+            completeSubtitle="Why Do Things Move?"
             completeNote="Moments match, not forces!"
             phase={phase}
             onStateChange={onStateChange}

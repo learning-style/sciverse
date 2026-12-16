@@ -164,7 +164,7 @@ export const L2P16CompassLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Far Off Is North?"
+            completeSubtitle="How Do Magnets Help Us Navigate and Build Machines?"
             completeNote="total field x cos(dip)!"
             phase={phase}
             onStateChange={onStateChange}

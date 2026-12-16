@@ -152,7 +152,7 @@ export const L3P4SoundSpeedLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Sound Races Through Steel"
+            completeSubtitle="How Do We Sense the World?"
             completeNote="v = √(B / ρ) -- stiffness compared with density!"
             phase={phase}
             onStateChange={onStateChange}

@@ -102,7 +102,7 @@ export const L3C25BranchLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="When a Chain Hands Back Two"
+            title="One Chlorine Atom in Ozone"
             readout={({ raw }) => 'Carriers handed back b = ' + bOf(raw).toFixed(2)}
             controlLabel="Carriers Handed Back b"
             controlKey="branchRatio"

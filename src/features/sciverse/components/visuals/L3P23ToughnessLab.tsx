@@ -120,7 +120,7 @@ export const L3P23ToughnessLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why a Scratch Does Not Break a Girder"
+            title="A Scratch in a Steel Girder"
             readout={({ raw }) => 'A crack in ' + matOf(raw)[0]}
             controlLabel="Material"
             controlKey="crackMat"

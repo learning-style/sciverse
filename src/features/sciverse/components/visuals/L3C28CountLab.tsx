@@ -172,7 +172,7 @@ export const L3C28CountLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Store That Takes No Water"
+            title="Storing Sugar as Glycogen"
             readout={({ raw }) => 'a liver cell storing ' + gramsOf(raw) + ' g'}
             controlLabel="Sugar Stored"
             controlKey="sugarStored"

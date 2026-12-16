@@ -132,7 +132,7 @@ export const L3C3BondEnergyLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdfa', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Where a Fuel's Energy Really Is"
+            completeSubtitle="Where Does Energy Come From?"
             completeNote="Break first, then make!"
             phase={phase}
             onStateChange={onStateChange}

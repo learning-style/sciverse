@@ -140,7 +140,7 @@ export const L3P7InternalLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why a Battery Sags Under Load"
+            completeSubtitle="How Does Electricity Work?"
             completeNote="V = ε − I x r!"
             phase={phase}
             onStateChange={onStateChange}

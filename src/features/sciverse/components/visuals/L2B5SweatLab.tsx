@@ -120,7 +120,7 @@ export const L2B5SweatLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff7ed', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Why Sweat Works"
+            completeSubtitle="How Can a Small Force Do a Big Job?"
             completeNote="2,400 joules in every gram of sweat!"
             phase={phase}
             onStateChange={onStateChange}

@@ -174,7 +174,7 @@ export const L3P9SCurveLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Growth Slows Down"
+            completeSubtitle="How Do Things Grow?"
             completeNote="Fastest at half the full height!"
             phase={phase}
             onStateChange={onStateChange}

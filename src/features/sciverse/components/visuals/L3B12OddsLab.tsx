@@ -119,7 +119,7 @@ export const L3B12OddsLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#f8fafc', '#f5f5f4']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="How Long Does a Trait Take?"
+            completeSubtitle="How Do Hidden Rules Shape Big Patterns?"
             completeNote="Odds multiply; logs run it backwards!"
             phase={phase}
             onStateChange={onStateChange}

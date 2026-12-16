@@ -157,7 +157,7 @@ export const L3P21TideForceLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why the Sun Raises a Smaller Tide"
+            title="Why the Sun's Tide Is Smaller"
             readout={({ raw }) => 'A body of ' + show(massOf(raw)) + ' Moon masses'}
             controlLabel="Mass of the Body"
             controlKey="bodyMass"

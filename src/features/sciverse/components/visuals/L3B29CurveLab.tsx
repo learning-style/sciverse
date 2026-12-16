@@ -176,7 +176,7 @@ export const L3B29CurveLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Curve Behind the Share"
+            title="A Virus Load, Day by Day"
             readout={({ raw }) => {
                 const p = peakOf(raw);
                 return p < 0 ? 'peak ' + (-p).toFixed(1) + ' d before symptoms'

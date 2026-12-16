@@ -114,7 +114,7 @@ export const L2P3RampLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Balancing the Energy Books"
+            completeSubtitle="Where Does Energy Come From?"
             completeNote="v = √(2gh), and the mass cancels!"
             phase={phase}
             onStateChange={onStateChange}

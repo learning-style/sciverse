@@ -132,7 +132,7 @@ export const L3C20ColourLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Price of Thin"
+            title="A Thin Lens and Its Colours"
             readout={({ raw }) => 'A lens of ' + powerOf(raw).toFixed(1) + ' D'}
             controlLabel="Lens Power"
             controlKey="colourPower"

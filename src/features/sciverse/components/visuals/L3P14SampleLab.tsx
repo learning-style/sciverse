@@ -136,7 +136,7 @@ export const L3P14SampleLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Turning a Wave into Numbers"
+            completeSubtitle="How Is Information Coded and Transmitted?"
             completeNote="twice the highest frequency!"
             phase={phase}
             onStateChange={onStateChange}

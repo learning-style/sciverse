@@ -104,7 +104,7 @@ export const L2C9FertiliserLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Reading a Bag of Plant Food"
+            completeSubtitle="How Do Things Grow?"
             completeNote="Nutrient x 100 / percentage!"
             phase={phase}
             onStateChange={onStateChange}

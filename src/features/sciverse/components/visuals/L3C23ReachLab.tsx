@@ -127,7 +127,7 @@ export const L3C23ReachLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why a Scratch in the Zinc Does Not Matter"
+            title="A Scratch in the Zinc"
             readout={({ raw }) => 'A bare strip ' + widthOf(raw) + ' mm wide'}
             controlLabel="Scratch Width"
             controlKey="bareWidth"

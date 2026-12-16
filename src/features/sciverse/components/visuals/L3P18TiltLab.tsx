@@ -123,7 +123,7 @@ export const L3P18TiltLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why the Outside of the Bend?"
+            title="Why a River Bend Tilts"
             readout={({ raw }) => 'Water at ' + speedOf(raw).toFixed(1) + ' m/s'}
             controlLabel="Flow Speed"
             controlKey="bendSpeed"

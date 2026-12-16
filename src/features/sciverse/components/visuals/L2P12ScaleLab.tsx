@@ -109,7 +109,7 @@ export const L2P12ScaleLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Gravity by Distance"
+            completeSubtitle="How Do Hidden Rules Shape Big Patterns?"
             completeNote="Distance from the centre, squared!"
             phase={phase}
             onStateChange={onStateChange}

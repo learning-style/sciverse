@@ -127,7 +127,7 @@ export const L2B8FoxLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Cold Can a Fox Get?"
+            completeSubtitle="Why Does Weather Change?"
             completeNote="Heat made = heat lost!"
             phase={phase}
             onStateChange={onStateChange}

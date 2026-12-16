@@ -118,7 +118,7 @@ export const L2C11DilutionLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Ten Times for Every Step"
+            completeSubtitle="How Do We Stay Healthy?"
             completeNote="Ten times a step!"
             phase={phase}
             onStateChange={onStateChange}

@@ -144,7 +144,7 @@ export const L3P15SwingLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="How Big Is the Swing?"
+            completeSubtitle="How Do Systems Find Balance?"
             completeNote="T = T₀ (1 + θ²/16)!"
             phase={phase}
             onStateChange={onStateChange}

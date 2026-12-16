@@ -116,7 +116,7 @@ export const L2C2FormulaMassLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="What Does an Atom Weigh?"
+            completeSubtitle="What Is Everything Made Of?"
             completeNote="Count the atoms, add the masses!"
             phase={phase}
             onStateChange={onStateChange}

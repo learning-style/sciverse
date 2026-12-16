@@ -162,7 +162,7 @@ export const L2B22EchoLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="How Deep and How Fine?"
+            title="Scan Depth and Detail"
             readout={({ raw }) => 'An echo at ' + timeOf(raw) + ' microseconds'}
             controlLabel="Echo Time"
             controlKey="echoUs"

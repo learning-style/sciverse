@@ -122,7 +122,7 @@ export const L3P8GlazingLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Double Glazing Works"
+            completeSubtitle="Why Does Weather Change?"
             completeNote="U = 1 / R total!"
             phase={phase}
             onStateChange={onStateChange}

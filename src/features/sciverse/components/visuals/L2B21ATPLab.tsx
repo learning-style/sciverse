@@ -114,7 +114,7 @@ export const L2B21ATPLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="How Much Head Start?"
+            title="A Cell's Tiny Energy Store"
             readout={({ raw }) => 'A pool of ' + poolOf(raw) + ' g of ATP'}
             controlLabel="ATP Pool"
             controlKey="atpPool"

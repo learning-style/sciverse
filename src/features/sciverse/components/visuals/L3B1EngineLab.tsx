@@ -142,7 +142,7 @@ export const L3B1EngineLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="The Body as an Engine"
+            completeSubtitle="Why Do Things Move?"
             completeNote="Levers trade force for distance; evaporation does the cooling!"
             phase={phase}
             onStateChange={onStateChange}

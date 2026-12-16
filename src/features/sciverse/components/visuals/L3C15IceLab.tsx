@@ -136,7 +136,7 @@ export const L3C15IceLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Powers, Not Just Ratios"
+            title="Powers in an Equilibrium"
             readout={({ raw }) => `Starting with ${startOf(raw).toFixed(2)} mol/L of each`}
             controlLabel="Starting Concentration"
             controlKey="startConc"
@@ -155,7 +155,7 @@ export const L3C15IceLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Powers, Not Just Ratios"
+            completeSubtitle="How Do Systems Find Balance?"
             completeNote="Kc = [HI]² / ([H₂][I₂])!"
             phase={phase}
             onStateChange={onStateChange}

@@ -130,7 +130,7 @@ export const L3B21SignalLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="A Small Store Is a Fast Sensor"
+            title="A Cell on a Tiny ATP Store"
             readout={({ raw }) => 'A cell resting at ' + ratioOf(raw) + ' to 1'}
             controlLabel="Resting ATP to ADP Ratio"
             controlKey="restingRatio"

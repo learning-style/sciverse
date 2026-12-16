@@ -112,7 +112,7 @@ export const L2C17SteelLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Much Steel Does It Need?"
+            completeSubtitle="How Do Structures Stay Standing?"
             completeNote="A little steel replaces a lot of concrete!"
             phase={phase}
             onStateChange={onStateChange}

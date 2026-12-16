@@ -114,7 +114,7 @@ export const L2C12PredictLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Predicting a Missing Element"
+            completeSubtitle="How Do Hidden Rules Shape Big Patterns?"
             completeNote="Add four, divide by four!"
             phase={phase}
             onStateChange={onStateChange}

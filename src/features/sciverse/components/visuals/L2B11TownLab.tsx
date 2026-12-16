@@ -104,7 +104,7 @@ export const L2B11TownLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Well Does a Vaccine Work?"
+            completeSubtitle="How Do We Stay Healthy?"
             completeNote="Compare risks, not counts!"
             phase={phase}
             onStateChange={onStateChange}

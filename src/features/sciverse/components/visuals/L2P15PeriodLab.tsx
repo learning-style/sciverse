@@ -139,7 +139,7 @@ export const L2P15PeriodLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Long Is the Swing?"
+            completeSubtitle="How Do Systems Find Balance?"
             completeNote="T = 2π √(L/g)!"
             phase={phase}
             onStateChange={onStateChange}

@@ -117,7 +117,7 @@ export const L3C24ControlLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Product That Forms First"
+            title="Two Products, One Reaction"
             readout={({ raw }) => 'Energy gap ' + gapOf(raw).toFixed(1) + ' kJ/mol'}
             controlLabel="Energy Gap"
             controlKey="energyGap"

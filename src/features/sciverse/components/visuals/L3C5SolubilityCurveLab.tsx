@@ -134,7 +134,7 @@ export const L3C5SolubilityCurveLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why Warm Drinks Lose Their Fizz"
+            completeSubtitle="How Can a Small Force Do a Big Job?"
             completeNote="The heat of dissolving sets the slope!"
             phase={phase}
             onStateChange={onStateChange}

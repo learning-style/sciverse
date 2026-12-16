@@ -139,7 +139,7 @@ export const L2C24JunctionLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why a Bigger Flame Is Not a Safer Flame"
+            title="A Bigger Flame Is Not Safer"
             readout={({ raw }) => 'Route to CO2 ' + co2Of(raw) + ' g/min'}
             controlLabel="Route to CO2"
             controlKey="routeCO2"

@@ -113,7 +113,7 @@ export const L3B10HabitatLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="How Much Habitat, How Many Species?"
+            title="Habitat Area and Species Count"
             readout={({ raw }) => `${areaOf(raw).toLocaleString()} km² of forest left`}
             controlLabel="Forest Area"
             controlKey="forestArea"
@@ -132,7 +132,7 @@ export const L3B10HabitatLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#f0fdf4', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="How Much Habitat, How Many Species?"
+            completeSubtitle="How Do We Protect Our Planet?"
             completeNote="The last pieces matter most!"
             phase={phase}
             onStateChange={onStateChange}

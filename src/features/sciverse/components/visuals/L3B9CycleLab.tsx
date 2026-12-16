@@ -118,7 +118,7 @@ export const L3B9CycleLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Timing the Cell Cycle"
+            completeSubtitle="How Do Things Grow?"
             completeNote="Share of cells, share of time!"
             phase={phase}
             onStateChange={onStateChange}

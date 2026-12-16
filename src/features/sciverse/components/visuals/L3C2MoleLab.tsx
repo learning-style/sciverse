@@ -109,7 +109,7 @@ export const L3C2MoleLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdfa', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Counting the Uncountable"
+            completeSubtitle="What Is Everything Made Of?"
             completeNote="n = m / M, and the grams cancel!"
             phase={phase}
             onStateChange={onStateChange}

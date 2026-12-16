@@ -101,7 +101,7 @@ export const L2P1ForceLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Force, Mass and Acceleration"
+            completeSubtitle="Why Do Things Move?"
             completeNote="Net force in the numerator, mass in the denominator!"
             phase={phase}
             onStateChange={onStateChange}

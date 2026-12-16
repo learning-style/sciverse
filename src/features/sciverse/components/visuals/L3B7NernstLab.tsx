@@ -140,7 +140,7 @@ export const L3B7NernstLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="The Battery in Every Nerve Cell"
+            completeSubtitle="How Does Electricity Work?"
             completeNote="Every nerve cell is a battery!"
             phase={phase}
             onStateChange={onStateChange}

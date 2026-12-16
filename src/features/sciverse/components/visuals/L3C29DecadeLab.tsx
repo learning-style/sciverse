@@ -136,7 +136,7 @@ export const L3C29DecadeLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Twenty Seconds"
+            title="Germs Left After Washing"
             readout={({ raw }) => secsOf(raw) + ' s of scrubbing'}
             controlLabel="Seconds of Scrubbing"
             controlKey="c29dSecs"

@@ -147,7 +147,7 @@ export const L3B8PawLab = ({ state, onStateChange }: Props) => {
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="How a Fox Keeps Its Feet Cold"
+            completeSubtitle="Why Does Weather Change?"
             completeNote="Countercurrent exchange!"
             phase={phase}
             onStateChange={onStateChange}

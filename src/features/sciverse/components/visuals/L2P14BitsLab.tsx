@@ -116,7 +116,7 @@ export const L2P14BitsLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#eef2ff', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Many Bits?"
+            completeSubtitle="How Is Information Coded and Transmitted?"
             completeNote="patterns = 2 to the power n!"
             phase={phase}
             onStateChange={onStateChange}

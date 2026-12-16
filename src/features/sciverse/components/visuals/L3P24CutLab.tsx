@@ -159,7 +159,7 @@ export const L3P24CutLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why the Smallest Line Is Always Reachable"
+            title="The Bottleneck in a Network"
             readout={({ raw }) => 'Pipe to the upper junction ' + suOf(raw) + ' L/min'}
             controlLabel="Pipe to the Upper Junction"
             controlKey="pipeUpper"

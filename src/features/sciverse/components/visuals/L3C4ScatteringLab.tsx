@@ -114,7 +114,7 @@ export const L3C4ScatteringLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Fourth Power That Colours the Sky"
+            title="Why the Sky Is Blue"
             readout={({ raw }) => `Wavelength ${Math.max(380, Math.round(raw))} nm`}
             controlLabel="Wavelength"
             controlKey="wavelength"
@@ -133,7 +133,7 @@ export const L3C4ScatteringLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0f9ff', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="The Fourth Power That Colours the Sky"
+            completeSubtitle="How Do We Sense the World?"
             completeNote="1 / λ⁴ -- blue fills the sky, red is left in the beam!"
             phase={phase}
             onStateChange={onStateChange}

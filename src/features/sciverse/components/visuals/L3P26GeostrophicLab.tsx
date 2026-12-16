@@ -203,7 +203,7 @@ export const L3P26GeostrophicLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="Why the Wind Blows Along the Lines"
+            title="Why Wind Blows Along Isobars"
             readout={({ raw }) => 'Pressure gradient ' + gradOf(raw).toFixed(1) + ' hPa/100km'}
             controlLabel="Pressure Gradient"
             controlKey="geoGradient"

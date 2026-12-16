@@ -100,7 +100,7 @@ export const L2C13ChainLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Long Is a Polymer Chain?"
+            completeSubtitle="How Does Structure Shape Function?"
             completeNote="Chain mass over unit mass!"
             phase={phase}
             onStateChange={onStateChange}

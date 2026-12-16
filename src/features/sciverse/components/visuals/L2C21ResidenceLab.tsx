@@ -106,7 +106,7 @@ export const L2C21ResidenceLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="How Long Does a Carbon Atom Stay?"
+            title="How Long a Carbon Atom Stays"
             readout={({ raw }) => 'A store of ' + reservoirOf(raw).toLocaleString() + ' GtC'}
             controlLabel="Reservoir Size"
             controlKey="carbonReservoir"

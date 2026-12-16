@@ -91,7 +91,7 @@ export const L2C1HeatLab = ({ state, onStateChange }: Props) => {
             accent="emerald"
             sky={['#f0fdfa', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="How Much Heat?"
+            completeSubtitle="Why Do Things Move?"
             completeNote="Q = m x c x dT -- within one state!"
             phase={phase}
             onStateChange={onStateChange}

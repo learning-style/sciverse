@@ -242,7 +242,7 @@ export const L3B16HeadLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Compass That Cannot Say North"
+            title="How a Bird Senses the Field"
             readout={({ raw }) => 'the field dips ' + incOf(raw) + '°'}
             controlLabel="Field Angle Into the Ground"
             controlKey="fieldDip"

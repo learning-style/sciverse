@@ -135,7 +135,7 @@ export const L2C25ChainLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="One Atom, a Hundred Thousand Molecules"
+            title="One Atom, 100,000 Molecules"
             readout={({ raw }) => 'Stopped 1 cycle in ' + big(stopOf(raw))}
             controlLabel="Chance of Being Stopped"
             controlKey="stopChance"

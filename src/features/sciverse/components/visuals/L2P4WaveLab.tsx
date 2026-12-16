@@ -155,7 +155,7 @@ export const L2P4WaveLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 2 Complete!"
-            completeSubtitle="Why Bats Squeak So High"
+            completeSubtitle="How Do We Sense the World?"
             completeNote="v = f x λ -- short waves find small things!"
             phase={phase}
             onStateChange={onStateChange}

@@ -121,7 +121,7 @@ export const L3P5JackLab = ({ state, onStateChange }: Props) => {
             accent="indigo"
             sky={['#f8fafc', '#f8fafc']}
             completeTitle="Level 3 Complete!"
-            completeSubtitle="Why a Jack Holds Its Load"
+            completeSubtitle="How Can a Small Force Do a Big Job?"
             completeNote="Self-locking at 50% or less!"
             phase={phase}
             onStateChange={onStateChange}
