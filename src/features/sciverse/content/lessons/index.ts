@@ -343,6 +343,12 @@ import { getL2B31Script } from './l2b31-how-many-germs-does-it-take';
 import { getL3P31Script } from './l3p31-a-sewer-cannot-climb';
 import { getL3C31Script } from './l3c31-when-the-oxygen-runs-out';
 import { getL3B31Script } from './l3b31-the-life-is-on-the-wall';
+import { getL2P32Script } from './l2p32-nothing-wins-the-contest';
+import { getL2C32Script } from './l2c32-the-peak-is-not-where-the-smoke-is';
+import { getL2B32Script } from './l2b32-the-escalator-that-stops';
+import { getL3P32Script } from './l3p32-the-hardest-size-to-catch';
+import { getL3C32Script } from './l3c32-the-cycle-that-makes-nothing';
+import { getL3B32Script } from './l3b32-the-damage-is-the-repair';
 import { getL3P16Script } from './l3p16-making-a-field';
 import { getL3C16Script } from './l3c16-why-magnets-stay';
 import { getL3B16Script } from './l3b16-the-compass-that-cannot-say-north';
@@ -1462,6 +1468,12 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l3p31': getL3P31Script,
     'l3c31': getL3C31Script,
     'l3b31': getL3B31Script,
+    'l2p32': getL2P32Script,
+    'l2c32': getL2C32Script,
+    'l2b32': getL2B32Script,
+    'l3p32': getL3P32Script,
+    'l3c32': getL3C32Script,
+    'l3b32': getL3B32Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -2068,6 +2080,12 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'l3p31', title: 'A Sewer Cannot Climb', subtitle: 'An open channel spends depth and never earns it back', discipline: 'physics', bigIdea: 31, bigIdeaTitle: 'How Do Cities Move Water and Waste?', icon: '🚰', accentColor: 'indigo', crossLinks: ['l2p31', 'l3c31'], level: 3 },
     { id: 'l3c31', title: 'When the Oxygen Runs Out', subtitle: 'A sewer falls past an empty rung to sulfate', discipline: 'chemistry', bigIdea: 31, bigIdeaTitle: 'How Do Cities Move Water and Waste?', icon: '💧', accentColor: 'emerald', crossLinks: ['l2c31', 'l3p31'], level: 3 },
     { id: 'l3b31', title: 'The Life Is on the Wall', subtitle: 'A biofilm, and the tenth of a millimetre oxygen reaches', discipline: 'biology', bigIdea: 31, bigIdeaTitle: 'How Do Cities Move Water and Waste?', icon: '🦠', accentColor: 'rose', crossLinks: ['l2b31', 'l3c31'], level: 3 },
+    { id: 'l2p32', title: 'Nothing Wins the Contest', subtitle: 'Drag equals weight, and the balance speed goes as the square', discipline: 'physics', bigIdea: 32, bigIdeaTitle: 'How Does Air Quality Affect Breathing?', icon: '🌫️', accentColor: 'indigo', crossLinks: ['p32', 'l2c32'], level: 2 },
+    { id: 'l2c32', title: 'The Peak Is Not Where the Smoke Is', subtitle: 'Ozone assembled hours downwind of the traffic', discipline: 'chemistry', bigIdea: 32, bigIdeaTitle: 'How Does Air Quality Affect Breathing?', icon: '🌫️', accentColor: 'emerald', crossLinks: ['c32', 'l2p32'], level: 2 },
+    { id: 'l2b32', title: 'The Escalator That Stops', subtitle: 'Cilia clear anything above the alveoli within a day', discipline: 'biology', bigIdea: 32, bigIdeaTitle: 'How Does Air Quality Affect Breathing?', icon: '🫁', accentColor: 'rose', crossLinks: ['b32', 'l2c32'], level: 2 },
+    { id: 'l3p32', title: 'The Hardest Size to Catch', subtitle: 'An air filter is not a sieve, and 0.3 micrometres is its gap', discipline: 'physics', bigIdea: 32, bigIdeaTitle: 'How Does Air Quality Affect Breathing?', icon: '🌫️', accentColor: 'indigo', crossLinks: ['l2p32', 'l3c32'], level: 3 },
+    { id: 'l3c32', title: 'The Cycle That Makes Nothing', subtitle: 'Three reactions that cancel, and the radical that opens them', discipline: 'chemistry', bigIdea: 32, bigIdeaTitle: 'How Does Air Quality Affect Breathing?', icon: '🌫️', accentColor: 'emerald', crossLinks: ['l2c32', 'l3p32'], level: 3 },
+    { id: 'l3b32', title: 'The Damage Is the Repair', subtitle: 'No enzyme for rock, so the particle is never consumed', discipline: 'biology', bigIdea: 32, bigIdeaTitle: 'How Does Air Quality Affect Breathing?', icon: '🫁', accentColor: 'rose', crossLinks: ['l2b32', 'l3c32'], level: 3 },
     { id: 'l3b23', title: 'Why the Edge Does the Work', subtitle: 'One rule for every shape: the largest circle that fits', discipline: 'biology', bigIdea: 23, bigIdeaTitle: 'How Do Materials Break and Recover?', icon: '⭕', accentColor: 'rose', crossLinks: ['l2b23', 'l3c23'], level: 3 },
     { id: 'l3p19', title: 'Why the Ground Stops Drinking', subtitle: 'Dry soil pulls, but the pull has further to reach', discipline: 'physics', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🪨', accentColor: 'indigo', crossLinks: ['l2p19', 'p19'], level: 3 },
     { id: 'l3c19', title: 'Why Nitrate Is the One That Leaves', subtitle: 'Soil grips positive ions and repels nitrate', discipline: 'chemistry', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🌱', accentColor: 'emerald', crossLinks: ['l2c19', 'l3p19'], level: 3 },
