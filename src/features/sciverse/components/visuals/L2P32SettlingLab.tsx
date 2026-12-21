@@ -14,10 +14,11 @@ interface Props {
 //
 // What changes with size is the SPEED at which they balance, so the clock is the readout
 // and the arrows are the constant.
-// The lesson is handed ONE speed and scales it by the square of the size, so the lab
-// computes that same expression rather than the formula behind it -- otherwise the
-// footer's arithmetic and the footer's answer disagree in the fourth figure.
-const ANCHOR = 3.011;          // mm/s at 10 micrometres, in still air
+// The lesson measures ONE speed -- a 10 micrometre particle timed over 2.5 m, 830
+// seconds, so 2,500/830 = 3.0 mm/s -- and scales it by the square of the size. The lab
+// computes that same expression rather than the formula behind it, or the footer's
+// arithmetic and the footer's answer would disagree in the last figure.
+const ANCHOR = 3.0;            // mm/s at 10 micrometres, timed in still air
 const INK = '#0f172a';
 const WEIGHT = '#4338ca';      // brightness 0.30
 const DRAG = '#b45309';        // brightness 0.41
@@ -45,7 +46,12 @@ export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
             : mins < 90 ? Math.round(mins) + ' min'
                 : (mins / 60).toFixed(1) + ' h';
         const mm = speed * 1000;                // mm/s, as the lesson quotes it
-        const mmStr = mm >= 100 ? mm.toFixed(1) : mm >= 10 ? mm.toFixed(2) : mm.toFixed(3);
+        // two significant figures throughout, because the measurement it is scaled from
+        // has two and nothing downstream of it can have more
+        const mmStr = mm >= 10 ? mm.toFixed(0)
+            : mm >= 1 ? mm.toFixed(1)
+                : mm >= 0.1 ? mm.toFixed(2)
+                    : mm >= 0.01 ? mm.toFixed(3) : mm.toFixed(4);
         const slow = secs > 3600;
 
         const artTop = stageTop + 18;
@@ -112,7 +118,7 @@ export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
 
             const rowY = (i: number) => artBase + 13 + i * LBL;
             if (fit >= 1) {
-                outlineText(ctx, '10 micrometres: 3.011 mm/s', safeRight / 2, rowY(0),
+                outlineText(ctx, '10 micrometres timed: 3.0 mm/s', safeRight / 2, rowY(0),
                     'bold 11px monospace', INK, 'center', safeRight - 24);
             }
             if (fit >= 2) {
@@ -126,7 +132,7 @@ export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, '3.011 x (' + size + '/10)\u00b2 = ' + mmStr + ' mm/s',
+        outlineText(ctx, '3.0 x (' + size + '/10)\u00b2 = ' + mmStr + ' mm/s',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 24);
         outlineText(ctx, height.toFixed(1) + ' m / ' + mmStr + ' mm/s, so ' + clock,
             safeRight / 2, stageBottom - 14, 'bold 12px monospace',
@@ -144,7 +150,7 @@ export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
                 stops: ['#e0e7ff', '#fcd34d', DRAG] as [string, string, string],
             },
             note: 'One particle let go in still air, weight drawn down and air drag up, the '
-                + 'two arrows always equal. A 10 micrometre particle settles at 3.011 mm/s, '
+                + 'two arrows always equal. A 10 micrometre particle was timed at 3.0 mm/s, '
                 + 'and speed goes as the square of size: ' + size + ' micrometres gives '
                 + mmStr + ' mm/s.',
         };

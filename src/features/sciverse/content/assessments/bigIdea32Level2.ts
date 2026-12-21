@@ -72,7 +72,7 @@ export const bigIdea32Level2Assessment: AssessmentData = {
             options: ['About 0.75 mm/s — four times smaller is four times slower', 'About 0.19 mm/s — the speed goes as the square of the size, so four times smaller is sixteen times slower', 'About 3.0 mm/s — the material is the same, so the speed is the same', 'About 1.5 mm/s — the speed halves for each halving of size'],
             correctIndex: 1,
             hint: 'Halving the width cuts the weight to an eighth and the drag only to a half.',
-            explanation: 'Halve a particle width and its weight falls to an eighth, because weight follows volume and volume follows width cubed, while the drag at a given speed falls only to a half, because drag follows how wide it is. Weight collapses faster than drag, so the balance is struck at a far lower speed -- and working it through gives speed proportional to the square of the size. 3.011 divided by 0.188 is 16.0 exactly, which is four squared.'
+            explanation: 'Halve a particle width and its weight falls to an eighth, because weight follows volume and volume follows width cubed, while the drag at a given speed falls only to a half, because drag follows how wide it is. Weight collapses faster than drag, so the balance is struck at a far lower speed -- and working it through gives speed proportional to the square of the size. So 3.0 divided by 4 x 4 is 0.19 mm/s. Note what the question had to give you first: the 10 micrometre speed. The squaring tells you how two sizes compare and never how fast either one goes, so one speed always has to be measured.'
         },
         {
             id: 6,
