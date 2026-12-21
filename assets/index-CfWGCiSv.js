@@ -36557,7 +36557,7 @@ Work that through and it gives a rule you can use, which is the one thing from t
 
 **The settling speed goes as the SQUARE of the size.**
 
-So doubling the width is **four** times the speed, and ten times the width is **a hundred** times the speed. These are measured speeds in still air:
+So doubling the width is **four** times the speed, and ten times the width is **a hundred** times the speed. These are the settling speeds in still air:
 
 | **particle size** | **settling speed** |
 | --- | --- |
@@ -36567,7 +36567,7 @@ So doubling the width is **four** times the speed, and ten times the width is **
 | 2.5 micrometres, the PM2.5 limit | 0.188 mm/s |
 | 1 micrometre | **0.030 mm/s** |
 
-Check the squaring on the table yourself. **10 micrometres is four times 2.5 micrometres, and 3.011 divided by 0.188 is 16.0** -- which is four squared, exactly. The rule is not approximate.`,options:[{id:"cont",label:"So how long does each one take to land?",nextNodeId:"defining"}]},defining:{id:"defining",speaker:"AI",content:`**Exactly right -- and the reason the speeds differ so wildly is that weight and drag do not shrink together.**
+**The squaring is right there in the table.** 10 micrometres is four times 2.5 micrometres, and **3.011 divided by 0.188 is 16.0** -- which is four squared, exactly. It comes out exact rather than approximate because the squaring is not a pattern somebody spotted in these figures; it is the rule the figures were worked out from.`,options:[{id:"cont",label:"So how long does each one take to land?",nextNodeId:"defining"}]},defining:{id:"defining",speaker:"AI",content:`**Exactly right -- and the reason the speeds differ so wildly is that weight and drag do not shrink together.**
 
 Halve a particle's width and its **weight** falls to an eighth, because weight follows volume and volume follows width cubed. But the **drag** on it at a given speed falls only to a half, because drag follows how wide it is. **Weight collapses faster than drag**, so a small particle reaches the balance point with much less weight to match and matches it at a much lower speed.
 
@@ -36684,7 +36684,7 @@ And notice what this lesson has quietly done to the phrase *air quality*. The th
 - **Size decides everything and the material barely registers**, which is the reverse of dropping two stones -- for a stone the air hardly matters, and for a particle this small the air is all that matters
 - **An air cleaner rated down to 10 micrometres guarantees the easy half**, because 10 micrometres lands by itself in 14 minutes. The question to ask is **how far down the rating goes**
 - And *air quality* is therefore not an amount of dirt but **a distribution of sizes** -- two rooms holding the same weight of particles can be entirely different places to breathe, which is why the measurement always carries a size: **PM10, PM2.5**
-- **Still standing:** the settling speeds are **measured**, not worked out -- the formula behind them belongs to Level 3. It assumes **perfectly still air**, and a real room has draughts, radiators and people walking about, which is the gap between this calculation and a bad day. And **the squaring rule itself begins to fail below about a micrometre**, where a particle gets small enough that the air stops behaving like a smooth fluid and starts behaving like what it really is -- separate molecules with gaps between them. That is where L3P32 begins, and the answer there is stranger than *smaller is slower*.`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"discovery"}},options:[{id:"done",label:"On to the chemistry",nextNodeId:"complete"}]},complete:{id:"complete",speaker:"AI",content:`**Level 2 Physics Complete -- How Does Air Quality Affect Breathing?**
+- **Still standing:** the settling speeds were **handed over**, not worked out here -- they come from a formula that belongs to Level 3, which is why this lesson can state the squaring rule and never derive it. It assumes **perfectly still air**, and a real room has draughts, radiators and people walking about, which is the gap between this calculation and a bad day. And **the squaring rule itself begins to fail below about a micrometre**, where a particle gets small enough that the air stops behaving like a smooth fluid and starts behaving like what it really is -- separate molecules with gaps between them. A real 1 micrometre particle settles at nearer **0.035 mm/s** than 0.030, so its 23 hours is really about **20** -- the bottom row of the table is already **15%** optimistic. That is where L3P32 begins, and the answer there is stranger than *smaller is slower*.`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"discovery"}},options:[{id:"done",label:"On to the chemistry",nextNodeId:"complete"}]},complete:{id:"complete",speaker:"AI",content:`**Level 2 Physics Complete -- How Does Air Quality Affect Breathing?**
 
 P32 described a contest between gravity and the air. This one shows the contest is always a draw, and that the only thing which varies is the speed at which it is drawn.
 
