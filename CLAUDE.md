@@ -1028,6 +1028,31 @@ have only been **compared**, never sized. Carrying the units through a division 
 worth teaching in its own right -- it disqualified two of three wrong answers in
 that lesson's check without any appeal to the answer key.
 
+**A derivation that bottoms out on an unexplained constant has not derived
+anything -- it has only chosen where to stop.** L2P32's table of settling speeds
+was printed with no working at all; asked where `0.030 mm/s` came from, the repair
+derived every row from `3.011 mm/s at 10 micrometres` by squaring, and the reader
+came straight back: *how did 3.011 come for the 10 micrometre particle? Can it be
+4.012? Then all numbers will relatively change.* **Both halves of that are right**,
+and the second is the lesson. The fix was not another row of algebra but a
+**measurement with the measuring described** -- a particle released 2.5 m up and
+timed to the floor at 830 s, so `2,500 mm / 830 s = 3.0 mm/s` -- followed by the
+reader's own question asked in the lesson's voice: *what if the stopwatch had said
+something else?* At 600 s it is 4.2 mm/s, **every row moves and no conclusion
+does**. So **the stopwatch sets the scale and the squaring sets the shape**, and
+only the shape is reasoned to at Level 2.
+
+Three things that generalise. **Ask of any printed figure not whether it is right
+but whether it could have been otherwise, and whether the lesson says what would
+change** -- that question is what a *still standing* line is for, and it is the one
+a reader asks first. **A constant quoted to more figures than its source earns is a
+computation wearing a measurement's clothes**: 3.011 was Stokes' law to four
+figures while the lesson called it measured, which is the same fault as the 1240,
+in smaller print -- two significant figures is what a stopwatch buys, and nothing
+downstream may carry more. And **the scale-free half of a result is usually the
+teachable half**, so where a level cannot reach the absolute number, say which
+*ratios* survive; L2P32 loses every figure and keeps every claim.
+
 **Every formula must state its condition.** `Q = mcΔT` holds within one state of
 matter. `pV/T` describes an ideal gas. `1 − (1−p)ⁿ` assumes independence. Say so
 where the formula is introduced, not only at the end.
