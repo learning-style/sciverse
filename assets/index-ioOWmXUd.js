@@ -34887,7 +34887,7 @@ Read the two middle rows against each other, because they are the point.
 
 And the brain row is not a footnote. Propranolol is fat-soluble, so it crosses the barrier round the brain as easily as it crossed the gut, and **vivid dreams, nightmares and tiredness** are well known effects of it. Atenolol largely stays out, and in head-to-head trials provokes markedly fewer of them. **Same target, same job, and one of them has a side effect that is purely a consequence of its log P.**
 
-**So L2P30 gave advice that cannot be followed.** It said: making the gut share perfect takes morphine from 7.6 mg to 8.4, so attack the liver share instead. Fair enough. But it also treated the two shares as **independent numbers you happen to multiply** -- and they are not:
+**So L2P30 gave advice that cannot be followed.** It said: making the gut share perfect takes morphine from about 8 mg to 9, so attack the liver share instead. Fair enough. But it also treated the two shares as **independent numbers you happen to multiply** -- and they are not:
 
 **The property that improves the gut share is the property that wrecks the liver share.**
 
