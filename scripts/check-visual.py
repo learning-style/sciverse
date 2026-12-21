@@ -212,6 +212,18 @@ def top_level_parts(t):
     return parts
 
 
+# A source escape stands for ONE rendered character: `\\u00b2` is six characters of
+# TypeScript and a single superscript two on the canvas. Counting the source text
+# added five phantom characters to every string carrying one, which is how a 30-char
+# footer scored 37 and reported as unreadable.
+ESCAPE = re.compile(r"\\(?:u\{[0-9a-fA-F]+\}|u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|.)", re.S)
+
+
+def literal_len(text):
+    """Rendered length of a string literal's text, escapes counted as one each."""
+    return len(ESCAPE.sub('.', re.sub(r'\s+', ' ', text)))
+
+
 def est_len(expr, _depth=0):
     """Rendered length of a TS string expression, counting an interpolation as 5.
 
@@ -248,7 +260,7 @@ def est_len(expr, _depth=0):
             continue
         lit = LITERAL.fullmatch(piece)
         if lit:
-            total += len(re.sub(r'\s+', ' ', ''.join(lit.groups(''))))
+            total += literal_len(''.join(lit.groups('')))
         elif _depth < 3 and LITERAL.search(piece):
             # a sub-expression with literals in it: measure its longest branch, with a
             # hard depth bound so a self-similar expression cannot recurse for ever
@@ -713,6 +725,10 @@ def selftest():
 
     # est_len sees through concatenation and interpolation
     want('est_len concat', est_len("'a ' + x + ' b'") > 5, True)
+    # a unicode escape is one character on the canvas, not six in the source
+    want('est_len escape', est_len(r"'/10)\u00b2 = '"), len('/10)\u00b2 = '))
+    want('est_len two escapes', est_len(r"'\u2192\u00b2'"), 2)
+    want('est_len plain text unchanged', est_len("'abcdef'"), 6)
 
     # a ternary counts one branch, not both -- including a bare top-level one,
     # which is how L3B2DiffusionLab and L3P14SampleLab are written

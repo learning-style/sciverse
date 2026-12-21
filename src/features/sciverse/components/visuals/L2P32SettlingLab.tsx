@@ -14,9 +14,10 @@ interface Props {
 //
 // What changes with size is the SPEED at which they balance, so the clock is the readout
 // and the arrows are the constant.
-const RHO = 1000;              // kg/m3, a water-like particle
-const G = 9.81;
-const ETA = 1.81e-5;           // Pa s, air
+// The lesson is handed ONE speed and scales it by the square of the size, so the lab
+// computes that same expression rather than the formula behind it -- otherwise the
+// footer's arithmetic and the footer's answer disagree in the fourth figure.
+const ANCHOR = 3.011;          // mm/s at 10 micrometres, in still air
 const INK = '#0f172a';
 const WEIGHT = '#4338ca';      // brightness 0.30
 const DRAG = '#b45309';        // brightness 0.41
@@ -29,7 +30,7 @@ const sizeOf = (dial: number): number => {
     return v < 10 ? Math.round(v * 2) / 2 : Math.round(v / 5) * 5;
 };
 const heightOf = (dial: number): number => Math.max(0.5, Math.min(3, Math.round(dial * 2) / 2));
-const speedOf = (um: number): number => RHO * Math.pow(um * 1e-6, 2) * G / (18 * ETA);
+const speedOf = (um: number): number => ANCHOR * Math.pow(um / 10, 2) / 1000;   // m/s
 
 export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
     const phase = (state.phase as string) || 'intro';
@@ -43,6 +44,8 @@ export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
         const clock = secs < 90 ? Math.round(secs) + ' s'
             : mins < 90 ? Math.round(mins) + ' min'
                 : (mins / 60).toFixed(1) + ' h';
+        const mm = speed * 1000;                // mm/s, as the lesson quotes it
+        const mmStr = mm >= 100 ? mm.toFixed(1) : mm >= 10 ? mm.toFixed(2) : mm.toFixed(3);
         const slow = secs > 3600;
 
         const artTop = stageTop + 18;
@@ -109,12 +112,12 @@ export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
 
             const rowY = (i: number) => artBase + 13 + i * LBL;
             if (fit >= 1) {
-                outlineText(ctx, 'the arrows are always equal', safeRight / 2, rowY(0),
-                    'bold 11px monospace', MUTED, 'center', safeRight - 24);
+                outlineText(ctx, '10 micrometres: 3.011 mm/s', safeRight / 2, rowY(0),
+                    'bold 11px monospace', INK, 'center', safeRight - 24);
             }
             if (fit >= 2) {
-                outlineText(ctx, 'falling ' + height.toFixed(1) + ' m in still air',
-                    safeRight / 2, rowY(1), 'bold 11px monospace', INK, 'center', safeRight - 24);
+                outlineText(ctx, 'the arrows are always equal',
+                    safeRight / 2, rowY(1), 'bold 11px monospace', MUTED, 'center', safeRight - 24);
             }
             if (fit >= 3) {
                 outlineText(ctx, slow ? 'waiting will not clear this' : 'this one lands',
@@ -123,11 +126,11 @@ export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, height.toFixed(1) + ' m / ' + (speed * 1000).toFixed(3) + ' mm/s',
-            safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
-        outlineText(ctx, 'settles in ' + clock,
+        outlineText(ctx, '3.011 x (' + size + '/10)\u00b2 = ' + mmStr + ' mm/s',
+            safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 24);
+        outlineText(ctx, height.toFixed(1) + ' m / ' + mmStr + ' mm/s, so ' + clock,
             safeRight / 2, stageBottom - 14, 'bold 12px monospace',
-            slow ? DRAG : WEIGHT, 'center', safeRight - 30);
+            slow ? DRAG : WEIGHT, 'center', safeRight - 24);
 
         fitText(ctx, 'settles in ' + clock, safeRight / 2, 94, safeRight - 24, 16);
         fitText(ctx, size + ' micrometres across', safeRight / 2, 118, safeRight - 24, 13);
@@ -140,10 +143,10 @@ export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
                 high: 'still up tomorrow',
                 stops: ['#e0e7ff', '#fcd34d', DRAG] as [string, string, string],
             },
-            note: 'One particle let go in still air, with its weight drawn down and the drag '
-                + 'of the air drawn up. The two arrows are the same length at every setting. '
-                + 'At ' + size + ' micrometres it balances at ' + (speed * 1000).toFixed(3)
-                + ' mm/s, so ' + height.toFixed(1) + ' m takes ' + clock + '.',
+            note: 'One particle let go in still air, weight drawn down and air drag up, the '
+                + 'two arrows always equal. A 10 micrometre particle settles at 3.011 mm/s, '
+                + 'and speed goes as the square of size: ' + size + ' micrometres gives '
+                + mmStr + ' mm/s.',
         };
     };
 
