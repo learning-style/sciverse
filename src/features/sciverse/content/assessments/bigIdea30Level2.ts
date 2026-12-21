@@ -97,11 +97,11 @@ export const bigIdea30Level2Assessment: AssessmentData = {
             id: 8,
             difficulty: 'medium',
             discipline: 'cross',
-            question: 'Morphine swallowed: 30 mg × 0.90 × 0.28 = 7.6 mg arrives. Which does more — making it dissolve perfectly, or placing it under the tongue?',
-            options: ['Under the tongue, by far: 27 mg against 8.4 mg, because that route skips the liver entirely', 'Making it dissolve perfectly, since that is the first barrier and fixing it helps everything after', 'They are about the same, since both act on one factor in the product', 'Neither — the dose is what it is, and only a bigger tablet changes it'],
+            question: 'Morphine swallowed: 9 in 10 cross the gut wall and 3 in 10 of those survive the liver, so 30 mg arrives as about 8 mg. Which does more — making it dissolve perfectly, or placing it under the tongue?',
+            options: ['Under the tongue, by far: 27 mg against 9 mg, because that route skips the liver entirely', 'Making it dissolve perfectly, since that is the first barrier and fixing it helps everything after', 'They are about the same, since both act on one factor in the product', 'Neither — the dose is what it is, and only a bigger tablet changes it'],
             correctIndex: 0,
             hint: 'Work out each. One improves a multiplier; the other removes it.',
-            explanation: 'A perfect gut share gives 30 x 1.00 x 0.28 = 8.4 mg, an eleven per cent gain for a flawless result. Under the tongue the veins drain into the general circulation without passing the liver, so there is no first pass at all: 30 x 0.90 x 1.00 = 27 mg. Removing a barrier is worth 3.2 times perfecting the other one, and it needed no chemistry -- just a different place to put the tablet.'
+            explanation: 'A perfect gut wall gives 30 mg with 3 in 10 surviving the liver, which is 9 mg -- one extra milligram for a flawless result. Under the tongue the veins drain into the general circulation without passing the liver, so there is no first pass at all: 30 x 0.90 x 1.00 = 27 mg. Removing a barrier is worth 3.2 times perfecting the other one, and it needed no chemistry -- just a different place to put the tablet.'
         },
 
         // ── HARD ──
