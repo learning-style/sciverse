@@ -137,6 +137,23 @@ export const drawLungs = (ctx: Ctx, cx: number, cy: number, w: number, h: number
     lobe(false);
 };
 
+/**
+ * The outline of the heart's muscle on its own, without the vessels and without
+ * painting it. A caller that wants to show the chamber part-full of blood clips to
+ * this and then fills a level into it, which is the only honest way to draw filling.
+ */
+export const heartPath = (ctx: Ctx, cx: number, cy: number, w: number, h: number) => {
+    const x = cx - w / 2;
+    const y = cy - h / 2;
+    ctx.beginPath();
+    ctx.moveTo(x + w * 0.18, y + h * 0.32);
+    ctx.bezierCurveTo(x + w * 0.22, y + h * 0.06, x + w * 0.56, y, x + w * 0.72, y + h * 0.14);
+    ctx.bezierCurveTo(x + w * 0.94, y + h * 0.30, x + w * 0.98, y + h * 0.56, x + w * 0.80, y + h * 0.74);
+    ctx.bezierCurveTo(x + w * 0.64, y + h * 0.90, x + w * 0.46, y + h * 1.02, x + w * 0.30, y + h * 0.98);
+    ctx.bezierCurveTo(x + w * 0.18, y + h * 0.84, x + w * 0.10, y + h * 0.56, x + w * 0.18, y + h * 0.32);
+    ctx.closePath();
+};
+
 /** The heart: the muscle tapering to its apex, with the great vessels on top. */
 export const drawHeart = (ctx: Ctx, cx: number, cy: number, w: number, h: number,
     fill: string, ink: string) => {
@@ -152,13 +169,7 @@ export const drawHeart = (ctx: Ctx, cx: number, cy: number, w: number, h: number
     ctx.bezierCurveTo(x + w * 0.56, y - h * 0.18, x + w * 0.88, y - h * 0.14, x + w * 0.84, y + h * 0.18);
     ctx.stroke();
 
-    ctx.beginPath();
-    ctx.moveTo(x + w * 0.18, y + h * 0.32);
-    ctx.bezierCurveTo(x + w * 0.22, y + h * 0.06, x + w * 0.56, y, x + w * 0.72, y + h * 0.14);
-    ctx.bezierCurveTo(x + w * 0.94, y + h * 0.30, x + w * 0.98, y + h * 0.56, x + w * 0.80, y + h * 0.74);
-    ctx.bezierCurveTo(x + w * 0.64, y + h * 0.90, x + w * 0.46, y + h * 1.02, x + w * 0.30, y + h * 0.98);
-    ctx.bezierCurveTo(x + w * 0.18, y + h * 0.84, x + w * 0.10, y + h * 0.56, x + w * 0.18, y + h * 0.32);
-    ctx.closePath();
+    heartPath(ctx, cx, cy, w, h);
     paint(ctx, fill, ink, Math.max(1, w * 0.025));
 };
 

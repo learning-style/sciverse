@@ -1,4 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import { drawHeart, heartPath } from './objects';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
@@ -14,9 +15,15 @@ interface Props {
 // packs in more beats while draining the pale part out of every one of them. At 300 the
 // bar is five solid blocks with no pale anywhere, which is the lesson's zero.
 //
-// Below it the ventricle shows how full that filling time managed to get it, and below
-// that the output stands against the best the heart could do -- so a reader who only
-// looks sees the rate rise, the beats multiply, the filling vanish and the output fall.
+// Below it is the heart itself, with blood standing in it at whatever level the filling
+// time managed, and below that the output against the best this heart could do -- so a
+// reader who only looks sees the rate rise, the beats multiply, the filling vanish and
+// the output fall.
+//
+// The middle row was a bar, and a reader asked the question the whole lab had assumed
+// away: filling with WHAT? A bar labelled 'blood in' answers that only for somebody who
+// has already read the lesson. Drawing the organ and standing the blood inside it
+// answers it before any word is read, and the bar beside it keeps the exact number.
 const SQUEEZE = '#4338ca';
 const FILLING = '#c7d2fe';
 const BLOOD = '#be123c';
@@ -94,15 +101,36 @@ export const L3P28FillingLab = ({ state, onStateChange }: Props) => {
             tag('refill ' + fill.toFixed(2) + ' s', left + fullW, y0 + 10, 'right', MUTED);
         }
 
-        // ---- block 1: how full one beat managed to get
+        // ---- block 1: the heart, with the blood standing in it at the level this
+        // filling time managed, and the same number as a bar beside it
         const y1 = blockY(1);
+        // tied to showLbl, not just to a height: without the 12px label strip the
+        // vessels on top of the heart reach up into the bar above it
+        const hH = Math.min(unit - barTop - 2, 64);
+        const heart = showLbl && hH >= 14;
+        const hW = hH * 0.95;
+        const hX = left + hW / 2;
+        const hY = y1 + barTop + hH / 2;
+        if (heart) {
+            drawHeart(ctx, hX, hY, hW, hH, '#ffffff', BLOOD);
+            ctx.save();
+            heartPath(ctx, hX, hY, hW, hH);
+            ctx.clip();
+            ctx.fillStyle = BLOOD;
+            ctx.fillRect(hX - hW, hY + hH / 2 - hH * frac, hW * 2, hH * frac);
+            ctx.restore();
+            drawHeart(ctx, hX, hY, hW, hH, 'rgba(0,0,0,0)', BLOOD);
+        }
+        const barL = heart ? left + hW + 10 : left;
+        const barW = left + fullW - barL;
         ctx.strokeStyle = 'rgba(15,23,42,0.35)';
         ctx.lineWidth = 1;
-        ctx.strokeRect(left, y1 + barTop, fullW, barH);
+        ctx.strokeRect(barL, y1 + barTop, barW, barH);
         ctx.fillStyle = BLOOD;
-        ctx.fillRect(left, y1 + barTop, Math.max(0, fullW * frac), barH);
+        ctx.fillRect(barL, y1 + barTop, Math.max(0, barW * frac), barH);
         if (showLbl) {
-            tag('blood in: ' + Math.round(sv) + ' of ' + SV_MAX + ' mL', left + fullW / 2, y1 + 10, 'center', BLOOD);
+            tag('blood in: ' + Math.round(sv) + ' of ' + SV_MAX + ' mL',
+                barL + barW / 2, y1 + 10, 'center', BLOOD);
         }
 
         // ---- block 2: the output against the best this heart could do

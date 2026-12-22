@@ -1,4 +1,5 @@
 ﻿import { useCallback, useEffect, useRef, useState } from 'react';
+import { drawHeart } from './objects';
 
 interface P11BloodPressureLabProps {
     state: Record<string, unknown>;
@@ -74,18 +75,10 @@ export const P11BloodPressureLab = ({ state, onStateChange }: P11BloodPressureLa
         ctx.save();
         ctx.translate(heartX, heartY);
         ctx.scale(heartScale, heartScale);
-        ctx.beginPath();
-        ctx.moveTo(0, 12);
-        ctx.bezierCurveTo(-28, -12, -40, -35, -20, -40);
-        ctx.bezierCurveTo(-8, -45, 0, -32, 0, -24);
-        ctx.bezierCurveTo(0, -32, 8, -45, 20, -40);
-        ctx.bezierCurveTo(40, -35, 28, -12, 0, 12);
-        ctx.closePath();
-        ctx.fillStyle = '#ef4444';
-        ctx.fill();
-        ctx.strokeStyle = '#991b1b';
-        ctx.lineWidth = 3;
-        ctx.stroke();
+        // The organ, not the valentine symbol: this lesson is about the pressure a
+        // pumping heart puts on an artery wall, so the thing on screen should be the
+        // thing being pumped by, with the great vessels leaving the top of it.
+        drawHeart(ctx, 0, -6, 74, 60, '#ef4444', '#991b1b');
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.restore();
 
