@@ -1,4 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import { drawStomach, drawIntestine, drawTablet } from './organs';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
@@ -6,14 +7,14 @@ interface Props {
     onStateChange: (key: string, value: unknown) => void;
 }
 
-// A tablet travelling the gut, with the pH it meets written along the way, and the
-// coating opening at the first place that pH reaches its release pH.
+// A tablet travelling the real gut -- the stomach pouch, then the small intestine folded
+// back on itself, then the lower gut -- with the pH each stretch holds written under it,
+// and the coating opening at the first stretch whose pH reaches its release pH.
 //
-// The picture decides the answer rather than restating it: the three stretches carry
-// their own pH, the coating's release pH is drawn as a line across them, and wherever the
-// pH first rises above that line is where the tablet is drawn opening. Set a release pH
-// nothing reaches and the tablet is drawn travelling the whole way sealed, which is the
-// silent failure the lesson is about.
+// The picture decides the answer rather than restating it. Each stretch is coloured by
+// how acidic it is, the tablet is drawn where it opens, and the core is drawn spilling
+// out of it. Set a release pH nothing reaches and the tablet travels the whole tract
+// sealed, which is the silent failure the lesson is about.
 const PILL = '#065f46';
 const OPEN = '#f59e0b';
 const ACID = '#fb7185';     // the acidic stretch, as a fill
@@ -22,9 +23,8 @@ const ACID = '#fb7185';     // the acidic stretch, as a fill
 // too dark to show through it, so the glyphs came out hollow. A reader sent a
 // screenshot of exactly that. Same colour family, readable weight.
 const ACID_INK = '#9f1239';
-const NEUTRAL = '#6ee7b7';
+const NEUTRAL = '#34d399';
 const INK = '#1f2937';
-const LINE = '#1f2937';
 const DUO = 6.0;               // pH at the start of the small intestine
 const ILEUM = 7.4;             // pH further down it
 
@@ -58,72 +58,89 @@ export const L2C30SwitchLab = ({ state, onStateChange }: Props) => {
         const artH = Math.max(12, band - fit * LBL - 4);
         const artBase = artTop + 2 + artH;
 
-        // ---- the gut as three stretches, coloured by how acidic each is
-        const tubeH = Math.max(8, artH * 0.34);
-        const tubeY = artTop + 2 + artH * 0.1;
+        const hueOf = (ph: number) => (7.4 - ph) / 5.9 > 0.5 ? ACID : NEUTRAL;
         const segW = fullW / 3;
-        for (let k = 0; k < 3; k++) {
-            const ph = stretches[k][1];
-            const acidness = Math.max(0, Math.min(1, (7.4 - ph) / 5.9));
-            ctx.fillStyle = acidness > 0.5 ? ACID : NEUTRAL;
-            ctx.globalAlpha = 0.35 + acidness * 0.45;
-            ctx.fillRect(left + k * segW, tubeY, segW, tubeH);
-            ctx.globalAlpha = 1;
-            ctx.strokeStyle = '#94a3b8';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(left + k * segW, tubeY, segW, tubeH);
-            // 'intestine pH 6.0' is 16 characters, which needs 106px at 11px
-            if (segW > 118) {
-                outlineText(ctx, stretches[k][0] + ' pH ' + ph.toFixed(1),
-                    left + k * segW + segW / 2, tubeY + tubeH + 13,
+        const organs = artH >= 40;
+        const midY = artTop + 2 + artH * 0.40;
+        const organH = Math.min(artH * 0.62, segW * 0.78, 76);
+        // where the tablet is drawn in each stretch, filled in as each one is drawn
+        const spot: Array<[number, number]> = [[0, 0], [0, 0], [0, 0]];
+
+        if (organs) {
+            // ---- the stomach, filled by how acid it is
+            const sx = left + segW * 0.46;
+            drawStomach(ctx, sx, midY, organH * 0.84, organH * 0.84, hueOf(stomach), ACID_INK);
+            spot[0] = [sx, midY];
+
+            // ---- the small intestine, and then the lower gut, each folded back on itself.
+            // Three rows rather than two, so the tube enters on the left and leaves on the
+            // right: with an even number it leaves on the same side it came in, and the
+            // three stretches read as three separate objects instead of one gut.
+            const coilH = Math.min(organH * 0.72, artH * 0.5);
+            const coilW = segW * 0.74;
+            const bore = Math.max(3, coilH * 0.12);
+            let from: [number, number] = [sx + organH * 0.49, midY + organH * 0.02];
+            const coil = (k: number): [number, number] => {
+                const x = left + segW * k + segW * 0.12;
+                const top = midY - coilH / 2;
+                const enter: [number, number] = [x, top + coilH / 6];
+                // the tube arriving from the stretch before it, so the gut is continuous
+                ctx.strokeStyle = hueOf(stretches[k][1]);
+                ctx.lineWidth = bore;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(from[0], from[1]);
+                ctx.lineTo(enter[0], enter[1]);
+                ctx.stroke();
+                const [ex, ey] = drawIntestine(ctx, x, top, coilW, coilH,
+                    hueOf(stretches[k][1]), bore, 3);
+                from = [ex, ey];
+                return [x + coilW * 0.5, midY];
+            };
+            spot[1] = coil(1);
+            spot[2] = coil(2);
+        } else {
+            for (let k = 0; k < 3; k++) {
+                const tubeH = Math.max(6, artH * 0.4);
+                ctx.fillStyle = hueOf(stretches[k][1]);
+                ctx.globalAlpha = 0.6;
+                ctx.fillRect(left + k * segW, midY - tubeH / 2, segW, tubeH);
+                ctx.globalAlpha = 1;
+                spot[k] = [left + k * segW + segW / 2, midY];
+            }
+        }
+
+        // ---- the names and the pH each stretch holds
+        // 'intestine pH 6.0' is 16 characters and needs 106px at 11px, which a third of a
+        // 240px panel does not have. The pH is the half that cannot be dropped, since the
+        // names are in the note and the number is what the dials are set against.
+        const labY = midY + (organs ? organH * 0.58 : artH * 0.26) + 13;
+        if (labY <= artBase - 1) {
+            for (let k = 0; k < 3; k++) {
+                outlineText(ctx, (segW > 106 ? stretches[k][0] + ' ' : '')
+                    + 'pH ' + stretches[k][1].toFixed(1),
+                    left + k * segW + segW / 2, labY,
                     'bold 11px monospace', INK, 'center', segW - 6);
             }
         }
 
-        // ---- the tablet, drawn where it opens, or at the end still sealed
-        const pr = Math.max(4, Math.min(tubeH * 0.3, 11));
-        const px = never ? left + fullW - pr - 4 : left + where * segW + segW / 2;
-        const py = tubeY + tubeH / 2;
-        ctx.fillStyle = never ? PILL : OPEN;
-        ctx.beginPath();
-        ctx.arc(px, py, pr, 0, Math.PI * 2);
-        ctx.fill();
+        // ---- the tablet, drawn where it opens, or at the end of the gut still sealed
+        const [px, py] = never ? spot[2] : spot[where];
+        const pr = Math.max(5, Math.min(organH * 0.26, 13));
+        drawTablet(ctx, px, py, pr * 2, pr * 1.3, never ? PILL : OPEN, never ? '#ffffff' : INK);
         if (!never) {
             // the core spilling out, so 'opens' is something you can see
             ctx.strokeStyle = OPEN;
-            ctx.lineWidth = 1.6;
+            ctx.lineWidth = 1.8;
             for (let k = 0; k < 6; k++) {
                 const a = k / 6 * Math.PI * 2 + t * 0.6;
-                const r1 = pr * 1.25;
-                const r2 = pr * (1.6 + 0.3 * Math.sin(t * 2 + k));
+                const r1 = pr * 1.4;
+                const r2 = pr * (1.8 + 0.3 * Math.sin(t * 2 + k));
                 ctx.beginPath();
                 ctx.moveTo(px + Math.cos(a) * r1, py + Math.sin(a) * r1);
                 ctx.lineTo(px + Math.cos(a) * r2, py + Math.sin(a) * r2);
                 ctx.stroke();
             }
-        } else {
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(px, py, pr * 0.55, 0, Math.PI * 2);
-            ctx.stroke();
-        }
-
-        // ---- the release pH, as a line across all three stretches
-        const scaleY = (ph: number) => tubeY + tubeH + 28
-            + (7.6 - ph) / 6.2 * Math.max(10, artBase - tubeY - tubeH - 34);
-        const ry = scaleY(release);
-        if (ry > tubeY + tubeH + 26 && ry < artBase - 2) {
-            ctx.strokeStyle = LINE;
-            ctx.lineWidth = 1.8;
-            ctx.setLineDash([4, 3]);
-            ctx.beginPath();
-            ctx.moveTo(left, ry);
-            ctx.lineTo(left + fullW, ry);
-            ctx.stroke();
-            ctx.setLineDash([]);
-            outlineText(ctx, 'opens at pH ' + release.toFixed(1), left + fullW - 3, ry - 3,
-                'bold 11px monospace', LINE, 'right', fullW - 10);
         }
 
         const rowY = (i: number) => artBase + 12 + i * LBL;
@@ -155,9 +172,9 @@ export const L2C30SwitchLab = ({ state, onStateChange }: Props) => {
                 high: 'a wide margin',
                 stops: [ACID, '#fcd34d', PILL] as [string, string, string],
             },
-            note: 'A tablet going along the gut, with the pH of each stretch written under it: the'
-                + ' coating opens at the first place the pH reaches its own release pH. A stomach at '
-                + stomach.toFixed(1) + ' against a coating that needs ' + release.toFixed(1) + '.',
+            note: 'A tablet going along the gut -- the stomach, and then the small intestine --'
+                + ' with the pH of each stretch written under it: the coating opens at the first'
+                + ' place the pH reaches ' + release.toFixed(1) + '.',
         };
     };
 
