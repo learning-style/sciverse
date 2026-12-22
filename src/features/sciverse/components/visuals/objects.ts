@@ -1,5 +1,8 @@
 // Silhouettes of the things the lessons are actually about.
 //
+// Organs so far, and a length of sewer: whatever a lesson names and a lab would
+// otherwise draw as a rectangle.
+//
 // A lab that draws a liver as a grey vertical line labelled "liver" has told a reader
 // who already knows the lesson what they already knew, and told everybody else nothing.
 // These are the real objects, simplified to what survives at 40 pixels: a liver has two
@@ -175,4 +178,29 @@ export const drawTablet = (ctx: Ctx, cx: number, cy: number, w: number, h: numbe
     ctx.moveTo(cx, cy - h * 0.30);
     ctx.lineTo(cx, cy + h * 0.30);
     ctx.stroke();
+};
+
+/**
+ * A length of sewer seen from the side: the concrete crown along the top, the invert
+ * along the bottom, and the bore between them. Returns the bore's top and height, so a
+ * caller can fill the sewage into it without recomputing the wall thickness.
+ */
+export const drawPipeRun = (ctx: Ctx, x: number, y: number, w: number, h: number,
+    wall: string, inside: string): [number, number] => {
+    const t = Math.max(2, h * 0.11);
+    ctx.fillStyle = inside;
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = wall;
+    ctx.fillRect(x, y, w, t);
+    ctx.fillRect(x, y + h - t, w, t);
+    return [y + t, h - 2 * t];
+};
+
+/** A manhole standing on the crown of a pipe: the shaft, and the cover on top of it. */
+export const drawManhole = (ctx: Ctx, cx: number, crown: number, w: number, h: number,
+    wall: string) => {
+    const cap = Math.max(2, h * 0.26);
+    ctx.fillStyle = wall;
+    ctx.fillRect(cx - w * 0.24, crown - h, w * 0.48, h);
+    ctx.fillRect(cx - w / 2, crown - h - cap, w, cap);
 };

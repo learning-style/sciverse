@@ -1,5 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
-import { drawLiver, drawStomach, drawIntestine, drawTablet } from './organs';
+import { drawLiver, drawStomach, drawIntestine, drawTablet } from './objects';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
