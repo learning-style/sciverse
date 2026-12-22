@@ -26,6 +26,7 @@ interface Props {
 // answers it before any word is read, and the bar beside it keeps the exact number.
 const SQUEEZE = '#4338ca';
 const FILLING = '#c7d2fe';
+const ENOUGH = '#bbf7d0';    // the refill is at least the 0.15 s a full beat needs
 const BLOOD = '#be123c';
 const GOOD = '#15803d';
 const INK = '#0f172a';
@@ -81,7 +82,7 @@ export const L3P28FillingLab = ({ state, onStateChange }: Props) => {
         ctx.clip();
         for (let k = 0; k * beatW < fullW + beatW; k++) {
             const bx = left + k * beatW;
-            ctx.fillStyle = FILLING;
+            ctx.fillStyle = topped ? ENOUGH : FILLING;
             ctx.fillRect(bx, y0 + barTop, beatW, barH);
             ctx.fillStyle = SQUEEZE;
             ctx.fillRect(bx, y0 + barTop, Math.min(sqW, beatW), barH);
@@ -152,9 +153,9 @@ export const L3P28FillingLab = ({ state, onStateChange }: Props) => {
                 left + fullW / 2, y2 + 10, 'center', topped ? GOOD : MUTED);
         }
 
-        outlineText(ctx, 'one second: ' + (rate / 60).toFixed(1) + ' beats',
-            safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
-        outlineText(ctx, 'best at ' + Math.round(bestRate) + ', zero at ' + Math.round(deadRate),
+        outlineText(ctx, 'most out: ' + Math.round(bestRate) + ' beats a minute',
+            safeRight / 2, stageBottom - 34, 'bold 12px monospace', GOOD, 'center', safeRight - 30);
+        outlineText(ctx, 'none out: ' + Math.round(deadRate) + ' beats a minute',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', MUTED, 'center', safeRight - 30);
 
         fitText(ctx, 'blood out: ' + out.toFixed(1) + ' L/min', safeRight / 2, 94, safeRight - 24, 16);
@@ -166,8 +167,8 @@ export const L3P28FillingLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, out / bestOut)),
                 caption: 'Blood Out, Against the Best',
-                low: 'beats half empty',
-                high: 'beats full',
+                low: 'no blood out',
+                high: 'all 110 mL a beat',
                 stops: [MUTED, '#a5b4fc', GOOD] as [string, string, string],
             },
             // the opening sentence says what the picture IS, before any dialled value,
@@ -199,6 +200,7 @@ export const L3P28FillingLab = ({ state, onStateChange }: Props) => {
                 min: 0.15,
                 max: 0.3,
                 initial: 0.2,
+                step: 0.01,
                 display: raw => squeezeOf(raw).toFixed(2) + ' s',
             }}
             accent="indigo"

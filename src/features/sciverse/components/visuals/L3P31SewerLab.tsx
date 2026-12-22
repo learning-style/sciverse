@@ -159,6 +159,7 @@ export const L3P31SewerLab = ({ state, onStateChange }: Props) => {
                 min: 0.5,
                 max: 12,
                 initial: 2,
+                step: 0.5,
                 display: raw => distOf(raw) + ' km',
             }}
             accent="indigo"

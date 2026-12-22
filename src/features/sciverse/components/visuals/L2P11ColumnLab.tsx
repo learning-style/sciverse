@@ -127,6 +127,7 @@ export const L2P11ColumnLab = ({ state, onStateChange }: Props) => {
             controlMin={BOTTOM_M}
             controlMax={TOP_M}
             controlInitial={0}
+            controlStep={0.1}
             controlDisplay={raw => `${heightOf(raw).toFixed(1)} m`}
             control2={{
                 label: 'Heart-Level Pressure',

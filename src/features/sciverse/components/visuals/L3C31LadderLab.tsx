@@ -181,6 +181,7 @@ export const L3C31LadderLab = ({ state, onStateChange }: Props) => {
             controlMin={0.25}
             controlMax={6}
             controlInitial={3}
+            controlStep={0.25}
             controlDisplay={raw => timeOf(raw) + ' hours'}
             control2={{
                 label: 'Nitrate Dosed In',

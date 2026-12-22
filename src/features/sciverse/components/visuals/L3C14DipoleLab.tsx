@@ -142,6 +142,7 @@ export const L3C14DipoleLab = ({ state, onStateChange }: Props) => {
             controlMin={60}
             controlMax={180}
             controlInitial={104.5}
+            controlStep={0.5}
             controlDisplay={raw => `${angleOf(raw).toFixed(1)}°`}
             control2={{
                 label: 'Bond Dipole',
@@ -149,6 +150,7 @@ export const L3C14DipoleLab = ({ state, onStateChange }: Props) => {
                 min: 0.2,
                 max: 2,
                 initial: 1.5,
+                step: 0.01,
                 display: raw => `${muOf(raw).toFixed(2)} D`,
             }}
             accent="emerald"

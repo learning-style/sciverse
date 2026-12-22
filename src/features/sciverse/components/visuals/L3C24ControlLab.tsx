@@ -124,6 +124,7 @@ export const L3C24ControlLab = ({ state, onStateChange }: Props) => {
             controlMin={0}
             controlMax={12}
             controlInitial={4.6}
+            controlStep={0.2}
             controlDisplay={raw => gapOf(raw).toFixed(1) + ' kJ/mol'}
             control2={{
                 label: 'Temperature',

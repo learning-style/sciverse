@@ -140,7 +140,7 @@ export const L3P24CutLab = ({ state, onStateChange }: Props) => {
         outlineText(ctx, 'delivery = ' + delivery + ' L/min',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', CUT, 'center', safeRight - 30);
 
-        fitText(ctx, 'smallest cut: ' + delivery, safeRight / 2, 94, safeRight - 24, 16);
+        fitText(ctx, 'smallest cut: ' + delivery + ' L/min', safeRight / 2, 94, safeRight - 24, 16);
         fitText(ctx, 'Four cuts, one is smallest', safeRight / 2, 118, safeRight - 24, 13);
 
         return {

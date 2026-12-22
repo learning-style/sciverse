@@ -112,6 +112,7 @@ export const L2B13LeafLab = ({ state, onStateChange }: Props) => {
             controlMin={0.5}
             controlMax={20}
             controlInitial={1}
+            controlStep={0.5}
             controlDisplay={raw => `${areaOf(raw)} m²`}
             control2={{
                 label: 'Water Cost',

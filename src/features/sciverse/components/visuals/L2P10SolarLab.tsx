@@ -120,6 +120,7 @@ export const L2P10SolarLab = ({ state, onStateChange }: Props) => {
             controlMin={1}
             controlMax={30}
             controlInitial={13.6}
+            controlStep={0.1}
             controlDisplay={raw => `${areaOf(raw)} m²`}
             control2={{
                 label: 'Full-Sun Hours',
@@ -127,6 +128,7 @@ export const L2P10SolarLab = ({ state, onStateChange }: Props) => {
                 min: 1,
                 max: 8,
                 initial: 4,
+                step: 0.5,
                 display: raw => `${hoursOf(raw)} hours`,
             }}
             accent="indigo"

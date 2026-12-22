@@ -106,6 +106,7 @@ export const L2C11DilutionLab = ({ state, onStateChange }: Props) => {
             controlMin={0}
             controlMax={6}
             controlInitial={1}
+            controlStep={0.5}
             controlDisplay={raw => `pH ${startOf(raw).toFixed(1)}`}
             control2={{
                 label: 'Dilutions',

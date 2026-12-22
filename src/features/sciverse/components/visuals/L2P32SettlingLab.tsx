@@ -165,6 +165,7 @@ export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
             controlMin={0.5}
             controlMax={100}
             controlInitial={10}
+            controlStep={0.5}
             controlDisplay={raw => sizeOf(raw) + ' micrometres'}
             control2={{
                 label: 'Height It Must Fall',
@@ -172,6 +173,7 @@ export const L2P32SettlingLab = ({ state, onStateChange }: Props) => {
                 min: 0.5,
                 max: 3,
                 initial: 2.5,
+                step: 0.5,
                 display: raw => heightOf(raw).toFixed(1) + ' m',
             }}
             accent="indigo"

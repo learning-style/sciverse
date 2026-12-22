@@ -173,6 +173,7 @@ export const L2C26StabilityLab = ({ state, onStateChange }: Props) => {
             controlMin={4}
             controlMax={12}
             controlInitial={6}
+            controlStep={0.5}
             controlDisplay={raw => rateOf(raw).toFixed(1) + ' °C/km'}
             control2={{
                 label: 'Height Risen',
@@ -180,6 +181,7 @@ export const L2C26StabilityLab = ({ state, onStateChange }: Props) => {
                 min: 0,
                 max: MAX_KM,
                 initial: 2,
+                step: 0.25,
                 display: raw => heightOf(raw) + ' km',
             }}
             accent="emerald"

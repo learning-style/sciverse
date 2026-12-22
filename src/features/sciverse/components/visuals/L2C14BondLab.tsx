@@ -136,6 +136,7 @@ export const L2C14BondLab = ({ state, onStateChange }: Props) => {
             controlMin={0.8}
             controlMax={4}
             controlInitial={0.9}
+            controlStep={0.1}
             controlDisplay={raw => `pull ${enOf(raw).toFixed(1)}`}
             control2={{
                 label: 'Second Atom',
@@ -143,6 +144,7 @@ export const L2C14BondLab = ({ state, onStateChange }: Props) => {
                 min: 0.8,
                 max: 4,
                 initial: 3,
+                step: 0.1,
                 display: raw => `pull ${enOf(raw).toFixed(1)}`,
             }}
             accent="emerald"

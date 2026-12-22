@@ -151,6 +151,7 @@ export const L2C31RiverLab = ({ state, onStateChange }: Props) => {
                 min: 6,
                 max: 12,
                 initial: 9,
+                step: 0.5,
                 display: raw => oxyOf(raw) + ' mg/L',
             }}
             accent="emerald"

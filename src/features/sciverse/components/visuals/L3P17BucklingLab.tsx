@@ -96,6 +96,7 @@ export const L3P17BucklingLab = ({ state, onStateChange }: Props) => {
             controlMin={2}
             controlMax={10}
             controlInitial={3}
+            controlStep={0.5}
             controlDisplay={raw => heightOf(raw).toFixed(1) + ' m'}
             control2={{
                 label: 'Column Width',

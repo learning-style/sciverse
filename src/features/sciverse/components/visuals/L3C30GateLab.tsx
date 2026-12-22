@@ -202,6 +202,7 @@ export const L3C30GateLab = ({ state, onStateChange }: Props) => {
             controlMin={-1}
             controlMax={4}
             controlInitial={3}
+            controlStep={0.5}
             controlDisplay={raw => 'log P ' + logOf(raw).toFixed(1)}
             control2={{
                 label: 'Water-Soluble Groups the Liver Bolts On',

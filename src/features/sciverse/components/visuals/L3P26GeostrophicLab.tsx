@@ -210,6 +210,7 @@ export const L3P26GeostrophicLab = ({ state, onStateChange }: Props) => {
             controlMin={0.5}
             controlMax={5}
             controlInitial={1}
+            controlStep={0.5}
             controlDisplay={raw => gradOf(raw).toFixed(1) + ' hPa/100km'}
             control2={{
                 label: 'Latitude',

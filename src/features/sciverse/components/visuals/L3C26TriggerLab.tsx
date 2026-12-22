@@ -235,6 +235,7 @@ export const L3C26TriggerLab = ({ state, onStateChange }: Props) => {
             controlMin={4}
             controlMax={12}
             controlInitial={7}
+            controlStep={0.5}
             controlDisplay={raw => rateOf(raw).toFixed(1) + ' °C/km'}
             control2={{
                 label: 'Cloud Base',
@@ -242,6 +243,7 @@ export const L3C26TriggerLab = ({ state, onStateChange }: Props) => {
                 min: 0.5,
                 max: 2.5,
                 initial: 1,
+                step: 0.25,
                 display: raw => baseOf(raw) + ' km',
             }}
             accent="emerald"

@@ -164,6 +164,7 @@ export const L2B32TreeLab = ({ state, onStateChange }: Props) => {
             controlMin={0.5}
             controlMax={20}
             controlInitial={2.5}
+            controlStep={0.1}
             controlDisplay={raw => sizeOf(raw) + ' micrometres'}
             control2={{
                 label: 'Hours Outside',
@@ -171,6 +172,7 @@ export const L2B32TreeLab = ({ state, onStateChange }: Props) => {
                 min: 0.5,
                 max: 16,
                 initial: 8,
+                step: 0.5,
                 display: raw => hoursOf(raw) + ' hours',
             }}
             accent="rose"

@@ -95,6 +95,7 @@ export const L3C10SinkLab = ({ state, onStateChange }: Props) => {
                 min: 0,
                 max: 7,
                 initial: 2.5,
+                step: 0.1,
                 display: raw => `${riseOf(raw)} ppm`,
             }}
             accent="emerald"

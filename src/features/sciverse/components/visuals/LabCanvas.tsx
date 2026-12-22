@@ -64,6 +64,10 @@ interface LabCanvasProps {
     controlMin?: number;
     controlMax?: number;
     controlInitial?: number;
+    /** Slider granularity. An <input type="range"> defaults to a step of 1, which
+     *  freezes any dial whose whole range is under 1 and quietly coarsens the rest,
+     *  so a dial must pass the grain its own value function rounds to. */
+    controlStep?: number;
     /** Formats the value shown next to the slider label. Defaults to "N%".
      *  Receives the raw slider value and the same 0..1 `v` the scene gets, so a
      *  control can show its real unit (°C, metres, seconds) instead of a percentage. */
@@ -77,6 +81,7 @@ interface LabCanvasProps {
         min: number;
         max: number;
         initial: number;
+        step?: number;
         display?: (raw: number, v: number) => string;
     };
     /** Overlay text shown when the lesson reaches its complete phase. */
@@ -319,6 +324,7 @@ export const LabCanvas = ({
     controlMin = 0,
     controlMax = 100,
     controlInitial = 50,
+    controlStep = 1,
     controlDisplay,
     control2,
     accent = 'indigo',
@@ -471,6 +477,7 @@ export const LabCanvas = ({
                     type="range"
                     min={controlMin}
                     max={controlMax}
+                    step={controlStep}
                     value={raw}
                     onChange={e => {
                         const next = Number(e.target.value);
@@ -491,6 +498,7 @@ export const LabCanvas = ({
                             type="range"
                             min={control2.min}
                             max={control2.max}
+                            step={control2.step ?? 1}
                             value={raw2}
                             onChange={e => {
                                 const next = Number(e.target.value);

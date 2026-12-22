@@ -167,6 +167,7 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
             controlMin={0.05}
             controlMax={2}
             controlInitial={1}
+            controlStep={0.05}
             controlDisplay={raw => filmOf(raw).toFixed(2) + ' mm'}
             control2={{
                 label: 'Oxygen in the Water Flowing Past',

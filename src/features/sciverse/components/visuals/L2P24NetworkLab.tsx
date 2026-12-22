@@ -143,7 +143,7 @@ export const L2P24NetworkLab = ({ state, onStateChange }: Props) => {
 
         outlineText(ctx, 'delivery = ' + delivery + ' L/min',
             safeRight / 2, stageBottom - 34, 'bold 13px monospace', '#0f172a', 'center', safeRight - 30);
-        outlineText(ctx, 'street A: no help above ' + stopsAt,
+        outlineText(ctx, 'street A stops at ' + stopsAt + ' L/min',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', INDIGO, 'center', safeRight - 30);
 
         fitText(ctx, 'delivers ' + delivery + ' L/min', safeRight / 2, 94, safeRight - 24, 16);

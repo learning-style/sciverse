@@ -134,6 +134,7 @@ export const L3P10WindLab = ({ state, onStateChange }: Props) => {
             controlMin={0}
             controlMax={MAX_SPEED}
             controlInitial={4}
+            controlStep={0.5}
             controlDisplay={raw => `${speedOf(raw)} m/s`}
             control2={{
                 label: 'Blade Length',
@@ -141,6 +142,7 @@ export const L3P10WindLab = ({ state, onStateChange }: Props) => {
                 min: 1,
                 max: 50,
                 initial: 1.8,
+                step: 0.1,
                 display: raw => `${bladeOf(raw)} m`,
             }}
             accent="indigo"

@@ -156,6 +156,7 @@ export const L2B31LadderLab = ({ state, onStateChange }: Props) => {
                 min: 0.5,
                 max: 5,
                 initial: 2,
+                step: 0.5,
                 display: raw => litresOf(raw) + ' litres',
             }}
             accent="rose"

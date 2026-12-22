@@ -209,6 +209,7 @@ export const L2B27MarginLab = ({ state, onStateChange }: Props) => {
                 min: 0.5,
                 max: 6,
                 initial: 3,
+                step: 0.25,
                 display: raw => mgOf(raw).toFixed(2).replace(/\.?0+$/, '') + ' mg',
             }}
             accent="rose"

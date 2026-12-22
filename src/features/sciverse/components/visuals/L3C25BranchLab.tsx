@@ -109,6 +109,7 @@ export const L3C25BranchLab = ({ state, onStateChange }: Props) => {
             controlMin={0.9}
             controlMax={1.1}
             controlInitial={0.95}
+            controlStep={0.01}
             controlDisplay={raw => 'b = ' + bOf(raw).toFixed(2)}
             control2={{
                 label: 'Generations',

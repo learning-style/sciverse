@@ -170,6 +170,7 @@ export const L3B28CurveLab = ({ state, onStateChange }: Props) => {
             controlMin={0.5}
             controlMax={MAXP}
             controlInitial={5.3}
+            controlStep={0.1}
             controlDisplay={raw => pressOf(raw).toFixed(1) + ' kPa'}
             control2={{
                 label: 'How Hard the Muscle Is Working',

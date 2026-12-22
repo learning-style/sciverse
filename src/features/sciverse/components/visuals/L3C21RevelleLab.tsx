@@ -122,6 +122,7 @@ export const L3C21RevelleLab = ({ state, onStateChange }: Props) => {
                 min: 50,
                 max: 200,
                 initial: 100,
+                step: 0.1,
                 display: raw => 'Revelle factor ' + revelleOf(raw).toFixed(1),
             }}
             accent="emerald"

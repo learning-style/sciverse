@@ -104,6 +104,7 @@ export const L3P16CoilLab = ({ state, onStateChange }: Props) => {
                 min: 0.1,
                 max: 3,
                 initial: 2,
+                step: 0.1,
                 display: raw => `${ampsOf(raw).toFixed(1)} A`,
             }}
             accent="indigo"

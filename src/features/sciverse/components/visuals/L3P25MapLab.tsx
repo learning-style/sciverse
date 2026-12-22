@@ -132,6 +132,7 @@ export const L3P25MapLab = ({ state, onStateChange }: Props) => {
             controlMin={2}
             controlMax={4}
             controlInitial={2.5}
+            controlStep={0.05}
             controlDisplay={raw => 'r = ' + rateOf(raw).toFixed(2)}
             control2={{
                 label: 'Generations',

@@ -143,6 +143,7 @@ export const L3C15IceLab = ({ state, onStateChange }: Props) => {
             controlMin={0.2}
             controlMax={2}
             controlInitial={1}
+            controlStep={0.05}
             controlDisplay={raw => `${startOf(raw).toFixed(2)} mol/L`}
             control2={{
                 label: 'Equilibrium Constant Kc',

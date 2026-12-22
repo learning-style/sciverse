@@ -149,6 +149,7 @@ export const L3P32FilterLab = ({ state, onStateChange }: Props) => {
             controlMin={-2}
             controlMax={1}
             controlInitial={-0.5}
+            controlStep={0.1}
             controlDisplay={raw => sizeOf(raw) + ' micrometres'}
             control2={{
                 label: 'Air Speed Through the Filter',

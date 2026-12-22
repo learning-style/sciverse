@@ -110,6 +110,7 @@ export const L3C13DensityLab = ({ state, onStateChange }: Props) => {
             controlMin={0.85}
             controlMax={1}
             controlInitial={0.96}
+            controlStep={0.005}
             controlDisplay={raw => `${densityOf(raw).toFixed(2)} g/cm³`}
             control2={{
                 label: 'Branches',

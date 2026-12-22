@@ -104,6 +104,7 @@ export const L3B13StomataLab = ({ state, onStateChange }: Props) => {
             controlMin={0.05}
             controlMax={1}
             controlInitial={0.5}
+            controlStep={0.05}
             controlDisplay={raw => `g = ${openingOf(raw).toFixed(2)}`}
             control2={{
                 label: 'Water Available',
@@ -111,6 +112,7 @@ export const L3B13StomataLab = ({ state, onStateChange }: Props) => {
                 min: 0.5,
                 max: 8,
                 initial: 6,
+                step: 0.5,
                 display: raw => `${availableOf(raw)} litres`,
             }}
             accent="rose"

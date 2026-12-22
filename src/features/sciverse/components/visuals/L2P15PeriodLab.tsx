@@ -134,6 +134,7 @@ export const L2P15PeriodLab = ({ state, onStateChange }: Props) => {
                 min: 1.6,
                 max: 25,
                 initial: 9.8,
+                step: 0.1,
                 display: raw => `${gravityOf(raw).toFixed(1)} m/s²`,
             }}
             accent="indigo"

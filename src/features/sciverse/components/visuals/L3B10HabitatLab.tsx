@@ -127,6 +127,7 @@ export const L3B10HabitatLab = ({ state, onStateChange }: Props) => {
                 min: 0.15,
                 max: 0.35,
                 initial: 0.25,
+                step: 0.01,
                 display: raw => zOf(raw).toFixed(2),
             }}
             accent="rose"

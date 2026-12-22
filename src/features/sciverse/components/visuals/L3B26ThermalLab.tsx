@@ -206,6 +206,7 @@ export const L3B26ThermalLab = ({ state, onStateChange }: Props) => {
             controlMin={10}
             controlMax={30}
             controlInitial={20}
+            controlStep={0.5}
             controlDisplay={raw => meanOf(raw).toFixed(1) + ' °C'}
             control2={{
                 label: 'Day-to-Day Swing',
@@ -213,6 +214,7 @@ export const L3B26ThermalLab = ({ state, onStateChange }: Props) => {
                 min: 1,
                 max: 6,
                 initial: 3,
+                step: 0.5,
                 display: raw => swingOf(raw).toFixed(1) + ' °C',
             }}
             accent="rose"

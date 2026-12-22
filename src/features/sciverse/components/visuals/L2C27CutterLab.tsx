@@ -240,6 +240,7 @@ export const L2C27CutterLab = ({ state, onStateChange }: Props) => {
             controlMin={STEP_MG}
             controlMax={6}
             controlInitial={3}
+            controlStep={STEP_MG}
             controlDisplay={raw => mgOf(raw).toFixed(2).replace(/\.?0+$/, '') + ' mg'}
             control2={{
                 label: 'Cuts Per Second',

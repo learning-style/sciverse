@@ -159,6 +159,7 @@ export const L2C32PlumeLab = ({ state, onStateChange }: Props) => {
                 min: 2,
                 max: 4,
                 initial: 3,
+                step: 0.5,
                 display: raw => hoursOf(raw) + ' hours',
             }}
             accent="emerald"

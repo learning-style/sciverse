@@ -170,6 +170,7 @@ export const L2C28SugarLab = ({ state, onStateChange }: Props) => {
             controlMin={0.5}
             controlMax={3}
             controlInitial={0.9}
+            controlStep={0.1}
             controlDisplay={raw => concOf(raw).toFixed(1) + ' g/L'}
             control2={{
                 label: 'Blood Volume',
@@ -177,6 +178,7 @@ export const L2C28SugarLab = ({ state, onStateChange }: Props) => {
                 min: 2,
                 max: 7,
                 initial: 5,
+                step: 0.5,
                 display: raw => volOf(raw).toFixed(1).replace(/\.0$/, '') + ' L',
             }}
             accent="emerald"

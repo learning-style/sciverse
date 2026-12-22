@@ -909,6 +909,56 @@ def selftest():
     want('and it says so explicitly',
          'it is the lab title' in heading_scan(idx, ext, lambda c: echoed)[0], True)
 
+    # dial_scan, both directions. The real failure: L3P28's squeeze dial ran 0.15 to
+    # 0.30 s with no step, so an <input type="range"> left it frozen at one position,
+    # and nothing in the repo could see it -- the lab draws perfectly at that setting.
+    lab = ("import { LabCanvas } from './LabCanvas';\n"
+           "const squeezeOf = (dial: number): number =>\n"
+           "    Math.max(0.15, Math.min(0.3, Math.round(dial * 100) / 100));\n"
+           "            controlMin={60}\n            controlMax={300}\n"
+           "            controlInitial={100}\n"
+           "            control2={{\n                min: 0.15,\n"
+           "                max: 0.3,\n                initial: 0.2,\n"
+           "STEP\n"
+           "                display: raw => squeezeOf(raw).toFixed(2) + ' s',\n"
+           "            }}\n")
+    frozen = lab.replace('STEP\n', '')
+    fixed = lab.replace('STEP', '                step: 0.01,')
+    coarse = lab.replace('STEP', '                step: 0.1,')
+    want('a dial stepped to its own grain is quiet',
+         dial_scan(lambda n: fixed, ['L.tsx']), [])
+    want('a dial with no step at all is reported',
+         len(dial_scan(lambda n: frozen, ['L.tsx'])), 1)
+    want('and it says the dial is frozen',
+         'frozen' in dial_scan(lambda n: frozen, ['L.tsx'])[0], True)
+    want('a step coarser than the grain is reported',
+         len(dial_scan(lambda n: coarse, ['L.tsx'])), 1)
+    # the grain is as often a named constant as a literal, which is how L2C27 hid
+    named = ("import { LabCanvas } from './LabCanvas';\n"
+             "const STEP_MG = 0.25;\n"
+             "const mgOf = (dial: number): number =>\n"
+             "    Math.max(STEP_MG, Math.min(6, Math.round(dial / STEP_MG) * STEP_MG));\n"
+             "            controlMin={STEP_MG}\n            controlMax={6}\n"
+             "            controlInitial={3}\n"
+             "            controlDisplay={raw => mgOf(raw).toFixed(2) + ' mg'}\n")
+    want('a constant grain is resolved, so the unstepped dial is reported',
+         len(dial_scan(lambda n: named, ['L.tsx'])), 1)
+    want('and stepping it to that constant goes quiet',
+         dial_scan(lambda n: named.replace('controlInitial={3}',
+                                           'controlInitial={3}\n            controlStep={STEP_MG}'),
+                   ['L.tsx']), [])
+    # a whole-thing counter is right to step by 1: '3.47 children' is the failure here
+    counter = ("import { LabCanvas } from './LabCanvas';\n"
+               "            controlMin={1}\n            controlMax={8}\n"
+               "            controlInitial={4}\n"
+               "            controlDisplay={raw => `${raw} children`}\n")
+    want('a counter with no rounding at all stays quiet',
+         dial_scan(lambda n: counter, ['L.tsx']), [])
+    # and a bound the slider can never land on is reported even where the grain is 1
+    offgrid = counter.replace('controlMax={8}', 'controlMax={8.5}')
+    want('a max off the step grid is reported',
+         len(dial_scan(lambda n: offgrid, ['L.tsx'])), 1)
+
     print('selftest ok' if not bad else 'selftest FAILED (' + str(bad) + ')')
     return 1 if bad else 0
 
@@ -1089,6 +1139,95 @@ def meter_ends_scan():
     return probs
 
 
+# A reader found the second dial of L3P28 frozen. An <input type="range"> defaults to a
+# step of 1, so a dial running 0.15 to 0.30 s had exactly ONE reachable position -- and a
+# further forty could only land on min + k while their own value function rounded to
+# halves, quarters, twentieths or hundredths. Nothing could see it: the file compiles,
+# every checker passes, and the lab draws correctly at the one setting it can reach.
+#
+# So the measurable rule is that a dial must be at least as fine as the grain its own
+# value function rounds to, and min, max and the opening value must all sit on the grid
+# -- otherwise the browser silently snaps the lab to a setting the lesson never chose.
+def dial_grain(body):
+    """The step size a value function rounds its dial to, or None if it does not round."""
+    g = set()
+    for m in re.finditer(r'Math\.round\(\s*\w+\s*\*\s*([\d.]+)\s*\)\s*/\s*\1', body):
+        g.add(1 / float(m.group(1)))
+    for m in re.finditer(r'Math\.round\(\s*\w+\s*/\s*([\d.]+)\s*\)\s*\*\s*\1', body):
+        g.add(float(m.group(1)))
+    return min(g) if g else None
+
+
+def dial_scan(read=None, names=None):
+    """Dials coarser than their own value function, or whose bounds miss the step grid."""
+    probs = []
+    names = names if names is not None else sorted(os.listdir(VISUALS))
+    for name in names:
+        if not name.endswith('.tsx') or name == 'LabCanvas.tsx':
+            continue
+        src = (read(name) if read else open(os.path.join(VISUALS, name)).read())
+        if 'LabCanvas' not in src or 'controlMin=' not in src:
+            continue
+        # a named constant is as common a bound as a literal, and reading only literals
+        # missed four dials -- L3B28's opening 5.3 kPa among them
+        const = dict(re.findall(r'^const ([A-Z_0-9]+)\s*=\s*([-\d.]+)\s*;', src, re.M))
+        def val(txt):
+            txt = (txt or '').strip()
+            if re.fullmatch(r'-?[\d.]+', txt):
+                return float(txt)
+            return float(const[txt]) if txt in const else None
+        funcs = dict((m.group(1), m.group(3)) for m in re.finditer(
+            r'const (\w+) = \((\w+): number[^)]*\)[^=]*=>\s*((?:[^;]|\n)*?);\n', src))
+
+        def grain_of(expr):
+            # a rounding step is as often a named constant as a literal -- L2C27 rounds
+            # to STEP_MG -- so resolve the names before looking for the grain
+            for fn in re.findall(r'(\w+)\(', expr or ''):
+                if fn not in funcs:
+                    continue
+                body = funcs[fn]
+                for k, v in const.items():
+                    body = re.sub(r'(?<![A-Z_])' + k + r'(?![A-Z_0-9])', v, body)
+                if dial_grain(body) is not None:
+                    return dial_grain(body)
+            return None
+
+        def pick(pat, where=src):
+            m = re.search(pat, where)
+            return m.group(1) if m else None
+
+        dials = [('control 1',
+                  val(pick(r'controlMin=\{([^}]+)\}')), val(pick(r'controlMax=\{([^}]+)\}')),
+                  val(pick(r'controlInitial=\{([^}]+)\}')), val(pick(r'controlStep=\{([^}]+)\}')),
+                  grain_of(pick(r'controlDisplay=\{([^\n]*)')))]
+        m2 = re.search(r'control2=\{\{(.*?)\n\s*\}\}', src, re.S)
+        if m2:
+            b = m2.group(1)
+            dials.append(('control 2',
+                          val(pick(r'min:\s*([^,\n]+)', b)), val(pick(r'max:\s*([^,\n]+)', b)),
+                          val(pick(r'initial:\s*([^,\n]+)', b)), val(pick(r'step:\s*([^,\n]+)', b)),
+                          grain_of(pick(r'display:([^\n]*)', b))))
+        for label, lo, hi, start, step, grain in dials:
+            if lo is None or hi is None:
+                continue
+            step = 1.0 if step is None else step
+            reach = int((hi - lo) / step) + 1
+            if grain is not None and step > grain + 1e-9:
+                probs.append(name + ': ' + label + ' steps ' + ('%g' % step) + ' but rounds to '
+                             + ('%g' % grain) + ', so ' + ('it is frozen at ' + ('%g' % lo)
+                             if reach == 1 else 'it reaches only ' + str(reach) + ' of '
+                             + str(int((hi - lo) / grain) + 1) + ' settings'))
+                continue
+            for what, v in (('max', hi), ('opening value', start)):
+                if v is None:
+                    continue
+                n = (v - lo) / step
+                if abs(n - round(n)) > 1e-9:
+                    probs.append(name + ': ' + label + "'s " + what + ' ' + ('%g' % v)
+                                 + ' is off the step grid, so the slider snaps away from it')
+    return probs
+
+
 def accent_rows(index_src):
     """(id, discipline, accentColor) for every registry row that carries all three."""
     return re.findall(r"\{ id: '([a-z0-9]+)',[^}]*?discipline: '(\w+)',"
@@ -1212,6 +1351,10 @@ def main():
     for h in heads:
         print('!! ' + h)
     print(str(len(heads)) + ' lab heading(s) too long to read or not naming their Big Idea')
+    dials = dial_scan()
+    for d in dials:
+        print('!! ' + d)
+    print(str(len(dials)) + ' dial(s) coarser than their own value function')
     tiny = tiny_scan()
     orient = orientation_scan()
     print(str(len(orient)) + ' note(s) open with a reading rather than with what the'
@@ -1222,7 +1365,7 @@ def main():
     # L2C30 shipped with haloed text that this checker had already caught: the run was
     # piped through `tail -5`, which cut the count line off above the standing backlogs.
     # So the verdict is repeated LAST, where any truncation still shows it.
-    bad = total + len(mism) + len(ends) + len(heads)
+    bad = total + len(mism) + len(ends) + len(heads) + len(dials)
     print()
     print('RESULT: ' + ('FAIL -- ' + str(bad) + ' problem(s) to fix'
                         if bad else 'clean, 0 problem(s)'))

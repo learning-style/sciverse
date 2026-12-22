@@ -127,6 +127,7 @@ export const L3C16LoopLab = ({ state, onStateChange }: Props) => {
             controlMin={0}
             controlMax={4}
             controlInitial={0}
+            controlStep={0.1}
             controlDisplay={raw => `${coercivityOf(raw).toLocaleString()} A/m`}
             control2={{
                 label: 'Cycles per Second',
