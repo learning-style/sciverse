@@ -1,4 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import { drawCity, drawSun } from './objects';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
@@ -21,6 +22,8 @@ const CURVE = '#047857';       // brightness 0.37
 const RICH = '#b45309';        // brightness 0.41 -- radical-starved side
 const POOR = '#1d4ed8';        // brightness 0.26 -- nitrogen-starved side
 const MUTED = '#475569';
+const PALE = '#e2e8f0';        // the locator's blocks -- drawing only
+const SUNFILL = '#fde68a';     // the locator's disc -- drawing only
 
 const NOX_MAX = 140;
 const noxOf = (dial: number): number => Math.max(5, Math.min(NOX_MAX, Math.round(dial / 5) * 5));
@@ -84,6 +87,37 @@ export const L3C32RidgeLab = ({ state, onStateChange }: Props) => {
                 ctx.lineTo(xOf(ridge), artBase);
                 ctx.stroke();
                 ctx.setLineDash([]);
+            }
+
+            // The hill is the right picture -- walking over the ridge with a slider is
+            // the lesson -- but a curve says nothing about where the ozone comes from.
+            // The city and the sun do, in a corner, with no new words: this reaction
+            // only runs in daylight, over a town.
+            const cityW = Math.min(fullW * 0.15, artH * 0.34, 72);
+            const cityH = Math.min(cityW * 0.46, artH * 0.17);
+            const sr = Math.max(4, Math.min(cityH * 0.34, 11));
+            if (cityW >= 26 && cityH >= 8) {
+                const baseY = artTop + 2 + cityH * 1.30;
+                const boxW = cityW + 4 + sr * 3.65;
+                // the ridge's top moves with the second dial, so a corner that is empty
+                // at one setting has the curve running through it at another: take
+                // whichever side the curve is furthest below, and neither if it is close
+                const clearance = (x0: number) => {
+                    let lowest = Infinity;
+                    for (let k = 0; k <= 12; k++) {
+                        const n = ((x0 + (boxW * k) / 12) - left) / fullW * NOX_MAX;
+                        lowest = Math.min(lowest, yOf(ozoneOf(Math.max(0.5, n), voc)));
+                    }
+                    return lowest - baseY;
+                };
+                const rightX = left + fullW - boxW;
+                const leftX = left + 2;
+                const useRight = clearance(rightX) >= clearance(leftX);
+                const x0 = useRight ? rightX : leftX;
+                if (clearance(x0) > 8) {
+                    drawCity(ctx, x0 + sr * 3.65, baseY, cityW, cityH, PALE, MUTED);
+                    drawSun(ctx, x0 + sr * 1.75, baseY - cityH * 1.05, sr, SUNFILL, RICH);
+                }
             }
 
             // where this city is standing, and which way is downhill from it

@@ -1,4 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import { drawFilterMat } from './objects';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
@@ -22,6 +23,7 @@ const IMPACT = '#b45309';      // brightness 0.41 -- catches the big ones
 const DIFFUSE = '#1d4ed8';     // brightness 0.26 -- catches the small ones
 const TOTAL = '#0f172a';
 const MUTED = '#475569';
+const FIBRE = '#e2e8f0';       // pale, the cut fibres of the locator -- drawing only
 
 const sizeOf = (dial: number): number => {
     // the dial is a power of ten, in tenths, so 0.3 and 0.2 are both reachable
@@ -101,6 +103,37 @@ export const L3P32FilterLab = ({ state, onStateChange }: Props) => {
             ctx.beginPath();
             ctx.arc(xOf(size), yOf(here) + bob, 3.4, 0, Math.PI * 2);
             ctx.fill();
+
+            // The curve is the right picture here -- the finding IS the shape, and the
+            // lowest point of the sum is what the lesson is about -- but a curve alone
+            // never says what is doing the catching. A patch of the filter in
+            // cross-section does, in a corner, with no new words: the fibres are cut
+            // across, and the air threads between them.
+            const matW = Math.min(fullW * 0.16, artH * 0.30, 72);
+            const matH = matW * 0.72;
+            if (matW >= 26) {
+                // the sum is high at BOTH ends and dips in the middle, so neither top
+                // corner is reliably empty: measure the curve across each candidate and
+                // take the one it sits furthest below
+                const boxBottom = artTop + 2 + matH;
+                const clearance = (x0: number) => {
+                    let lowest = Infinity;
+                    for (let k = 0; k <= 12; k++) {
+                        const frac = ((x0 + (matW * k) / 12) - left) / fullW;
+                        const um = Math.pow(10, Math.log10(LO)
+                            + frac * (Math.log10(HI) - Math.log10(LO)));
+                        lowest = Math.min(lowest, yOf(totalOf(um, speed)));
+                    }
+                    return lowest - boxBottom;
+                };
+                const rightX = left + fullW - matW - 4;
+                const leftX = left + 4;
+                const x0 = clearance(rightX) >= clearance(leftX) ? rightX : leftX;
+                if (clearance(x0) > 8) {
+                    drawFilterMat(ctx, x0 + matW / 2, artTop + 2 + matH / 2,
+                        matW, matH, FIBRE, MUTED);
+                }
+            }
 
             const rowY = (i: number) => artBase + 13 + i * LBL;
             if (fit >= 1) {

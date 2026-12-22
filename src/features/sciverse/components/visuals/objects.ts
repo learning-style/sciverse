@@ -374,3 +374,50 @@ export const macrophagePath = (ctx: Ctx, cx: number, cy: number, r: number,
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
 };
+
+/**
+ * A patch of fibrous filter seen in cross-section: the fibres run across the view, so
+ * most are cut through and show as discs, and the air threads between them. The
+ * locator for a lab whose drawing is a capture curve and whose subject is a filter.
+ */
+export const drawFilterMat = (ctx: Ctx, cx: number, cy: number, w: number, h: number,
+    fill: string, ink: string) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(cx - w / 2, cy - h / 2, w, h);
+    ctx.clip();
+    const r = Math.max(1.2, Math.min(w, h) * 0.085);
+    // a fixed scatter, not a random one: the picture must not change between frames
+    const spots: Array<[number, number]> = [
+        [0.12, 0.18], [0.38, 0.09], [0.66, 0.22], [0.88, 0.12],
+        [0.22, 0.46], [0.52, 0.38], [0.78, 0.52], [0.06, 0.70],
+        [0.34, 0.74], [0.62, 0.66], [0.90, 0.80], [0.46, 0.92],
+    ];
+    spots.forEach(([fx, fy]) => {
+        ctx.beginPath();
+        ctx.arc(cx - w / 2 + fx * w, cy - h / 2 + fy * h, r, 0, Math.PI * 2);
+        paint(ctx, fill, ink, Math.max(0.6, r * 0.3));
+    });
+    ctx.restore();
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(cx - w / 2, cy - h / 2, w, h);
+};
+
+/** The sun: a disc with rays, for a lab whose reaction only runs in daylight. */
+export const drawSun = (ctx: Ctx, cx: number, cy: number, r: number,
+    fill: string, ink: string) => {
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(1, r * 0.13);
+    ctx.lineCap = 'round';
+    for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * r * 1.35, cy + Math.sin(a) * r * 1.35);
+        ctx.lineTo(cx + Math.cos(a) * r * 1.75, cy + Math.sin(a) * r * 1.75);
+        ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    paint(ctx, fill, ink, Math.max(1, r * 0.13));
+};
