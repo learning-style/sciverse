@@ -1,4 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import { drawCity } from './objects';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
@@ -19,6 +20,7 @@ const OZONE = '#047857';       // brightness 0.37
 const PEAK = '#b45309';        // brightness 0.41
 const CITY = '#475569';
 const GROUND = '#d1fae5';
+const CITY_FILL = '#e2e8f0';   // pale, the blocks themselves -- drawing only
 
 const windOf = (dial: number): number => Math.max(5, Math.min(30, Math.round(dial / 5) * 5));
 const hoursOf = (dial: number): number => Math.max(2, Math.min(4, Math.round(dial * 2) / 2));
@@ -66,13 +68,14 @@ export const L2C32PlumeLab = ({ state, onStateChange }: Props) => {
             ctx.lineTo(left + fullW, artBase);
             ctx.stroke();
 
-            // the city sits at the left-hand end, where the ozone reading is lowest
-            const cw = Math.max(5, Math.min(fullW * 0.07, 22));
-            ctx.fillStyle = CITY;
-            for (let k = 0; k < 3; k++) {
-                const h = Math.max(4, artH * (0.10 + 0.04 * k));
-                ctx.fillRect(left + k * (cw / 3), artBase - h, Math.max(2, cw / 4), h);
-            }
+            // The city the wind blows out of. It was three bare bars, which is a bar
+            // chart rather than a town -- and the thing that matters here is that the
+            // exhaust comes from somewhere, so the skyline carries a chimney. The
+            // chimney stands 1.26 times the block height, so the height is capped
+            // against the art rather than against the blocks.
+            const cityW = Math.max(14, Math.min(fullW * 0.13, 76));
+            const cityH = Math.max(6, Math.min(artH * 0.17, 44, (artH - 6) / 1.26));
+            drawCity(ctx, left, artBase, cityW, cityH, CITY_FILL, CITY);
 
             // the ozone along the wind
             ctx.strokeStyle = OZONE;

@@ -1,4 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import { macrophagePath } from './objects';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
@@ -56,11 +57,35 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
             const cy = artTop + 2 + artH * 0.45;
             const rad = Math.max(10, Math.min(fullW * 0.26, artH * 0.40, 62));
             const wall = Math.max(1.4, Math.min(1.4 + scar * 0.11, rad * 0.30));
+            // An alveolus is a sac that OPENS onto an air duct and sits against its
+            // neighbours; a bare circle is a bubble, and says neither. The mouth is
+            // left open at the top with the duct walls running up out of it, and two
+            // neighbouring sacs are arced in at the sides.
             ctx.strokeStyle = SCAR;
             ctx.lineWidth = wall;
+            ctx.lineCap = 'round';
+            const mouth = 0.62;                       // half-width of the opening, radians
             ctx.beginPath();
-            ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+            ctx.arc(cx, cy, rad, -Math.PI / 2 + mouth, -Math.PI / 2 - mouth + Math.PI * 2);
             ctx.stroke();
+            [-1, 1].forEach(sd => {
+                ctx.beginPath();
+                ctx.moveTo(cx + sd * Math.sin(mouth) * rad, cy - Math.cos(mouth) * rad);
+                ctx.lineTo(cx + sd * Math.sin(mouth) * rad * 1.12, artTop + 4);
+                ctx.stroke();
+            });
+            ctx.lineWidth = Math.max(1, wall * 0.5);
+            [-1, 1].forEach(sd => {
+                ctx.beginPath();
+                // both arcs face THIS sac, so both are 1.5 radians wide: written the
+                // other way round the right-hand one swept 2*PI - 1.5 and drew a whole
+                // neighbouring bubble over the sac the lesson is about
+                // 1.86 = 1 + 0.78 and a little: any closer and the neighbour's arc
+                // curves INSIDE this sac and reads as detail within it
+                ctx.arc(cx + sd * rad * 1.86, cy + rad * 0.22, rad * 0.78,
+                    sd < 0 ? -1.0 : Math.PI - 1.0, sd < 0 ? 1.0 : Math.PI + 1.0);
+                ctx.stroke();
+            });
 
             // the macrophage, and the four steps of the loop it is somewhere inside
             const step = Math.floor((t / 1.6) % 4);     // engulf, fail, die, released
@@ -68,8 +93,7 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
             const alive = step < 2;
             if (alive) {
                 ctx.fillStyle = CELL;
-                ctx.beginPath();
-                ctx.arc(cx, cy, mr, 0, Math.PI * 2);
+                macrophagePath(ctx, cx, cy, mr, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.strokeStyle = CELL_INK;
                 ctx.lineWidth = 1.2;
@@ -77,8 +101,7 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
                     ctx.stroke();
                 } else {
                     // wrapped and never closed: the membrane is drawn with a gap
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, mr, 0.6, Math.PI * 2 - 0.6);
+                    macrophagePath(ctx, cx, cy, mr, 0.6, Math.PI * 2 - 0.6);
                     ctx.stroke();
                 }
             } else if (step === 2) {

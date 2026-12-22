@@ -300,3 +300,77 @@ export const drawKidney = (ctx: Ctx, cx: number, cy: number, w: number, h: numbe
     ctx.closePath();
     paint(ctx, fill, ink, Math.max(1, w * 0.03));
 };
+
+/**
+ * A cluster of alveoli on the end of an airway: the grape-bunch the bronchial tree
+ * finishes in. Drawn from a centre and a sac radius so a lab can size it against the
+ * stage, and with the stalk pointing back up at the branch it hangs from.
+ */
+export const drawAlveoli = (ctx: Ctx, cx: number, cy: number, r: number,
+    fill: string, ink: string) => {
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(0.8, r * 0.22);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r * 2.1);
+    ctx.lineTo(cx, cy - r * 0.9);
+    ctx.stroke();
+    // six round the rim and one in the middle, so the bunch reads as a bunch at any size
+    const sacs: Array<[number, number]> = [[0, 0]];
+    for (let k = 0; k < 6; k++) {
+        sacs.push([Math.cos(k * Math.PI / 3) * r * 1.15, Math.sin(k * Math.PI / 3) * r * 1.15]);
+    }
+    sacs.forEach(([dx, dy]) => {
+        ctx.beginPath();
+        ctx.arc(cx + dx, cy + dy, r, 0, Math.PI * 2);
+        paint(ctx, fill, ink, Math.max(0.7, r * 0.18));
+    });
+};
+
+/**
+ * A city seen from the side: blocks of varying height on a ground line, with one
+ * chimney. The locator for any lab whose quantity starts at a town -- a plume running
+ * downwind, a smog ridge -- where the drawing is otherwise a curve with no place in it.
+ */
+export const drawCity = (ctx: Ctx, x: number, baseY: number, w: number, h: number,
+    fill: string, ink: string) => {
+    const blocks: Array<[number, number]> = [
+        [0.00, 0.52], [0.17, 0.78], [0.36, 0.40], [0.50, 0.95], [0.69, 0.62], [0.85, 0.34],
+    ];
+    blocks.forEach(([fx, fh], i) => {
+        const bw = w * (i === blocks.length - 1 ? 0.15 : 0.16);
+        const bh = h * fh;
+        ctx.beginPath();
+        ctx.rect(x + w * fx, baseY - bh, bw, bh);
+        paint(ctx, fill, ink, 1);
+    });
+    // the chimney, taller and thinner than anything it stands beside
+    const chX = x + w * 0.50 + w * 0.16 * 0.5;
+    ctx.beginPath();
+    ctx.rect(chX - w * 0.030, baseY - h * 1.26, w * 0.060, h * 1.26);
+    paint(ctx, fill, ink, 1);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(x, baseY);
+    ctx.lineTo(x + w, baseY);
+    ctx.stroke();
+};
+
+/**
+ * The outline of a macrophage: a cell that crawls, so it is lobed rather than round.
+ * Takes the same (centre, radius, start, end) as ctx.arc so a lab can swap one for the
+ * other, and leaves the path open for the caller to fill, stroke or both. A partial
+ * sweep draws a cell that has not closed around what it is trying to eat.
+ */
+export const macrophagePath = (ctx: Ctx, cx: number, cy: number, r: number,
+    a0: number, a1: number) => {
+    const steps = Math.max(24, Math.round(Math.abs(a1 - a0) * 14));
+    ctx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+        const a = a0 + (a1 - a0) * (i / steps);
+        const rr = r * (1 + 0.17 * Math.sin(a * 5) + 0.07 * Math.sin(a * 9 + 1.3));
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+};

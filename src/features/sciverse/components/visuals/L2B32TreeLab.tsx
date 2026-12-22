@@ -1,4 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import { drawAlveoli, drawLungs } from './objects';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
@@ -22,6 +23,7 @@ const CILIA = '#a7f3d0';       // pale, the escalator region
 const CILIA_INK = '#047857';   // brightness 0.37
 const DEEP = '#9f1239';        // brightness 0.25 -- no escalator down here
 const MUTED = '#475569';
+const ALV = '#fecdd3';         // pale, the sacs the tree ends in -- drawing only
 
 const sizeOf = (dial: number): number => {
     const v = Math.max(0.5, Math.min(20, dial));
@@ -80,36 +82,64 @@ export const L2B32TreeLab = ({ state, onStateChange }: Props) => {
             ctx.lineWidth = 1;
             ctx.strokeRect(left, topY, fullW, ciliaEnd - topY);
 
-            // the branching tree, three generations drawn
+            // The airway, drawn as an airway. It used to branch at right angles --
+            // down, then sideways, then down -- which reads as an org chart rather
+            // than a windpipe, and it finished in bare line ends where the whole
+            // point is that the deepest particles reach the ALVEOLI. Branches now
+            // run diagonally and taper generation by generation, and the tips carry
+            // the grape-bunch of sacs they actually end in.
             ctx.strokeStyle = MUTED;
-            const trunk = Math.max(1.4, Math.min(fullW * 0.016, 5));
+            ctx.lineCap = 'round';
+            const trunk = Math.max(1.6, Math.min(fullW * 0.022, 8));
+            const dy = span / 4.4;
+            const tips: Array<[number, number]> = [];
             const branch = (x: number, y: number, w: number, depth: number) => {
-                const dy = span / 4.4;
-                ctx.lineWidth = Math.max(0.8, trunk * Math.pow(0.68, 3 - depth));
+                ctx.lineWidth = Math.max(0.9, trunk * Math.pow(0.66, 3 - depth));
                 ctx.beginPath();
                 ctx.moveTo(x, y);
-                ctx.lineTo(x, y + dy);
+                ctx.lineTo(x, y + dy * 0.45);
                 ctx.stroke();
-                if (depth <= 0) return;
+                if (depth <= 0) { tips.push([x, y + dy * 0.45]); return; }
                 const spread = w / 2;
-                [-1, 1].forEach(s => {
+                [-1, 1].forEach(sd => {
                     ctx.beginPath();
-                    ctx.moveTo(x, y + dy);
-                    ctx.lineTo(x + s * spread, y + dy);
+                    ctx.moveTo(x, y + dy * 0.45);
+                    ctx.lineTo(x + sd * spread, y + dy);
                     ctx.stroke();
-                    branch(x + s * spread, y + dy, spread, depth - 1);
+                    branch(x + sd * spread, y + dy, spread, depth - 1);
                 });
             };
             branch(cx, topY, Math.max(8, fullW * 0.42), 3);
+            // the sacs the tree ends in, sized from the gap between neighbouring tips
+            const sacR = Math.max(1.4, Math.min(span * 0.035, fullW * 0.012, 7));
+            if (sacR >= 2 && tips.length > 1) {
+                tips.forEach(([tx, ty]) => drawAlveoli(ctx, tx, ty + sacR * 2.1,
+                    sacR, ALV, MUTED));
+            }
+
+            // the lungs this tree is the inside of, in the corner with no new words
+            const locW = Math.min(fullW * 0.13, span * 0.26, 54);
+            if (locW >= 22 && fullW > 190) {
+                drawLungs(ctx, left + fullW - locW * 0.62, topY + locW * 0.52,
+                    locW, locW * 0.92, '#ffffff', MUTED);
+            }
 
             // where this size lands
+            // Where this size lands, measured against the tree rather than against the
+            // band. Scaled to the band it fell past the last branch into empty space at
+            // full depth, which says the opposite of the lesson: the deepest a particle
+            // gets is INTO a sac, and that is what 'past the escalator' means.
             const pr = Math.max(2.4, Math.min(fullW * 0.016, 5));
-            // capped: at the deepest reach the dot was hanging below the band
-            const landY = Math.min(topY + span * reach * 0.95, artBase - pr - 2);
+            const deepest = tips.length
+                ? tips[0][1] + (sacR >= 2 ? sacR * 2.1 : 0)
+                : topY + span * 0.95;
+            const target = tips.length ? tips[Math.floor(tips.length / 2)][0] : cx;
+            const landY = Math.min(topY + (deepest - topY) * reach, artBase - pr - 2);
+            const landX = cx + (target - cx) * reach;
             ctx.fillStyle = pastCilia ? DEEP : CILIA_INK;
             const drift = Math.sin(t * 1.7) * Math.min(4, fullW * 0.02);
             ctx.beginPath();
-            ctx.arc(cx + drift, landY, pr, 0, Math.PI * 2);
+            ctx.arc(landX + drift, landY, pr, 0, Math.PI * 2);
             ctx.fill();
 
             const rowY = (i: number) => artBase + 13 + i * LBL;
