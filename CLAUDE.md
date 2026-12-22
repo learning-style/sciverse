@@ -945,6 +945,40 @@ corrupting anything, and only because every replacement asserted `count == 1` fi
 
 ## Writing a lesson
 
+**A lesson can be correct and still be too much to read.** A reader went through Big
+Idea 32's Level 2 trio and said: *while calculations and content are good, I felt
+exhausted reading through L2 P32, C32, B32. Too many numbers to understand. No way a
+middle schooler will have the attention span or the grasping power to go through the 3
+parts.* Measuring it showed the complaint was right and that **the drift is recent**:
+the Level 2 median is **1,876 words**, and the twelve longest lessons are almost all
+from Big Ideas 26-32, at **3,100 to 3,950**.
+
+Five causes, in the order they cost the most:
+
+| | |
+|---|---|
+| every node introducing new numbers | a learner cannot hold a figure met in `worked` to use in `checkpoint` |
+| decimals where fractions would do | **9 in 10** past the gut, **3 in 10** past the liver, not 0.90 and 0.28 |
+| `discovery` + `complete` as pure recap | a quarter of the lesson repeating the other three quarters |
+| second-order ideas carried at full weight | a true finding that is not this lesson's finding |
+| tables used for one-sentence facts | a table is a promise of a comparison |
+
+Big Idea 30's Level 2 trio was rebuilt against that list: **9,035 words to 5,583, 103
+numbers to 57, 37 tables to 22, with every finding kept.** The method that did it was
+not cutting sentences -- it was **carrying one example the whole way**. L2P30 followed
+four drugs and now follows morphine from the first node to the last, which removed a
+third of the words by itself and lost nothing, because the three shares it multiplies
+are the same three shares whichever drug you pick.
+
+**Check what the cut leaves dangling.** Replacing the figures left L3C30 still quoting
+*morphine from 7.6 mg to 8.4* -- the exact numbers the simplification had replaced with
+8 and 9. No checker can see it: the text is well-formed and every word still appears in
+some lesson. Grep the corpus for the **old figures** as well as the lesson id. The
+twenty other Level 3 back-references survived untouched, and the reason is worth
+knowing: they lean on **claims** -- *a divider is not a ceiling*, *nobody aims a
+medicine* -- rather than on numbers. **A cross-reference to an argument survives a
+rewrite; a cross-reference to a figure does not.**
+
 **Content**
 - Grade-appropriate language; bold key terms; define every term before using it.
 - No jargon the lesson does not define. *Doping* and *n/p-type* were rejected as
@@ -1095,6 +1129,55 @@ was confirmed.
 `LabCanvas` owns sizing, the animation loop, the control panel and the heading
 and footer bands. Its three-zone layout exists to make overlap impossible — most
 of the rules above came from a defect found on screen.
+
+**Draw the thing the lesson is about.** A reader looked at L2P30 and said it plainly:
+*if the lesson is talking about some calculation involving liver, show the pic of liver;
+if it is a sewer line, show the sewer line. Just showing a graph and some lines and
+circles don't connect with the learner.* They were right, and L2P30 was the worst case
+in the corpus -- **the liver was a grey vertical line with the word *liver* under it.**
+The gut in L2C30 was three rectangles. L2B30 was two identical grids of dots that only
+somebody who had already read the lesson could tell apart. A label is not a drawing: it
+tells a reader what they would have known anyway and tells everyone else nothing.
+
+`src/features/sciverse/components/visuals/objects.ts` holds the silhouettes -- liver,
+stomach, intestine, lungs, heart, kidney, bone, tablet, a length of sewer, a pipe seen
+end on. Each takes a centre and a box to fit, so a scene sizes it from the stage rather
+than pinning it at a pixel count; each takes its own fill and ink, so a lab keeps its
+accent; and **none of them prints a word**, because only the lesson knows which word it
+has defined. They are meant to be reused: the heart drawn for L2B30 now serves L3P28,
+L3B30 and P11, and the next lab that needs a liver gets the same liver.
+
+**There is now a way to look at a drawing, and it should be used before committing one.**
+`scripts/canvaspng.py` is enough of the 2D context to evaluate a scene's path calls and
+write a PNG -- no browser and no imaging library needed. Transcribe the scene into
+Python, render it, and look. **Keep the transcription in a scratchpad and never beside
+the lab**: two copies of one drawing drift, and a drift there means checking a picture
+nobody sees. Six defects in ten labs came out of looking rather than reading, including
+three nobody would ever have found by reading.
+
+**The fix is often a locator rather than a redraw.** L3C30 draws two real lipid
+bilayers, which is the correct picture at that scale -- but the two are identical, and
+which is which is the whole lesson. A coil of gut over one pane and a kidney over the
+other fixed it without touching the science. Same for L3B31, whose magnified slice
+through a pipe wall is three stripes until the pipe is drawn end on beside it with a box
+on the piece of wall the strip came from. **When the drawing is right but could be
+anything, add the object it is a piece of, in a corner, with no new words.**
+
+**An over-long label never fails loudly.** `outlineText` answers by shrinking to its
+8px floor, so *inside a pipe*, centred under a locator, was quietly rendering at 9.6px
+rather than complaining. Right-aligning it to the art's edge fitted it at full size.
+This is the same silent-shrink trap `check-visual.py`'s standing string count exists
+for, now met in a new place: a string added at the edge of the art is the one most
+likely to be shrunk.
+
+**Auditing which labs need this cannot be done by grep.** Counting labs that draw no
+curve reports **301 of 347**, and that figure is an upper bound rather than a worklist:
+B13 already draws a leaf with a midrib and veins, B1 draws an arm, and two plain circles
+is the **right** picture when the lesson compares a solid rod with a tube, which is why
+L2B17 and L3B17 were checked and left alone. What works is reading each lab's **own
+header comment** against what it draws, which separates *draws its object* from *draws a
+chart about its object*. Done over Big Ideas 25-32 that took one pass and produced a
+real list.
 
 **A visual has to stand on its own.** A reader who skims the lesson and looks only
 at the canvas should still get the point -- that is the standard, and it is what
