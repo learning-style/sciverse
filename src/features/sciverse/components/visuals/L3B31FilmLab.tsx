@@ -98,7 +98,7 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
                 // right-aligned to the art's edge: centred under the locator it runs
                 // 20px past it at a 240px panel, and outlineText answers by shrinking
                 // the line to 9.6px rather than by complaining
-                outlineText(ctx, 'inside a pipe', left + fullW,
+                outlineText(ctx, 'inside a sewer', left + fullW - 2,
                     locY + locR + 12, 'bold 11px monospace', WALL, 'right', fullW * 0.6);
             }
 
@@ -120,13 +120,17 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
                     colour, 'left', fullW * 0.62);
                 lastY = y;
             };
-            name('water', waterTop + 11, WATER_INK, filmTop);
-            name('aerobic skin', filmTop - 4, AEROBIC_INK, filmTop + 2);
+            // 'no oxygen' names a CONDITION, and a reader asked the obvious question
+            // back: no oxygen where -- the skin, the water, or something else? So each
+            // name says what the band IS, and the two film layers share the word 'film'
+            // because they are one film split by a depth, not two materials.
+            name('the sewage', waterTop + 11, WATER_INK, filmTop);
+            name('film, oxygen in', filmTop - 4, AEROBIC_INK, filmTop + 2);
             if (anaerobic * mmToPx >= 14) {
-                name('no oxygen', (skinBase + filmBase) / 2 + 4, ON_DARK, filmBase);
+                name('film, no oxygen', (skinBase + filmBase) / 2 + 4, ON_DARK, filmBase);
             }
             if (wallH >= 13) {
-                name('pipe wall', filmBase + wallH - 5, ON_DARK, artBase);
+                name('sewer pipe wall', filmBase + wallH - 5, ON_DARK, artBase);
             }
 
             // oxygen arriving from the water and getting no further than the skin
@@ -162,8 +166,11 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
             safeRight / 2, stageBottom - 14, 'bold 12px monospace',
             sulfide ? DARK : AEROBIC_INK, 'center', safeRight - 30);
 
-        fitText(ctx, Math.round(share * 100) + '% has no oxygen', safeRight / 2, 94, safeRight - 24, 16);
-        fitText(ctx, 'the living layer on the wall', safeRight / 2, 118, safeRight - 24, 13);
+        fitText(ctx, 'film: ' + Math.round(share * 100) + '% has no oxygen',
+            safeRight / 2, 94, safeRight - 24, 16);
+        // the title already names the object, so this row says what the PICTURE is:
+        // a magnified cross-section, which is the other half of 'what pipe?'
+        fitText(ctx, 'a slice through a sewer wall', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
             meter: {
@@ -173,8 +180,8 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
                 high: 'mostly anaerobic',
                 stops: ['#d1fae5', '#fcd34d', DARK] as [string, string, string],
             },
-            note: 'A slice through a pipe wall: water above, the wall below, and the '
-                + 'living film between them. Oxygen reaches ' + pen.toFixed(2)
+            note: 'A slice through the wall of a sewer: sewage above, the pipe wall '
+                + 'below, and the living film between them. Oxygen reaches ' + pen.toFixed(2)
                 + ' mm into a film ' + film.toFixed(2) + ' mm thick, so '
                 + Math.round(share * 100) + '% of it has none.',
         };
@@ -182,7 +189,7 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
 
     return (
         <LabCanvas
-            title="The Living Film on a Pipe Wall"
+            title="The Living Film in a Sewer"
             readout={({ raw }) => 'Film ' + filmOf(raw).toFixed(2) + ' mm thick'}
             controlLabel="Film Thickness"
             controlKey="filmThick"
