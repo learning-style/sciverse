@@ -1,4 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import { drawIntestine, drawKidney } from './objects';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
@@ -11,6 +12,11 @@ interface Props {
 // THROUGH; on the right the kidney tubule wall, which it has to stay OUT of. Each is a
 // real membrane -- two rows of heads with greasy tails packed between them -- and the
 // molecule is drawn at both at once.
+//
+// Each pane also carries the organ that wall is inside -- a coil of gut over the left,
+// a kidney over the right -- in the corner away from the molecule. A bilayer is the
+// right picture at this scale and it is genuinely the object, but one bilayer looks
+// exactly like another, so without the organ only the two words say which is which.
 //
 // The arithmetic is true by construction, and that is what makes the lab worth building:
 // sweep the greasiness dial the whole way with no groups bolted on and the verdict 'in
@@ -92,6 +98,18 @@ export const L3C30GateLab = ({ state, onStateChange }: Props) => {
         if (roomy) {
         membrane(paneX[0]);
         membrane(paneX[1]);
+
+        // the organ each wall is inside, in the corner of its pane. The molecule sits at
+        // the pane's centre and can rise to the top of the art, so the locator goes to
+        // the outer edge and is dropped when the pane is too narrow to keep them apart.
+        const locR = Math.min(artH * 0.14, paneW * 0.16, 20);
+        const locY = artTop + 2 + locR;
+        if (locR >= 8 && paneW / 2 - 2 * locR - rMol > 6 && locY + locR < wallY - 3) {
+            drawIntestine(ctx, paneX[0] + 2, locY - locR * 0.8, locR * 2, locR * 1.6,
+                MUTED, Math.max(2.2, locR * 0.30), 2);
+            drawKidney(ctx, paneX[1] + paneW - locR - 2, locY, locR * 1.7, locR * 2,
+                '#fde68a', MUTED);
+        }
 
         // the molecule, with a dot per bolted-on group so the second dial is visible
         const molecule = (cx: number, cy: number, crossing: boolean) => {

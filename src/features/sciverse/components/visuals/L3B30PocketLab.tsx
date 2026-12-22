@@ -1,4 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import { drawLungs, drawHeart } from './objects';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
@@ -16,6 +17,11 @@ interface Props {
 // The aim printed at the top is computed from the DRAWN counts, not from the exact
 // shares, so a reader who counts the circles gets the number the canvas states. The
 // lesson's own 10.5 and 2.7 are derived on the lesson side, where they can be explained.
+//
+// Each row also carries the muscle it belongs to at its left end -- the lungs over the
+// airway's pockets, the heart over the heart's. Twenty circles labelled 'airway muscle'
+// and twenty labelled 'heart muscle' are the same picture twice to anyone who has not
+// read the lesson, and which of the two matters is the whole lesson.
 const POCKETS = 20;
 const SELS = [1, 2, 5, 10, 20, 50, 100];
 const AIR = '#0f766e';         // brightness 0.34 -- the wanted effect
@@ -52,26 +58,35 @@ export const L3B30PocketLab = ({ state, onStateChange }: Props) => {
         const half = band / 2;
         // Settle the circle from the band and the width, then derive everything from it.
         // Two dimensions defined through each other let a small stage overflow (L3B25).
-        const byWidth = (fullW - (POCKETS - 1) * 2) / POCKETS;
+        // the organ at each row's left end, with the pockets starting clear of it. It
+        // is dropped rather than shrunk when that would squeeze the pockets below 4px,
+        // because the counting is the lesson and the organ is the orientation.
+        const loc = Math.min(half * 0.40, fullW * 0.10, 34);
+        const useLoc = loc >= 12 && (fullW - loc - 8) / POCKETS >= 4;
+        const rowLeft = useLoc ? left + loc + 8 : left;
+        const rowW = left + fullW - rowLeft;
+        const byWidth = (rowW - (POCKETS - 1) * 2) / POCKETS;
         const showLabels = half >= 26;
         // 22, not 16: at 16 the bottom of row 0's circles landed exactly on row 1's
         // label slot, which the stage-bounds check cannot see because both are inside
         // the band. Each tissue owns a fixed half, so this clearance holds at every size.
         const dia = Math.max(2, Math.min(byWidth, half - (showLabels ? 22 : 4), 13));
         const drawRows = roomy && dia >= 2;
-        const gap = Math.max(1, (fullW - POCKETS * dia) / (POCKETS - 1));
+        const gap = Math.max(1, (rowW - POCKETS * dia) / (POCKETS - 1));
 
         // Each tissue owns a fixed half of the band, so its label and its row can never
         // converge however the counts move -- fixed separated slots, not following art.
-        const row = (idx: number, colour: string, full: number, label: string) => {
+        const row = (idx: number, colour: string, full: number, label: string,
+            organ: (ox: number, oy: number) => void) => {
             const top = artTop + idx * half;
             if (showLabels) {
                 outlineText(ctx, label, safeRight / 2, top + 11,
                     'bold 11px monospace', MUTED, 'center', safeRight - 24);
             }
             const cy = top + (showLabels ? 16 : 2) + (half - (showLabels ? 16 : 2)) / 2;
+            if (useLoc) organ(left + loc / 2, cy);
             for (let i = 0; i < POCKETS; i++) {
-                const cx = left + dia / 2 + i * (dia + gap);
+                const cx = rowLeft + dia / 2 + i * (dia + gap);
                 ctx.beginPath();
                 ctx.arc(cx, cy, dia / 2, 0, Math.PI * 2);
                 if (i < full) {
@@ -86,7 +101,7 @@ export const L3B30PocketLab = ({ state, onStateChange }: Props) => {
             // one molecule arriving and leaving again, because nothing sticks
             if (full > 0 && full < POCKETS && dia >= 5) {
                 const k = Math.floor((t * 1.8) % full);
-                const cx = left + dia / 2 + k * (dia + gap);
+                const cx = rowLeft + dia / 2 + k * (dia + gap);
                 ctx.strokeStyle = colour;
                 ctx.lineWidth = 1.4;
                 ctx.beginPath();
@@ -95,8 +110,10 @@ export const L3B30PocketLab = ({ state, onStateChange }: Props) => {
             }
         };
         if (drawRows) {
-            row(0, AIR, airFull, 'airway muscle');
-            row(1, HRT, hrtFull, 'heart muscle');
+            row(0, AIR, airFull, 'airway muscle',
+                (ox, oy) => drawLungs(ctx, ox, oy, loc, loc * 0.92, '#99f6e4', AIR));
+            row(1, HRT, hrtFull, 'heart muscle',
+                (ox, oy) => drawHeart(ctx, ox, oy, loc * 0.86, loc * 0.92, '#fed7aa', HRT));
         }
 
         outlineText(ctx, 'airway ' + airFull + ' of 20 full',

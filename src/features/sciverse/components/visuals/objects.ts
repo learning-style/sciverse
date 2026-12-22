@@ -272,3 +272,31 @@ export const drawPipeSection = (ctx: Ctx, cx: number, cy: number, r: number,
     ctx.lineWidth = 1.2;
     ctx.strokeRect(cx - r - m * 0.2, cy - m / 2, m, m);
 };
+
+/**
+ * A kidney, hilum to the left, with the ureter leaving it: the locator for a lab whose
+ * real subject is one wall of one tubule inside it. Drawn facing right, because these
+ * labs put it on the right-hand side of the stage.
+ */
+export const drawKidney = (ctx: Ctx, cx: number, cy: number, w: number, h: number,
+    fill: string, ink: string) => {
+    const x = cx - w / 2;
+    const y = cy - h / 2;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(1.4, w * 0.07);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x + w * 0.26, y + h * 0.50);
+    ctx.lineTo(x - w * 0.10, y + h * 0.72);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x + w * 0.78, y + h * 0.06);
+    ctx.bezierCurveTo(x + w * 1.06, y + h * 0.22, x + w * 1.06, y + h * 0.78, x + w * 0.78, y + h * 0.94);
+    ctx.bezierCurveTo(x + w * 0.50, y + h * 1.06, x + w * 0.14, y + h * 0.86, x + w * 0.16, y + h * 0.62);
+    ctx.bezierCurveTo(x + w * 0.18, y + h * 0.54, x + w * 0.32, y + h * 0.52, x + w * 0.32, y + h * 0.50);
+    ctx.bezierCurveTo(x + w * 0.32, y + h * 0.48, x + w * 0.18, y + h * 0.46, x + w * 0.16, y + h * 0.38);
+    ctx.bezierCurveTo(x + w * 0.14, y + h * 0.14, x + w * 0.50, y - h * 0.06, x + w * 0.78, y + h * 0.06);
+    ctx.closePath();
+    paint(ctx, fill, ink, Math.max(1, w * 0.03));
+};
