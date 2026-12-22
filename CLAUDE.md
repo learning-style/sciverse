@@ -1096,6 +1096,42 @@ where a real quantity exists. A percentage is only correct when the quantity
 genuinely is a proportion, and even then prefer something picturable: Big Idea 49
 uses "30 spoonfuls in every bucket" rather than a percentage.
 
+**A dial must be at least as fine as the grain its own value function rounds to, and
+nothing in this repo could see that it was not.** A reader found L3P28's second dial
+frozen: an `<input type="range">` defaults to a **step of 1**, and that dial runs 0.15 to
+0.30 s, so it had **exactly one reachable position**. The file compiles, every checker
+passed, and the lab draws correctly at the one setting it can reach -- which is why
+reading it never showed anything. It was not one dial: **forty-seven more could only land
+on `min + k`** while their own `xOf` rounded to halves, quarters, twentieths or
+hundredths, and **five were frozen outright**. `LabCanvas` now takes `controlStep` and
+`control2.step`, and every step was **derived from the rounding in that dial's own value
+function** rather than chosen, so the two cannot disagree. The same sweep found L2C27's
+dial could never reach its own 6 mg maximum.
+
+**The fix had to be per-dial, because sixteen labs are right to step by 1** -- they count
+children, days, layers, rolls, and a single global fine step would have made one read
+*3.47 children*. The **96 legacy Level 1 labs own their own `<input>`** and were already
+correct: their authors wrote `step` where the range needed it, so all 133 of those sliders
+reach at least eight positions. LabCanvas was the one that never offered a step at all.
+
+`check-visual.py` gains `dial_scan`, which reports a dial coarser than its own value
+function and a bound the slider can never land on; its `--selftest` pins both directions,
+a grain written as a **named constant** (which is how L2C27 hid -- reading only literals
+missed four dials, L3B28's opening 5.3 kPa among them) and a whole-thing counter that is
+right to step by 1.
+
+**And the same reader asked what `best at 171, zero at 300` meant -- seconds or beats?**
+It named neither the quantity nor the unit, and `check-visual`'s unit rule could not see
+it, because that rule only judges the tail after an `=`. Both landmarks move with the
+squeeze dial, so both now read in full and in the same shape: `most out: 171 beats a
+minute` against `none out: 300 beats a minute`. The first wording, *most blood out: 171
+beats a minute*, renders at **10px** on a 240px panel -- **measure the replacement, since
+the obvious phrasing is usually a character or two too long.** A sweep for the same fault
+found L2P24's *no help above 40* (now *street A stops at 40 L/min*, the lesson's own
+phrasing) and L3P24's *smallest cut: 12*. **L2C30 was deliberately left alone: one `pH`
+already governs both of its numbers**, exactly as one `mL` governs *48 of 110 mL*, and a
+second would push the line under the 11px floor.
+
 **Node graph** — `root` branches to `misconception` or straight on. Anything a
 learner must see belongs on the **main path**, reachable from both branches.
 L2C1 once hid both its definitions on the misconception branch, so answering
