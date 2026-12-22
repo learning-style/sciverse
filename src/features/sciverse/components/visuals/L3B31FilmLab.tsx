@@ -24,7 +24,8 @@ const AEROBIC = '#a7f3d0';     // pale, drawing only
 const AEROBIC_INK = '#047857'; // brightness 0.37 -- the words
 const DARK = '#9f1239';        // brightness 0.25 -- the anaerobic layer
 const WATERFILL = '#dbeafe';
-const MUTED = '#475569';
+const WATER_INK = '#1d4ed8';   // brightness 0.42 -- the words on the pale water
+const ON_DARK = '#ffffff';     // white survives outlineText's halo; a mid-tone does not
 
 const filmOf = (dial: number): number => Math.max(0.05, Math.min(2, Math.round(dial * 20) / 20));
 const oxyOf = (dial: number): number => Math.max(0, Math.min(12, Math.round(dial)));
@@ -48,7 +49,7 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
         const fullW = Math.max(80, safeRight - 52);
         const band = artBottom - artTop;
         const roomy = band >= 24;
-        const fit = roomy ? Math.max(0, Math.min(3, Math.floor((band - 24) / LBL))) : 0;
+        const fit = roomy ? Math.max(0, Math.min(1, Math.floor((band - 24) / LBL))) : 0;   // one row now, so the other two rows' height goes back to the drawing
         const artH = Math.max(2, band - fit * LBL - 4);
         const artBase = artTop + 2 + artH;
 
@@ -101,6 +102,33 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
                     locY + locR + 12, 'bold 11px monospace', WALL, 'right', fullW * 0.6);
             }
 
+            // The four bands, each named where it is. 'the dark layer makes sulfide'
+            // named a layer by its COLOUR, which tells a learner reading only the
+            // picture nothing at all -- and the other three were named only in a grey
+            // sentence below the artwork, or not named anywhere.
+            //
+            // Placed top-down with a running floor so two names can never converge:
+            // the skin is a hairline at the default setting (0.10 mm of 2.2), so its
+            // name sits just above the film instead of inside it.
+            const waterTop = artTop + 2;
+            const filmTop = yOfMm(film);
+            const skinBase = yOfMm(film - aerobic);
+            let lastY = waterTop - 99;
+            const name = (s: string, y: number, colour: string, floorY: number) => {
+                if (y > floorY - 2 || y < waterTop + 9 || y - lastY < 13) return;
+                outlineText(ctx, s, left + 4, y, 'bold 11px monospace',
+                    colour, 'left', fullW * 0.62);
+                lastY = y;
+            };
+            name('water', waterTop + 11, WATER_INK, filmTop);
+            name('aerobic skin', filmTop - 4, AEROBIC_INK, filmTop + 2);
+            if (anaerobic * mmToPx >= 14) {
+                name('no oxygen', (skinBase + filmBase) / 2 + 4, ON_DARK, filmBase);
+            }
+            if (wallH >= 13) {
+                name('pipe wall', filmBase + wallH - 5, ON_DARK, artBase);
+            }
+
             // oxygen arriving from the water and getting no further than the skin
             const cols = Math.max(3, Math.floor(fullW / 42));
             ctx.strokeStyle = AEROBIC_INK;
@@ -118,18 +146,12 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
                 }
             }
 
-            const rowY = (i: number) => artBase + 13 + i * LBL;
+            // one row, not three: the bands carry their own names now, and the
+            // penetration figure is already printed below as 'skin 0.10 mm'
             if (fit >= 1) {
-                outlineText(ctx, 'water above, pipe wall below',
-                    safeRight / 2, rowY(0), 'bold 11px monospace', MUTED, 'center', safeRight - 24);
-            }
-            if (fit >= 2) {
-                outlineText(ctx, 'oxygen reaches ' + pen.toFixed(2) + ' mm in',
-                    safeRight / 2, rowY(1), 'bold 11px monospace', AEROBIC_INK, 'center', safeRight - 24);
-            }
-            if (fit >= 3) {
-                outlineText(ctx, sulfide ? 'the dark layer makes sulfide' : 'oxygen reaches it all',
-                    safeRight / 2, rowY(2), 'bold 11px monospace',
+                outlineText(ctx, sulfide ? 'the anaerobic part makes sulfide'
+                    : 'oxygen reaches it all',
+                    safeRight / 2, artBase + 13, 'bold 11px monospace',
                     sulfide ? DARK : AEROBIC_INK, 'center', safeRight - 24);
             }
         }
