@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { drawBone } from './objects';
 
 interface B17BoneStructureStrengthLabProps {
     state: Record<string, unknown>;
@@ -38,17 +39,12 @@ export const B17BoneStructureStrengthLab = ({ state, onStateChange }: B17BoneStr
         const boneBottom = H * 0.82;
         const boneW = W * 0.18 + (boneStrength / 100) * W * 0.06;
 
-        // Cortical bone (outer shell)
+        // Cortical bone (outer shell). A rounded rectangle is a brick: this is a long
+        // bone, shaft and flared ends, and its shaft is as wide as boneW was. The shell
+        // is the stroke, so the calcium dial still thickens it.
         const corticalThickness = 4 + (calcium / 100) * 10;
-        ctx.fillStyle = '#f1f5f9';
-        ctx.beginPath();
-        ctx.roundRect(cx - boneW / 2, boneTop, boneW, boneBottom - boneTop, 12);
-        ctx.fill();
-        ctx.strokeStyle = '#fecdd3';
-        ctx.lineWidth = corticalThickness;
-        ctx.beginPath();
-        ctx.roundRect(cx - boneW / 2, boneTop, boneW, boneBottom - boneTop, 12);
-        ctx.stroke();
+        drawBone(ctx, cx, (boneTop + boneBottom) / 2, boneW / 0.34, boneBottom - boneTop,
+            '#f1f5f9', '#fecdd3', corticalThickness);
 
         // Trabecular structure inside (deterministic pattern – no random)
         const trabDensity = (boneStrength / 100);
@@ -100,7 +96,8 @@ export const B17BoneStructureStrengthLab = ({ state, onStateChange }: B17BoneStr
         const ageFrac = age / 90;
         if (ageFrac > 0.4) {
             ctx.fillStyle = `rgba(148,163,184,${(ageFrac - 0.4) * 0.3})`;
-            ctx.fillRect(cx - boneW / 2 + 2, boneTop + 2, boneW - 4, (boneBottom - boneTop) * 0.1);
+            ctx.fillRect(cx - boneW / 2 + 2, boneTop + (boneBottom - boneTop) * 0.18,
+                boneW - 4, (boneBottom - boneTop) * 0.1);
         }
 
         // Metrics – centered above the bone

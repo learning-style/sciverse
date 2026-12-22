@@ -204,3 +204,60 @@ export const drawManhole = (ctx: Ctx, cx: number, crown: number, w: number, h: n
     ctx.fillRect(cx - w * 0.24, crown - h, w * 0.48, h);
     ctx.fillRect(cx - w / 2, crown - h - cap, w, cap);
 };
+
+/**
+ * A long bone standing upright: the shaft, and the flared ends it grips its joints
+ * with. Drawn as one outline rather than a shaft plus four knobs, so filling it leaves
+ * no seams inside. A rounded rectangle is what most of these labs had, and a rounded
+ * rectangle is a brick.
+ */
+export const drawBone = (ctx: Ctx, cx: number, cy: number, w: number, h: number,
+    fill: string, ink: string, lw?: number) => {
+    const y = cy - h / 2;
+    const sh = w * 0.17;                 // half the width of the shaft
+    ctx.beginPath();
+    ctx.moveTo(cx - sh, y + h * 0.16);
+    ctx.bezierCurveTo(cx - w * 0.46, y + h * 0.14, cx - w * 0.50, y + h * 0.02, cx - w * 0.30, y + h * 0.015);
+    ctx.bezierCurveTo(cx - w * 0.16, y, cx - w * 0.06, y + h * 0.06, cx, y + h * 0.055);
+    ctx.bezierCurveTo(cx + w * 0.06, y + h * 0.06, cx + w * 0.16, y, cx + w * 0.30, y + h * 0.015);
+    ctx.bezierCurveTo(cx + w * 0.50, y + h * 0.02, cx + w * 0.46, y + h * 0.14, cx + sh, y + h * 0.16);
+    ctx.lineTo(cx + sh, y + h * 0.84);
+    ctx.bezierCurveTo(cx + w * 0.46, y + h * 0.86, cx + w * 0.50, y + h * 0.98, cx + w * 0.30, y + h * 0.985);
+    ctx.bezierCurveTo(cx + w * 0.16, y + h, cx + w * 0.06, y + h * 0.94, cx, y + h * 0.945);
+    ctx.bezierCurveTo(cx - w * 0.06, y + h * 0.94, cx - w * 0.16, y + h, cx - w * 0.30, y + h * 0.985);
+    ctx.bezierCurveTo(cx - w * 0.50, y + h * 0.98, cx - w * 0.46, y + h * 0.86, cx - sh, y + h * 0.84);
+    ctx.closePath();
+    // the shell is a real thickness in B17, where it is what the calcium dial sets
+    paint(ctx, fill, ink, lw === undefined ? Math.max(1, w * 0.025) : lw);
+};
+
+/**
+ * A pipe seen end on, with its film lining the bore: the locator for a lab that draws a
+ * magnified slice through the wall. A slice with nothing to locate it is a stripe, and
+ * a reader has to be told in words what they are looking at.
+ *
+ * `mark` is drawn as a box on the bore at the nine o'clock position, which is where the
+ * magnified strip is taken from.
+ */
+export const drawPipeSection = (ctx: Ctx, cx: number, cy: number, r: number,
+    wall: string, water: string, film: string) => {
+    const t = Math.max(1.6, r * 0.20);
+    ctx.fillStyle = wall;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = water;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - t, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = film;
+    ctx.lineWidth = Math.max(1.2, r * 0.10);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - t - ctx.lineWidth / 2, 0, Math.PI * 2);
+    ctx.stroke();
+    // the box saying which piece of the wall the magnified strip comes from
+    const m = Math.max(3, r * 0.34);
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(cx - r - m * 0.2, cy - m / 2, m, m);
+};

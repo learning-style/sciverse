@@ -1,4 +1,5 @@
 import { LabCanvas, fitText, outlineText } from './LabCanvas';
+import { drawPipeSection } from './objects';
 import type { LabScene } from './LabCanvas';
 
 interface Props {
@@ -83,6 +84,22 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
             ctx.strokeStyle = AEROBIC_INK;
             ctx.lineWidth = 1;
             ctx.strokeRect(left, yOfMm(film), fullW, film * mmToPx);
+
+            // the pipe this slice was cut out of, with a box on the piece of wall the
+            // strip is magnified from. Without it the drawing is three stripes, and only
+            // the words say a pipe is involved at all.
+            const locR = Math.min(artH * 0.17, fullW * 0.09, 26);
+            const locY = artTop + 2 + locR + 3;
+            // the gate counts the label too, or it prints down into the film
+            if (locR >= 9 && locY + locR + 14 < yOfMm(film) - 2) {
+                drawPipeSection(ctx, left + fullW - locR - 6, locY, locR,
+                    WALL, WATERFILL, AEROBIC_INK);
+                // right-aligned to the art's edge: centred under the locator it runs
+                // 20px past it at a 240px panel, and outlineText answers by shrinking
+                // the line to 9.6px rather than by complaining
+                outlineText(ctx, 'inside a pipe', left + fullW,
+                    locY + locR + 12, 'bold 11px monospace', WALL, 'right', fullW * 0.6);
+            }
 
             // oxygen arriving from the water and getting no further than the skin
             const cols = Math.max(3, Math.floor(fullW / 42));
