@@ -137,20 +137,27 @@ export const L3C32RidgeLab = ({ state, onStateChange }: Props) => {
             ctx.lineTo(xOf(nox) - arrowLen + 5, yOf(here) - 6);
             ctx.stroke();
 
+            // A reader asked what CUTTING means here, and the drawing could not say --
+            // because nothing on it named the axes. 'Cutting' is a city cutting its
+            // nitrogen oxides, which is a move to the LEFT, and that is unreadable
+            // until the across-axis is named. So the rows run in order of what a
+            // reader needs: what the axes are, what cutting does, then where the top
+            // of the ridge sits -- a figure that was itself unreadable without the
+            // first row, since '75' was 75 of nothing in particular.
             const rowY = (i: number) => artBase + 13 + i * LBL;
             if (fit >= 1) {
-                outlineText(ctx, 'the arrow is where cutting goes',
+                outlineText(ctx, 'across nitrogen oxides, up ozone',
                     safeRight / 2, rowY(0), 'bold 11px monospace', MUTED, 'center', safeRight - 24);
             }
             if (fit >= 2) {
-                outlineText(ctx, 'top of the ridge at ' + Math.round(ridge) + ' ppb',
-                    safeRight / 2, rowY(1), 'bold 11px monospace', INK, 'center', safeRight - 24);
+                outlineText(ctx, starved ? 'cutting them here RAISES ozone'
+                    : 'cutting them here lowers ozone',
+                    safeRight / 2, rowY(1), 'bold 11px monospace',
+                    starved ? RICH : POOR, 'center', safeRight - 24);
             }
             if (fit >= 3) {
-                outlineText(ctx, starved ? 'cutting here RAISES the ozone'
-                    : 'cutting here lowers the ozone',
-                    safeRight / 2, rowY(2), 'bold 11px monospace',
-                    starved ? RICH : POOR, 'center', safeRight - 24);
+                outlineText(ctx, 'top of the ridge at ' + Math.round(ridge) + ' ppb',
+                    safeRight / 2, rowY(2), 'bold 11px monospace', INK, 'center', safeRight - 24);
             }
         }
 
@@ -172,10 +179,11 @@ export const L3C32RidgeLab = ({ state, onStateChange }: Props) => {
                 high: 'the ridge top',
                 stops: ['#d1fae5', '#fcd34d', RICH] as [string, string, string],
             },
-            note: 'Ozone for each amount of the oxides of nitrogen, at the organic vapour the '
-                + 'second dial sets, with an arrow showing which way cutting moves you. At a '
-                + 'ratio of ' + (voc / nox).toFixed(1) + ' this city is on the '
-                + (starved ? 'radical-starved' : 'nitrogen-starved') + ' side of the ridge.',
+            // the note is the only slot with room for a sentence, and the budget is 220
+            note: 'Across is the nitrogen oxides a city puts out, up is the ozone they '
+                + 'make in sunlight, and the arrow shows which way cutting them moves you. '
+                + 'At a ratio of ' + (voc / nox).toFixed(1) + ' this city is on the '
+                + (starved ? 'radical-starved' : 'nitrogen-starved') + ' side.',
         };
     };
 
