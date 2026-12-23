@@ -183,8 +183,10 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
 
             const rowY = (i: number) => artBase + 13 + i * LBL;
             if (fit >= 1) {
-                outlineText(ctx, enclosed ? 'the cell closes around it'
-                    : 'too long to enclose',
+                // 'closes around it' and 'too long to enclose' both leave a reader to
+                // supply the noun. Say the grain, in both branches.
+                outlineText(ctx, enclosed ? 'the cell closes around the grain'
+                    : 'the grain is too long to enclose',
                     safeRight / 2, rowY(0), 'bold 11px monospace',
                     enclosed ? CELL_INK : SCAR, 'center', safeRight - 24);
             }
@@ -196,26 +198,29 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, years + ' years x ' + perYear + ' per year',
+        outlineText(ctx, years + ' years x ' + perYear + ' a year',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
-        outlineText(ctx, scar + ' turns of repair',
+        outlineText(ctx, 'wall patched ' + scar + ' times',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', SCAR, 'center', safeRight - 30);
 
-        fitText(ctx, cycles + ' cells, 1 particle', safeRight / 2, 94, safeRight - 24, 16);
+        // 'particle' here against 'grain' everywhere else is two names for one thing
+        fitText(ctx, cycles + ' cells, 1 grain', safeRight / 2, 94, safeRight - 24, 16);
         fitText(ctx, 'the grain never gets smaller', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
             meter: {
                 fraction: Math.max(0, Math.min(1, scar / 160)),
-                caption: 'Collagen Laid Down',
+                caption: 'Stiff Collagen on the Wall',
                 low: 'little collagen',
-                high: 'much collagen',
+                high: 'cannot expand now',
                 stops: ['#fecdd3', '#fcd34d', SCAR] as [string, string, string],
             },
-            note: 'The whole loop at once: a macrophage engulfs the grain, has no enzyme '
-                + 'for it, dies and spills its acid, and hands the same grain '
-                + 'to the next cell. Over ' + years + ' years that is ' + cycles
-                + ' macrophages and one grain, unchanged.',
+            // the opening clause has to stand on its own past ORIENT_MIN, and 'The whole
+            // loop at once' ended at its colon 3 characters short of it
+            note: 'One cycle, step by step, left to right: a macrophage engulfs the '
+                + 'grain, finds no enzyme for it, dies and spills its acid, and hands the '
+                + 'same grain on. Over ' + years + ' years that is ' + cycles
+                + ' macrophages and one grain.',
         };
     };
 
