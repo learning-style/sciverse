@@ -150,8 +150,11 @@ export const L3C32RidgeLab = ({ state, onStateChange }: Props) => {
                     safeRight / 2, rowY(0), 'bold 11px monospace', MUTED, 'center', safeRight - 24);
             }
             if (fit >= 2) {
-                outlineText(ctx, starved ? 'cutting them here RAISES ozone'
-                    : 'cutting them here lowers ozone',
+                // 'cutting them' still defers: a reader has to carry the noun down from
+                // the row above. Say the noun, and say it is the AMOUNT being cut --
+                // a city producing less nitrogen oxide, not a line being cut anywhere.
+                outlineText(ctx, starved ? 'cutting the oxides: ozone RISES'
+                    : 'cutting the oxides: ozone falls',
                     safeRight / 2, rowY(1), 'bold 11px monospace',
                     starved ? RICH : POOR, 'center', safeRight - 24);
             }
@@ -180,10 +183,11 @@ export const L3C32RidgeLab = ({ state, onStateChange }: Props) => {
                 stops: ['#d1fae5', '#fcd34d', RICH] as [string, string, string],
             },
             // the note is the only slot with room for a sentence, and the budget is 220
-            note: 'Across is the nitrogen oxides a city puts out, up is the ozone they '
-                + 'make in sunlight, and the arrow shows which way cutting them moves you. '
-                + 'At a ratio of ' + (voc / nox).toFixed(1) + ' this city is on the '
-                + (starved ? 'radical-starved' : 'nitrogen-starved') + ' side.',
+            note: 'Across is the nitrogen oxides a city produces, up is the ozone they '
+                + 'make in sunlight. Cutting means producing less of them, so the arrow '
+                + 'points the way it moves. At a ratio of ' + (voc / nox).toFixed(1)
+                + ' it is on the ' + (starved ? 'radical-starved' : 'nitrogen-starved')
+                + ' side.',
         };
     };
 
