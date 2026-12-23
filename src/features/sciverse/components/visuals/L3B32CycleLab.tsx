@@ -29,7 +29,9 @@ const yearsOf = (dial: number): number => Math.max(1, Math.min(40, Math.round(di
 export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
     const phase = (state.phase as string) || 'intro';
 
-    const drawScene = ({ ctx, safeRight, t, raw, raw2, stageTop, stageBottom }: LabScene) => {
+    // no `t`: the four stations are all on screen at once now, so nothing animates --
+    // which is the point, because a glance has to show the whole cycle
+    const drawScene = ({ ctx, safeRight, raw, raw2, stageTop, stageBottom }: LabScene) => {
         const len = lengthOf(raw);
         const years = yearsOf(raw2);
         const enclosed = len <= MAC_UM;
@@ -52,81 +54,131 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
         const artBase = artTop + 2 + artH;
 
         if (roomy) {
-            // the alveolus, with the scarring thickening its wall as the years mount
-            const cx = left + fullW * 0.42;
-            const cy = artTop + 2 + artH * 0.45;
-            const rad = Math.max(10, Math.min(fullW * 0.26, artH * 0.40, 62));
-            const wall = Math.max(1.4, Math.min(1.4 + scar * 0.11, rad * 0.30));
-            // An alveolus is a sac that OPENS onto an air duct and sits against its
-            // neighbours; a bare circle is a bubble, and says neither. The mouth is
-            // left open at the top with the duct walls running up out of it, and two
-            // neighbouring sacs are arced in at the sides.
-            ctx.strokeStyle = SCAR;
-            ctx.lineWidth = wall;
-            ctx.lineCap = 'round';
-            const mouth = 0.62;                       // half-width of the opening, radians
-            ctx.beginPath();
-            ctx.arc(cx, cy, rad, -Math.PI / 2 + mouth, -Math.PI / 2 - mouth + Math.PI * 2);
-            ctx.stroke();
-            [-1, 1].forEach(sd => {
-                ctx.beginPath();
-                ctx.moveTo(cx + sd * Math.sin(mouth) * rad, cy - Math.cos(mouth) * rad);
-                ctx.lineTo(cx + sd * Math.sin(mouth) * rad * 1.12, artTop + 4);
-                ctx.stroke();
-            });
-            ctx.lineWidth = Math.max(1, wall * 0.5);
-            [-1, 1].forEach(sd => {
-                ctx.beginPath();
-                // both arcs face THIS sac, so both are 1.5 radians wide: written the
-                // other way round the right-hand one swept 2*PI - 1.5 and drew a whole
-                // neighbouring bubble over the sac the lesson is about
-                // 1.86 = 1 + 0.78 and a little: any closer and the neighbour's arc
-                // curves INSIDE this sac and reads as detail within it
-                ctx.arc(cx + sd * rad * 1.86, cy + rad * 0.22, rad * 0.78,
-                    sd < 0 ? -1.0 : Math.PI - 1.0, sd < 0 ? 1.0 : Math.PI + 1.0);
-                ctx.stroke();
-            });
+            // THE LOOP, DRAWN AS A LOOP. A reader said this lab was not explained by its
+            // picture, and a still frame proved them right: one cell, one dot, and a wall
+            // that thickens too slowly to notice. The whole lesson is a cycle -- engulf,
+            // fail, die and spill, hand the grain back -- and a cycle animated through
+            // one cell over sixteen seconds is invisible to anyone who glances.
+            //
+            // So all four stations are on screen at once, left to right, with a return
+            // arrow under them. The grain is drawn at the SAME size and shape at every
+            // station, including inside the cell that is bursting, which is the lesson's
+            // central fact made true by construction rather than claimed in a caption.
+            const panelW = fullW / 4;
+            const iconR = Math.max(6, Math.min(panelW * 0.30, artH * 0.20, 32));
+            const iconY = artTop + 4 + iconR;
+            const labelled = panelW >= 54 && artH >= 96;
+            const cxOf = (k: number) => left + panelW * (k + 0.5);
 
-            // the macrophage, and the four steps of the loop it is somewhere inside
-            const step = Math.floor((t / 1.6) % 4);     // engulf, fail, die, released
-            const mr = Math.max(5, Math.min(rad * 0.46, 26));
-            const alive = step < 2;
-            if (alive) {
+            // the grain: one size, one shape, every station -- never consumed
+            const gw = Math.max(2.2, Math.min(iconR * 0.30, 7));
+            const gl = Math.max(gw, Math.min(len / MAC_UM * iconR * 0.95, iconR * 2.6));
+            const grain = (gx: number, gy: number) => {
+                ctx.fillStyle = GRAIN;
+                if (enclosed) {
+                    ctx.beginPath();
+                    ctx.arc(gx, gy, gw, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(gx - gl / 2, gy - gw / 2, gl, gw);
+                }
+            };
+            const cell = (ccx: number, closed: boolean) => {
                 ctx.fillStyle = CELL;
-                macrophagePath(ctx, cx, cy, mr, 0, Math.PI * 2);
+                macrophagePath(ctx, ccx, iconY, iconR, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.strokeStyle = CELL_INK;
                 ctx.lineWidth = 1.2;
-                if (enclosed) {
+                if (closed) {
                     ctx.stroke();
                 } else {
-                    // wrapped and never closed: the membrane is drawn with a gap
-                    macrophagePath(ctx, cx, cy, mr, 0.6, Math.PI * 2 - 0.6);
+                    macrophagePath(ctx, ccx, iconY, iconR, 0.6, Math.PI * 2 - 0.6);
                     ctx.stroke();
                 }
-            } else if (step === 2) {
-                // dying: the enzymes going out into the tissue
-                ctx.strokeStyle = CELL_INK;
-                ctx.lineWidth = 1.2;
-                for (let k = 0; k < 8; k++) {
-                    const a = (k / 8) * Math.PI * 2;
-                    ctx.beginPath();
-                    ctx.moveTo(cx + Math.cos(a) * mr * 0.8, cy + Math.sin(a) * mr * 0.8);
-                    ctx.lineTo(cx + Math.cos(a) * mr * 1.5, cy + Math.sin(a) * mr * 1.5);
-                    ctx.stroke();
-                }
+            };
+
+            // 1: engulfed. 2: the lysosome empties into it and nothing happens.
+            cell(cxOf(0), enclosed);
+            grain(cxOf(0), iconY);
+
+            cell(cxOf(1), enclosed);
+            ctx.strokeStyle = SCAR;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(cxOf(1) - iconR * 0.52, iconY - iconR * 0.42, iconR * 0.30, 0, Math.PI * 2);
+            ctx.stroke();
+            grain(cxOf(1), iconY);
+
+            // 3: it dies, and the acid goes into the tissue. THAT is the injury, so the
+            // spokes are drawn in the colour the collagen is drawn in.
+            ctx.strokeStyle = CELL_INK;
+            ctx.lineWidth = 1;
+            for (let k = 0; k < 10; k++) {
+                const a = (k / 10) * Math.PI * 2 + 0.3;
+                ctx.beginPath();
+                ctx.moveTo(cxOf(2) + Math.cos(a) * iconR * 0.55, iconY + Math.sin(a) * iconR * 0.55);
+                ctx.lineTo(cxOf(2) + Math.cos(a) * iconR * 1.35, iconY + Math.sin(a) * iconR * 1.35);
+                ctx.stroke();
+            }
+            ctx.strokeStyle = SCAR;
+            ctx.lineWidth = 1.2;
+            macrophagePath(ctx, cxOf(2), iconY, iconR * 0.62, 0.5, Math.PI * 2 - 0.5);
+            ctx.stroke();
+            grain(cxOf(2), iconY);
+
+            // 4: the grain, alone, exactly as it started
+            grain(cxOf(3), iconY);
+
+            // the arrows along the row, then the one that goes back
+            ctx.strokeStyle = MUTED;
+            ctx.lineWidth = 1.4;
+            ctx.lineCap = 'round';
+            const arrow = (x0: number, y0: number, x1: number, y1: number) => {
+                const a = Math.atan2(y1 - y0, x1 - x0);
+                ctx.beginPath();
+                ctx.moveTo(x0, y0);
+                ctx.lineTo(x1, y1);
+                ctx.moveTo(x1 - Math.cos(a - 0.4) * 6, y1 - Math.sin(a - 0.4) * 6);
+                ctx.lineTo(x1, y1);
+                ctx.lineTo(x1 - Math.cos(a + 0.4) * 6, y1 - Math.sin(a + 0.4) * 6);
+                ctx.stroke();
+            };
+            for (let k = 0; k < 3; k++) {
+                arrow(cxOf(k) + iconR + 3, iconY, cxOf(k + 1) - iconR - 3, iconY);
+            }
+            const backY = Math.min(iconY + iconR + (labelled ? 26 : 12), artBase - 4);
+            ctx.beginPath();
+            ctx.moveTo(cxOf(3), iconY + iconR + 2);
+            ctx.lineTo(cxOf(3), backY);
+            ctx.lineTo(cxOf(0), backY);
+            ctx.stroke();
+            arrow(cxOf(0) + 14, backY, cxOf(0), iconY + iconR + 2);
+
+            if (labelled) {
+                const names = ['engulfed', 'no enzyme', 'dies, spills', 'handed back'];
+                names.forEach((n, k) => {
+                    outlineText(ctx, n, cxOf(k), iconY + iconR + 13, 'bold 11px monospace',
+                        k === 2 ? CELL_INK : MUTED, 'center', panelW - 4);
+                });
             }
 
-            // THE PARTICLE. Same size on every pass, at every setting, for ever.
-            ctx.fillStyle = GRAIN;
-            const gl = Math.max(3, Math.min(len / MAC_UM * mr * 0.9, rad * 0.95));
-            const gw = Math.max(2.4, Math.min(mr * 0.34, 8));
-            if (enclosed) {
+            // the alveolus this happens in, with the collagen thickening its wall --
+            // drawn under the loop where there is room for it, as the locator
+            // The alveolus the loop runs inside, carrying the collagen on its wall. Its
+            // duct walls are left off here: at locator size they ran up THROUGH the
+            // return arrow and the sac read as a balloon tied to it. The mouth gap alone
+            // still says sac, and the wall is what this drawing is for.
+            const alvR = Math.min((artBase - backY - 18) * 0.42, fullW * 0.10, 38);
+            if (alvR >= 13) {
+                const acx = left + fullW / 2;
+                const acy = backY + 16 + alvR;
+                const wall = Math.max(1.6, Math.min(1.6 + scar * 0.13, alvR * 0.40));
+                ctx.strokeStyle = SCAR;
+                ctx.lineWidth = wall;
+                const mouth = 0.5;
                 ctx.beginPath();
-                ctx.arc(cx, cy, Math.max(2.4, gw), 0, Math.PI * 2);
-                ctx.fill();
-            } else {
-                ctx.fillRect(cx - gl / 2, cy - gw / 2, gl, gw);
+                ctx.arc(acx, acy, alvR, -Math.PI / 2 + mouth, -Math.PI / 2 - mouth + Math.PI * 2);
+                ctx.stroke();
             }
 
             const rowY = (i: number) => artBase + 13 + i * LBL;
@@ -137,13 +189,9 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
                     enclosed ? CELL_INK : SCAR, 'center', safeRight - 24);
             }
             if (fit >= 2) {
-                outlineText(ctx, cycles + ' macrophages, one particle',
-                    safeRight / 2, rowY(1), 'bold 11px monospace', MUTED, 'center', safeRight - 24);
-            }
-            if (fit >= 3) {
                 outlineText(ctx, overloaded ? 'past overload: clearing stops'
                     : 'the clearing is holding',
-                    safeRight / 2, rowY(2), 'bold 11px monospace',
+                    safeRight / 2, rowY(1), 'bold 11px monospace',
                     overloaded ? SCAR : CELL_INK, 'center', safeRight - 24);
             }
         }
@@ -164,9 +212,10 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
                 high: 'much collagen',
                 stops: ['#fecdd3', '#fcd34d', SCAR] as [string, string, string],
             },
-            note: 'One alveolus, a macrophage in it, and a grain of dust inside the cell, '
-                + 'running the loop: engulf, fail, die, release, be engulfed again. Over '
-                + years + ' years that is ' + cycles + ' macrophages and one particle, unchanged.',
+            note: 'The whole loop at once: a macrophage engulfs the grain, has no enzyme '
+                + 'for it, dies and spills its acid, and hands the same grain '
+                + 'to the next cell. Over ' + years + ' years that is ' + cycles
+                + ' macrophages and one grain, unchanged.',
         };
     };
 
