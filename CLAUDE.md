@@ -1622,6 +1622,45 @@ one draws **two arrows of equal length** side by side, down and back, so the fac
 of 2 is visible before any text is read -- the same lesson as L3B21, where the
 encoding had to carry the point instead of the captions compensating for it.
 
+**A canvas string must resolve on its own, and the test is a pronoun.** Five findings
+in three labs, all from the same reader and all after those labs had already been
+revised: *best at 171, zero at 300* (no quantity, no unit), *cutting here RAISES the
+ozone* (cutting **what**), *the arrow points the way **it** moves* (the city), *the cell
+closes around **it**" (the grain), and a graph whose axes were named only in a sentence
+below it. Every one was true, fitted its budget, and passed every checker. **The test
+they all fail is: can a reader who sees only this line name every thing it refers to?**
+
+Three habits produce them, and the third is the one to watch:
+
+| | |
+|---|---|
+| a **pronoun** whose noun is in another row | *it*, *them*, *here* -- say the noun in both branches of the ternary |
+| a quantity named **somewhere else** on the stage | a landmark, a verdict or an axis read off a dial's label instead of the drawing |
+| a **budget trim** that removes a noun | L3C32's bare *it* existed only to get the note two characters under 220 |
+
+**A sentence under a chart is not a labelled axis.** L3C32 had a row reading *across
+nitrogen oxides, up ozone* and a reader still said they had no idea what the graph
+showed -- correctly, because that is not where anyone looks, and the chart had no
+upright axis at all to hang a name on. Draw both axes and label them: the across-name
+under the baseline, the up-name turned through -90 degrees in the left margin, which
+nothing else uses. Five labs already use `ctx.rotate`, so it is an established move.
+
+**And a cycle animated through one object is invisible.** L3B32 played engulf, fail,
+die, release through a single macrophage over sixteen seconds, so a still frame -- which
+is what a glance is -- showed one cell and one dot. Drawing all four stations at once,
+left to right with a return arrow, put the whole loop in the frame, and made the lesson's
+central fact true by construction: **the same grain is drawn at the same size at every
+station**, including inside the cell that is bursting. Where a lesson's finding is a
+sequence, lay the sequence out; where it is a repetition, draw the thing being repeated
+identically each time, and let the eye do the comparing.
+
+**Trimming to a budget is where clarity goes, and the note is the slot it happens in.**
+`wrapNote`'s 220 characters and `ORIENT_MIN`'s 25-character opening clause both bit
+within three commits: the first took *the city* out of a sentence and left *it*, the
+second opened *The whole loop at once:* which ends at its colon three characters short.
+**Rewrite the sentence rather than deleting a noun from it** -- the replacements came in
+at 191 and 208 with every noun kept.
+
 **Every number the canvas prints must be named by a word beside it.** A unit is
 not a name: `0.9` and `3.0` on two atoms were electronegativities with nothing
 on screen saying so, and `104.5°` was a bond angle. Either name the quantity in
