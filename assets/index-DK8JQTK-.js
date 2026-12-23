@@ -4941,7 +4941,7 @@ That is your **disassembly line**: to **disassemble** is to take something apart
 
 **And here is the step people miss — the enzyme is not used up.**
 
-1. **The enzyme binds its substrate.** The shape fits, and it closes around it.
+1. **The enzyme binds its substrate.** The shape fits, and the enzyme closes around the substrate.
 2. **Hydrolysis.** Water is added at the bond, and the bond gives way.
 3. **The pieces leave.** They are called the **products** — what you are left with after the change. The **products** are **released**, which means let go of.
 4. **The enzyme is recycled.** It springs back to its own shape, unchanged and ready, and catches the next piece. The same enzyme can do this thousands of times over.
