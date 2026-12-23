@@ -7,10 +7,10 @@ interface Props {
     onStateChange: (key: string, value: unknown) => void;
 }
 
-// One alveolus with a macrophage in it and a particle inside the cell, and the loop
-// running: engulf, fail, die, release, be engulfed again. The particle is drawn at the
-// same size on every pass, because the whole lesson is that it is never consumed -- there
-// is no dial setting at which it gets smaller, and the counters only ever climb.
+// One air sac with the whole futile cycle running inside it: engulf, fail, die, release,
+// be engulfed again. The particle is drawn at the same size at every station, because the
+// whole lesson is that it is never consumed -- there is no dial setting at which it gets
+// smaller, and the counters only ever climb.
 //
 // The length dial decides whether the cell can close around it at all. A macrophage is
 // about 15 micrometres, so a longer fibre is wrapped and never enclosed, and the enzymes
@@ -19,17 +19,35 @@ const MAC_UM = 15;             // a macrophage is about 15 micrometres across
 const INK = '#0f172a';
 const CELL = '#fecdd3';        // pale, the macrophage body
 const CELL_INK = '#9f1239';    // brightness 0.25
-const GRAIN = '#475569';       // brightness 0.33
+const PARTICLE = '#475569';    // brightness 0.33
 const SCAR = '#b45309';        // brightness 0.41 -- the collagen
+const AIR = '#fff7ed';         // the air inside the sac -- drawing only
 const MUTED = '#475569';
+const WALL_MAX = 18;           // the thickest the collagen wall is ever drawn
 
 const lengthOf = (dial: number): number => Math.max(1, Math.min(30, Math.round(dial)));
 const yearsOf = (dial: number): number => Math.max(1, Math.min(40, Math.round(dial)));
 
+/** The air sac itself: a rounded outline whose stroke IS the wall being thickened. */
+const sacPath = (ctx: CanvasRenderingContext2D,
+    x0: number, y0: number, x1: number, y1: number, cr: number) => {
+    ctx.beginPath();
+    ctx.moveTo(x0 + cr, y0);
+    ctx.lineTo(x1 - cr, y0);
+    ctx.arc(x1 - cr, y0 + cr, cr, -Math.PI / 2, 0);
+    ctx.lineTo(x1, y1 - cr);
+    ctx.arc(x1 - cr, y1 - cr, cr, 0, Math.PI / 2);
+    ctx.lineTo(x0 + cr, y1);
+    ctx.arc(x0 + cr, y1 - cr, cr, Math.PI / 2, Math.PI);
+    ctx.lineTo(x0, y0 + cr);
+    ctx.arc(x0 + cr, y0 + cr, cr, Math.PI, Math.PI * 1.5);
+    ctx.closePath();
+};
+
 export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
     const phase = (state.phase as string) || 'intro';
 
-    // no `t`: the four stations are all on screen at once now, so nothing animates --
+    // no `t`: the four stations are all on screen at once, so nothing animates --
     // which is the point, because a glance has to show the whole cycle
     const drawScene = ({ ctx, safeRight, raw, raw2, stageTop, stageBottom }: LabScene) => {
         const len = lengthOf(raw);
@@ -49,32 +67,55 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
         const fullW = Math.max(80, safeRight - 52);
         const band = artBottom - artTop;
         const roomy = band >= 24;
-        const fit = roomy ? Math.max(0, Math.min(3, Math.floor((band - 24) / LBL))) : 0;
+        const fit = roomy ? Math.max(0, Math.min(2, Math.floor((band - 24) / LBL))) : 0;
         const artH = Math.max(2, band - fit * LBL - 4);
         const artBase = artTop + 2 + artH;
 
         if (roomy) {
-            // THE LOOP, DRAWN AS A LOOP. A reader said this lab was not explained by its
-            // picture, and a still frame proved them right: one cell, one dot, and a wall
-            // that thickens too slowly to notice. The whole lesson is a cycle -- engulf,
-            // fail, die and spill, hand the grain back -- and a cycle animated through
-            // one cell over sixteen seconds is invisible to anyone who glances.
+            // THE AIR SAC, AND THE LOOP INSIDE IT. A reader asked two questions of the
+            // old drawing that it could not answer: what is the collagen bar measuring,
+            // and why does the loop under the picture never close? They were the same
+            // defect. The thing under the loop was an alveolus drawn with its mouth
+            // open, unnamed -- so it read as a broken circle, and the collagen it was
+            // carrying had nothing on screen saying so.
             //
-            // So all four stations are on screen at once, left to right, with a return
-            // arrow under them. The grain is drawn at the SAME size and shape at every
-            // station, including inside the cell that is bursting, which is the lesson's
-            // central fact made true by construction rather than claimed in a caption.
-            const panelW = fullW / 4;
-            const iconR = Math.max(6, Math.min(panelW * 0.30, artH * 0.20, 32));
-            const iconY = artTop + 4 + iconR;
+            // It is now the container the whole cycle happens in, which is where the
+            // cycle really happens, and its stroke IS the collagen: the wall thickens
+            // from a hairline to 18px as the patching mounts, next to the bar that
+            // counts it. Nothing floats unexplained.
+            const wall = Math.max(2, Math.min(2 + scar * 0.16, WALL_MAX));
+            const sacL = left + WALL_MAX / 2;
+            const sacR = left + fullW - WALL_MAX / 2;
+            const sacW = sacR - sacL;
+            const interiorW = Math.max(40, sacW - 24);
+            const panelW = interiorW / 4;
+            const iconR = Math.max(6, Math.min(panelW * 0.30, artH * 0.15, 30));
             const labelled = panelW >= 54 && artH >= 96;
-            const cxOf = (k: number) => left + panelW * (k + 0.5);
+            const backGap = labelled ? 26 : 12;
+            const contentH = iconR * 2 + backGap;
+            const sacH = Math.min(artH - 4,
+                Math.max(contentH + 64, Math.min(fullW * 0.75, 340)));
+            const sacCy = artTop + 2 + artH / 2;
+            const sacTop = sacCy - sacH / 2;
+            const sacBot = sacCy + sacH / 2;
 
-            // the grain: one size, one shape, every station -- never consumed
+            ctx.fillStyle = AIR;
+            sacPath(ctx, sacL, sacTop, sacR, sacBot, Math.min(sacW, sacH) * 0.30);
+            ctx.fill();
+            ctx.strokeStyle = SCAR;
+            ctx.lineWidth = wall;
+            sacPath(ctx, sacL, sacTop, sacR, sacBot, Math.min(sacW, sacH) * 0.30);
+            ctx.stroke();
+
+            // The four stations, left to right. The particle is drawn at the SAME size
+            // and shape at every one, including inside the cell that is bursting, which
+            // is the lesson's central fact made true by construction rather than claimed.
+            const cxOf = (k: number) => sacL + 12 + panelW * (k + 0.5);
+            const iconY = sacCy - backGap / 2;
             const gw = Math.max(2.2, Math.min(iconR * 0.30, 7));
             const gl = Math.max(gw, Math.min(len / MAC_UM * iconR * 0.95, iconR * 2.6));
-            const grain = (gx: number, gy: number) => {
-                ctx.fillStyle = GRAIN;
+            const particle = (gx: number, gy: number) => {
+                ctx.fillStyle = PARTICLE;
                 if (enclosed) {
                     ctx.beginPath();
                     ctx.arc(gx, gy, gw, 0, Math.PI * 2);
@@ -99,7 +140,7 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
 
             // 1: engulfed. 2: the lysosome empties into it and nothing happens.
             cell(cxOf(0), enclosed);
-            grain(cxOf(0), iconY);
+            particle(cxOf(0), iconY);
 
             cell(cxOf(1), enclosed);
             ctx.strokeStyle = SCAR;
@@ -107,7 +148,7 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
             ctx.beginPath();
             ctx.arc(cxOf(1) - iconR * 0.52, iconY - iconR * 0.42, iconR * 0.30, 0, Math.PI * 2);
             ctx.stroke();
-            grain(cxOf(1), iconY);
+            particle(cxOf(1), iconY);
 
             // 3: it dies, and the acid goes into the tissue. THAT is the injury, so the
             // spokes are drawn in the colour the collagen is drawn in.
@@ -124,10 +165,10 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
             ctx.lineWidth = 1.2;
             macrophagePath(ctx, cxOf(2), iconY, iconR * 0.62, 0.5, Math.PI * 2 - 0.5);
             ctx.stroke();
-            grain(cxOf(2), iconY);
+            particle(cxOf(2), iconY);
 
-            // 4: the grain, alone, exactly as it started
-            grain(cxOf(3), iconY);
+            // 4: the particle, alone, exactly as it started
+            particle(cxOf(3), iconY);
 
             // the arrows along the row, then the one that goes back
             ctx.strokeStyle = MUTED;
@@ -146,7 +187,7 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
             for (let k = 0; k < 3; k++) {
                 arrow(cxOf(k) + iconR + 3, iconY, cxOf(k + 1) - iconR - 3, iconY);
             }
-            const backY = Math.min(iconY + iconR + (labelled ? 26 : 12), artBase - 4);
+            const backY = iconY + iconR + backGap;
             ctx.beginPath();
             ctx.moveTo(cxOf(3), iconY + iconR + 2);
             ctx.lineTo(cxOf(3), backY);
@@ -158,35 +199,23 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
                 const names = ['engulfed', 'no enzyme', 'dies, spills', 'handed back'];
                 names.forEach((n, k) => {
                     outlineText(ctx, n, cxOf(k), iconY + iconR + 13, 'bold 11px monospace',
-                        k === 2 ? CELL_INK : MUTED, 'center', panelW - 4);
+                        k === 2 ? CELL_INK : MUTED, 'center', panelW + 2);
                 });
             }
 
-            // the alveolus this happens in, with the collagen thickening its wall --
-            // drawn under the loop where there is room for it, as the locator
-            // The alveolus the loop runs inside, carrying the collagen on its wall. Its
-            // duct walls are left off here: at locator size they ran up THROUGH the
-            // return arrow and the sac read as a balloon tied to it. The mouth gap alone
-            // still says sac, and the wall is what this drawing is for.
-            const alvR = Math.min((artBase - backY - 18) * 0.42, fullW * 0.10, 38);
-            if (alvR >= 13) {
-                const acx = left + fullW / 2;
-                const acy = backY + 16 + alvR;
-                const wall = Math.max(1.6, Math.min(1.6 + scar * 0.13, alvR * 0.40));
-                ctx.strokeStyle = SCAR;
-                ctx.lineWidth = wall;
-                const mouth = 0.5;
-                ctx.beginPath();
-                ctx.arc(acx, acy, alvR, -Math.PI / 2 + mouth, -Math.PI / 2 - mouth + Math.PI * 2);
-                ctx.stroke();
+            // the wall's own name, inside the sac and just clear of the wall it names --
+            // so the word sits beside the thing the bar on the right is counting
+            const nameY = sacBot - wall / 2 - 8;
+            if (nameY - backY >= 12) {
+                outlineText(ctx, 'air sac wall: collagen', left + fullW / 2, nameY,
+                    'bold 11px monospace', SCAR, 'center', fullW);
             }
 
             const rowY = (i: number) => artBase + 13 + i * LBL;
             if (fit >= 1) {
-                // 'closes around it' and 'too long to enclose' both leave a reader to
-                // supply the noun. Say the grain, in both branches.
-                outlineText(ctx, enclosed ? 'the cell closes around the grain'
-                    : 'the grain is too long to enclose',
+                // both branches name the particle, and both use the lesson's own word
+                outlineText(ctx, enclosed ? 'particle enclosed by the cell'
+                    : 'particle too long to be enclosed',
                     safeRight / 2, rowY(0), 'bold 11px monospace',
                     enclosed ? CELL_INK : SCAR, 'center', safeRight - 24);
             }
@@ -203,9 +232,11 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
         outlineText(ctx, 'wall patched ' + scar + ' times',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', SCAR, 'center', safeRight - 30);
 
-        // 'particle' here against 'grain' everywhere else is two names for one thing
-        fitText(ctx, cycles + ' cells, 1 grain', safeRight / 2, 94, safeRight - 24, 16);
-        fitText(ctx, 'the grain never gets smaller', safeRight / 2, 118, safeRight - 24, 13);
+        // 'grain' here against the dial's 'particle' was two names for one thing, and a
+        // reader asked which. Every other lab in this Big Idea says particle, and above
+        // 15 micrometres the thing on screen is a fibre rather than a grain anyway.
+        fitText(ctx, cycles + ' cells, 1 particle', safeRight / 2, 94, safeRight - 24, 16);
+        fitText(ctx, 'the particle never gets smaller', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
             meter: {
@@ -215,20 +246,19 @@ export const L3B32CycleLab = ({ state, onStateChange }: Props) => {
                 high: 'cannot expand now',
                 stops: ['#fecdd3', '#fcd34d', SCAR] as [string, string, string],
             },
-            // the opening clause has to stand on its own past ORIENT_MIN, and 'The whole
-            // loop at once' ended at its colon 3 characters short of it
-            note: 'One cycle, step by step, left to right: a macrophage engulfs the '
-                + 'grain, finds no enzyme for it, dies and spills its acid, and hands the '
-                + 'same grain on. Over ' + years + ' years that is ' + cycles
-                + ' macrophages and one grain.',
+            // the opening clause has to stand on its own past ORIENT_MIN, and it now
+            // names the sac, because the wall and its collagen are half the picture
+            note: 'One air sac, and one cycle step by step: a macrophage engulfs the dust '
+                + 'particle, finds no enzyme for it, dies and spills its acid, and hands '
+                + 'the same particle on. Each round of injury is patched with collagen.',
         };
     };
 
     return (
         <LabCanvas
-            title="A Macrophage and a Dust Grain"
-            readout={({ raw }) => 'Particle ' + lengthOf(raw) + ' micrometres long'}
-            controlLabel="Particle Length"
+            title="A Macrophage and Dust"
+            readout={({ raw }) => lengthOf(raw) + ' micrometres long'}
+            controlLabel="Dust Particle Length"
             controlKey="cycleLength"
             controlMin={1}
             controlMax={30}

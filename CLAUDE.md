@@ -1661,6 +1661,37 @@ second opened *The whole loop at once:* which ends at its colon three characters
 **Rewrite the sentence rather than deleting a noun from it** -- the replacements came in
 at 191 and 208 with every noun kept.
 
+**Two names for one thing is a defect even when both names are in the lesson.** A reader
+asked of L3B32 whether *particle size* meant a dust particle, because the heading said
+**dust grain** and the dial said **Particle**. Every other lab in Big Idea 32 says
+*particle*, all six of its lessons say *particle* -- fifty times in L3B32 alone -- and
+above 15 micrometres the thing on screen is a **fibre** rather than a grain, so *grain*
+was wrong at half the dial positions as well as inconsistent. A scan for synonym pairs
+printed by one lab (particle/grain/speck, film/skin/layer, pipe/tube/duct, sac/alveolus)
+reports **3 of 92**, of which one is real: **L3B31's footer said *skin* where its own band
+label said *film, oxygen in***. The other two name two different things with one word and
+are right. Strip comments before believing such a scan -- the entry *explaining* the fix
+quotes the word it removed.
+
+**An unexplained shape is read as a broken diagram.** The same reader asked why *the loop
+under the picture doesn't close*. It was not a loop: it was the alveolus, drawn as a ring
+with its mouth open and no label, sitting under a row of four stations. Nothing said what
+it was, so the only available reading was that the cycle above had failed to join up --
+**the locator pattern fails the moment the object is both unnamed and the same shape as
+something else on the stage.** The repair was to stop making it a footnote and make it the
+**container**: the four stations now sit inside one air sac whose stroke IS the collagen,
+thickening from a hairline to 18px as the patching mounts. That answered the reader's
+other question -- *what is the collagen bar at the bottom?* -- without a word, because the
+bar and the wall now move together. **Where a drawing and a meter carry the same quantity,
+draw them as the same thing.**
+
+**And the `explore` node had to be rewritten with the drawing.** It still said *runs the
+cycle* and *watch the loop turn* from the animated version two commits earlier, and sent
+the learner to *the clearance indicator*, which is a line of text. Nothing checks it: the
+words are all in the lesson and the canvas prints none of them. This is the rings-against-
+rows defect for the third Big Idea running, and it is now cheapest to treat the `explore`
+node as **part of the lab** -- rewrite it in the same commit as the scene, every time.
+
 **Every number the canvas prints must be named by a word beside it.** A unit is
 not a name: `0.9` and `3.0` on two atoms were electronegativities with nothing
 on screen saying so, and `104.5°` was a bond angle. Either name the quantity in

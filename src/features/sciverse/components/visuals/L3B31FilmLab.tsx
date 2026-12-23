@@ -160,9 +160,14 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, 'film ' + film.toFixed(2) + ' mm, skin ' + aerobic.toFixed(2) + ' mm',
+        // 'skin' is the lesson's word for the aerobic part, but the band above calls the
+        // same thing 'film, oxygen in' -- two names on one canvas for one layer, which
+        // is what a reader asked about in L3B32. The canvas keeps the plain one.
+        // one 'mm' governs both numbers, exactly as L2C30's one 'pH' does -- which is
+        // what keeps this inside the width a 240px panel really has
+        outlineText(ctx, 'oxygen in ' + aerobic.toFixed(2) + ' of ' + film.toFixed(2) + ' mm',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
-        outlineText(ctx, 'no oxygen in ' + anaerobic.toFixed(2) + ' mm of it',
+        outlineText(ctx, 'no oxygen in ' + anaerobic.toFixed(2) + ' mm',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace',
             sulfide ? DARK : AEROBIC_INK, 'center', safeRight - 30);
 
