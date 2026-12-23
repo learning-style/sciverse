@@ -59,12 +59,24 @@ export const L3C32RidgeLab = ({ state, onStateChange }: Props) => {
         const yOf = (o: number) => artBase - Math.max(0, Math.min(1, o / top)) * (artH - 4);
 
         if (roomy) {
+            // Both axes, drawn and NAMED. A reader said they had no idea what the graph
+            // showed, and they were right twice over: there was no upright axis at all,
+            // and the only hint of what either direction meant was a sentence in the
+            // row band below, which is not where anyone looks for an axis name.
             ctx.strokeStyle = MUTED;
             ctx.lineWidth = 1.2;
             ctx.beginPath();
             ctx.moveTo(left, artBase);
             ctx.lineTo(left + fullW, artBase);
+            ctx.moveTo(left, artBase);
+            ctx.lineTo(left, artTop + 2);
             ctx.stroke();
+            // turned up the left margin, which nothing else uses
+            ctx.save();
+            ctx.translate(left - 9, artTop + 2 + artH / 2);
+            ctx.rotate(-Math.PI / 2);
+            outlineText(ctx, 'ozone', 0, 0, 'bold 11px monospace', MUTED, 'center', artH - 8);
+            ctx.restore();
 
             // the hill
             ctx.strokeStyle = CURVE;
@@ -146,7 +158,7 @@ export const L3C32RidgeLab = ({ state, onStateChange }: Props) => {
             // first row, since '75' was 75 of nothing in particular.
             const rowY = (i: number) => artBase + 13 + i * LBL;
             if (fit >= 1) {
-                outlineText(ctx, 'across nitrogen oxides, up ozone',
+                outlineText(ctx, 'nitrogen oxides a city produces',
                     safeRight / 2, rowY(0), 'bold 11px monospace', MUTED, 'center', safeRight - 24);
             }
             if (fit >= 2) {
@@ -183,11 +195,13 @@ export const L3C32RidgeLab = ({ state, onStateChange }: Props) => {
                 stops: ['#d1fae5', '#fcd34d', RICH] as [string, string, string],
             },
             // the note is the only slot with room for a sentence, and the budget is 220
-            note: 'Across is the nitrogen oxides a city produces, up is the ozone they '
-                + 'make in sunlight. Cutting means producing less of them, so the arrow '
-                + 'points the way it moves. At a ratio of ' + (voc / nox).toFixed(1)
-                + ' it is on the ' + (starved ? 'radical-starved' : 'nitrogen-starved')
-                + ' side.',
+            // The axes carry their own names now, so the note need not describe them --
+            // it defines the one word the picture cannot show instead. Trimming 'the
+            // city' out of this to save two characters is what produced a bare 'it'.
+            note: 'The ozone a city makes in sunlight, for each amount of nitrogen oxides '
+                + 'it produces. Cutting means making less of them, so the arrow shows '
+                + 'which way the city moves. This city is on the '
+                + (starved ? 'radical-starved' : 'nitrogen-starved') + ' side.',
         };
     };
 
