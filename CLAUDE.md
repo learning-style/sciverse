@@ -765,7 +765,21 @@ pixel cap -- 86px of plant in a 419px stage. Deriving every height from
 *scale artwork to the height available*, failing in a new way: **a cap chosen for a phone
 becomes a floor on a desktop.**
 
-**And an arrow placed between two objects has to clear the larger one at its largest
+**And the one that actually broke the build was none of those: an ALL-CAPS constant used
+and never declared.** L3C33's colour ternary read `even ? MUTED : locks ? TAKE : GREEN`
+and the file had no `MUTED`. Every checker passed it -- `check-syntax` sees balanced
+braces, `check-strings` sees closed quotes, and **`check-unused` was looking for the
+opposite defect**, a symbol declared and never used. tsc answered *Cannot find name*.
+`check-unused.py` now also reports an ALL-CAPS name used in a lab and declared nowhere in
+it, and the two traps getting it to **0 across 832 files** are worth recording. It reads
+only the code **above the component's JSX**, because JSX text is prose full of capitalised
+words; and it must not treat the colon of a **ternary** as a declaration, which the loose
+`NAME\s*:` pattern did -- so the first version silently missed the exact line it was
+written for. It is **scoped to `components/visuals/`**, because the shared `strip()`
+mangles apostrophes inside double-quoted lesson prose and 14 lesson files then report
+`ATP`, `SET_VISUAL` and `THAT`, every one legal.
+
+**An arrow placed between two objects has to clear the larger one at its largest
 setting.** L3C33's nitrogen arrow ran from the heap to the plant and collided with the
 plant's highest leaf, whose reach grows with the plant -- invisible in the file, obvious in
 the render. It now goes over the top of both, which is also the clearer picture. This is the

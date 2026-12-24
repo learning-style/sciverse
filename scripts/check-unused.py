@@ -125,7 +125,47 @@ def check(path):
                                 + cmp_m.group(1) + ' (line '
                                 + str(t[:cmp_m.start()].count('\n') + 1)
                                 + '): tsc rejects that comparison')
+    # Lab components only. Lesson files are prose in double-quoted strings full of
+    # apostrophes, which the shared strip() mangles, so ATP and SET_VISUAL survive
+    # into the scan as bare words -- 14 of them, every one legal. A checker that
+    # reports legal code teaches you to commit past its output.
+    if 'components/visuals/' in path.replace(os.sep, '/'):
+        for name in undeclared_caps(raw):
+            problems.append('used but declared nowhere in this file: ' + name)
     return problems
+
+
+def undeclared_caps(src):
+    """ALL-CAPS names used in a file and declared nowhere in it.
+
+    `noUnusedLocals` finds a symbol declared and never used. Nothing found the
+    opposite, and the opposite is the one that stops the build: L3C33RatioLab used
+    MUTED three times in a colour ternary and never declared it, which every other
+    checker passed and tsc answered with "Cannot find name". The scan is narrow on
+    purpose -- ALL-CAPS names are how this repo writes its colours and scales, and
+    a lower-case miss is usually a typo the eye catches.
+
+    Only the code ABOVE the component's JSX is read, because JSX text is prose and
+    is full of capitalised words. Regex literals go too, or /[ATGC]/ reports.
+
+    Invariant: CI is green on this repo, so this must report zero here.
+    """
+    s = strip(src)
+    s = re.sub(r'(?<=[(,=:\s])/(?:\\.|\[[^\]]*\]|[^/\n\\])+/[gimsuy]*', '//', s)
+    cut = s.find('\n    return (')
+    if cut > 0:
+        s = s[:cut]
+    declared = set(re.findall(
+        r'\b(?:const|let|var|function|class|enum|interface|type)\s+([A-Za-z_$][\w$]*)', s))
+    # an object key or a typed parameter, but NOT the middle of a ternary -- a
+    # bare `cond ? MUTED : TAKE` matched the loose form and hid the real failure
+    declared |= set(re.findall(r'[{,(]\s*([A-Za-z_$][\w$]*)\s*:', s))
+    for m in re.finditer(r'import\s*\{([^}]*)\}', s):
+        declared |= {x.strip().split(' as ')[-1].strip() for x in m.group(1).split(',') if x.strip()}
+    for m in re.finditer(r'\{([^{}]*)\}\s*:\s*\w', s):
+        declared |= {x.strip() for x in m.group(1).split(',') if x.strip()}
+    used = set(re.findall(r'(?<![.\w$])([A-Z][A-Z0-9_]{2,})(?![\w$])', s))
+    return sorted(used - declared - {'NaN', 'Infinity', 'JSON', 'URL', 'PI'})
 
 
 SELFTEST = [
@@ -138,6 +178,17 @@ SELFTEST = [
     ('const n: number = warmer ? 5 : 2;\nif (n === 1) { go(); }\nuse(n);', 0),
     # arithmetic use, never compared
     ('const dir = warmer ? -1 : 1;\nconst y = base + dir * 10;\nuse(y);', 0),
+]
+
+# the real failure, and the shapes that must stay quiet. A scan that reports a
+# legal file teaches you to commit past its output, which is how MUTED got in.
+CAPS_SELFTEST = [
+    ("const TAKE = '#b45309';\nconst f = (c) => c ? MUTED : TAKE;\n", ['MUTED']),
+    ("const TAKE = '#b45309';\nconst MUTED = '#475569';\nconst f = (c) => c ? MUTED : TAKE;\n", []),
+    ("import { MUTED } from './x';\nconst f = (c) => c ? MUTED : 1;\n", []),
+    ("const f = (s) => s.replace(/[ATGC]/g, 'x');\n", []),
+    ("const LBL = 15;\nconst f = () => LBL * 2;\n", []),
+    ("const o = { ROW: 3 };\nconst f = () => o.ROW;\n", []),
 ]
 
 
@@ -153,6 +204,12 @@ def selftest():
         if len(got) != want:
             bad += 1
             print('selftest FAILED: wanted ' + str(want) + ', got ' + str(len(got))
+                  + ' for ' + repr(src[:60]))
+    for src, want in CAPS_SELFTEST:
+        got = undeclared_caps(src)
+        if got != want:
+            bad += 1
+            print('caps selftest FAILED: wanted ' + str(want) + ', got ' + str(got)
                   + ' for ' + repr(src[:60]))
     print('selftest ok' if not bad else str(bad) + ' selftest case(s) failed')
     return 1 if bad else 0

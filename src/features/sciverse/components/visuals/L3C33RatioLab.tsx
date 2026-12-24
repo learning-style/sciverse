@@ -27,6 +27,7 @@ const GREEN = '#15803d';       // brightness 0.35
 const LEAF_OK = '#86efac';     // pale, drawing only
 const LEAF_BAD = '#fde68a';    // pale, drawing only
 const TAKE = '#b45309';        // brightness 0.41
+const MUTED = '#475569';       // brightness 0.33 -- the words at break-even
 
 const cnOf = (dial: number): number => Math.max(10, Math.min(400, Math.round(dial / 5) * 5));
 const massOf = (dial: number): number => Math.max(0.2, Math.min(2.8, Math.round(dial * 5) / 5));
