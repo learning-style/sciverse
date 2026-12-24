@@ -349,6 +349,9 @@ import { getL2B32Script } from './l2b32-the-escalator-that-stops';
 import { getL3P32Script } from './l3p32-the-hardest-size-to-catch';
 import { getL3C32Script } from './l3c32-the-cycle-that-makes-nothing';
 import { getL3B32Script } from './l3b32-the-damage-is-the-repair';
+import { getL3P33Script } from './l3p33-where-the-rest-goes';
+import { getL3C33Script } from './l3c33-the-element-that-runs-out';
+import { getL3B33Script } from './l3b33-different-beats-many';
 import { getL3P16Script } from './l3p16-making-a-field';
 import { getL3C16Script } from './l3c16-why-magnets-stay';
 import { getL3B16Script } from './l3b16-the-compass-that-cannot-say-north';
@@ -1474,6 +1477,9 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l3p32': getL3P32Script,
     'l3c32': getL3C32Script,
     'l3b32': getL3B32Script,
+    'l3p33': getL3P33Script,
+    'l3c33': getL3C33Script,
+    'l3b33': getL3B33Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -2086,6 +2092,9 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'l3p32', title: 'The Hardest Size to Catch', subtitle: 'An air filter is not a sieve, and 0.3 micrometres is its gap', discipline: 'physics', bigIdea: 32, bigIdeaTitle: 'How Does Air Quality Affect Breathing?', icon: '🌫️', accentColor: 'indigo', crossLinks: ['l2p32', 'l3c32'], level: 3 },
     { id: 'l3c32', title: 'The Cycle That Makes Nothing', subtitle: 'Three reactions that cancel, and the radical that opens them', discipline: 'chemistry', bigIdea: 32, bigIdeaTitle: 'How Does Air Quality Affect Breathing?', icon: '🌫️', accentColor: 'emerald', crossLinks: ['l2c32', 'l3p32'], level: 3 },
     { id: 'l3b32', title: 'The Damage Is the Repair', subtitle: 'No enzyme for rock, so the particle is never consumed', discipline: 'biology', bigIdea: 32, bigIdeaTitle: 'How Does Air Quality Affect Breathing?', icon: '🫁', accentColor: 'rose', crossLinks: ['l2b32', 'l3c32'], level: 3 },
+    { id: 'l3p33', title: 'Where the Rest Goes', subtitle: 'Three fractions, and the soil gets thirteen times what the next level up gets', discipline: 'physics', bigIdea: 33, bigIdeaTitle: 'How Do Ecosystems Support Human Life?', icon: '🌾', accentColor: 'indigo', crossLinks: ['l2p33', 'l3c33'], level: 3 },
+    { id: 'l3c33', title: 'The Element That Runs Out First', subtitle: 'A decomposer needs nitrogen too, so the break-even is 25 parts carbon to 1', discipline: 'chemistry', bigIdea: 33, bigIdeaTitle: 'How Do Ecosystems Support Human Life?', icon: '🍂', accentColor: 'emerald', crossLinks: ['l2c33', 'l3p33'], level: 3 },
+    { id: 'l3b33', title: 'Different Beats Many', subtitle: 'The steadiness has a ceiling, and it is one over how alike they are', discipline: 'biology', bigIdea: 33, bigIdeaTitle: 'How Do Ecosystems Support Human Life?', icon: '🐝', accentColor: 'rose', crossLinks: ['l2b33', 'l3c33'], level: 3 },
     { id: 'l3b23', title: 'Why the Edge Does the Work', subtitle: 'One rule for every shape: the largest circle that fits', discipline: 'biology', bigIdea: 23, bigIdeaTitle: 'How Do Materials Break and Recover?', icon: '⭕', accentColor: 'rose', crossLinks: ['l2b23', 'l3c23'], level: 3 },
     { id: 'l3p19', title: 'Why the Ground Stops Drinking', subtitle: 'Dry soil pulls, but the pull has further to reach', discipline: 'physics', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🪨', accentColor: 'indigo', crossLinks: ['l2p19', 'p19'], level: 3 },
     { id: 'l3c19', title: 'Why Nitrate Is the One That Leaves', subtitle: 'Soil grips positive ions and repels nitrate', discipline: 'chemistry', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🌱', accentColor: 'emerald', crossLinks: ['l2c19', 'l3p19'], level: 3 },

@@ -110,6 +110,7 @@ import { bigIdea31Level2Assessment } from './bigIdea31Level2';
 import { bigIdea31Level3Assessment } from './bigIdea31Level3';
 import { bigIdea32Level2Assessment } from './bigIdea32Level2';
 import { bigIdea32Level3Assessment } from './bigIdea32Level3';
+import { bigIdea33Level3Assessment } from './bigIdea33Level3';
 import { bigIdea28Level2Assessment } from './bigIdea28Level2';
 import { bigIdea25Level3Assessment } from './bigIdea25Level3';
 import { bigIdea24Level3Assessment } from './bigIdea24Level3';
@@ -239,6 +240,7 @@ export const ASSESSMENTS_LEVEL3: Record<number, AssessmentData> = {
     30: bigIdea30Level3Assessment,
     31: bigIdea31Level3Assessment,
     32: bigIdea32Level3Assessment,
+    33: bigIdea33Level3Assessment,
 };
 
 const BY_LEVEL: Record<number, Record<number, AssessmentData>> = {

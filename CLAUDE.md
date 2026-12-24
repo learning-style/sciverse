@@ -703,6 +703,75 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**Big Idea 33's Level 2 predates the *still standing* convention, so there was nothing to
+answer and the trio had to be mined instead of read.** What worked was to find the
+quantity each Level 2 lesson gave a **single number** to -- an efficiency, a decomposition
+dial, a species count -- and ask what was inside it. All three turned out to hold more
+than one thing, and **in all three the quantity Level 2 counted was the abundant one while
+the scarce one did the deciding.** That is a usable method for any Big Idea built before
+the confessions started.
+
+**L3P33 opens the number and finds the three losses go to different places.** Ecological
+efficiency is `eaten x absorbed x built`, and what is never eaten and what leaves as
+droppings both go to the **decomposers**, while only respiration leaves -- L3P3's one-way
+trip. On a square metre of meadow at 40/40/40 that is **16,800 kJ into the ground against
+1,280 up the chain**, so the decomposers get thirteen times what the next level does and
+**there is no dial setting at which that reverses**. The food chain in the textbook diagram
+is the thin branch. It also corrects L2P33 gently: its **2% to 20%** were *production*
+efficiencies, one of the three, so a warm-blooded link is nearer **0.4%** than 2%. Its limit
+is that the chain ends where the **map** ends -- the energy never reaches zero, but a fifth
+level needs **350 km2** for a population of fifty.
+
+**L3C33's handover is a number rather than a claim, which is rarer and better.** The
+break-even `C:N = 25` is the decomposer's own C:N of 10 divided by the share of carbon it
+builds into itself, **0.40 -- which is L3P33's third fraction, inherited rather than
+invented.** The same figure does energetics in one lesson and stoichiometry in the next.
+CLAUDE.md already had the rule for inheriting a figure from the level below (L3B6's 41 cm3);
+this is the same move **sideways, between disciplines**, and it is worth looking for. Its
+limit is the one no ratio fixes: **lignin** is irregular where cellulose is regular, and the
+fungi that cut it need oxygen -- so a waterlogged bog ignores C:N entirely, and **draining a
+peat bog does its damage by letting the air in** rather than by warming or feeding it.
+
+**L3B33's ceiling came from taking the mechanism to its limit, not from adding a formula.**
+Split each species' year-to-year swing into a part shared with every other species and a
+part of its own: **the private parts average away and the shared part never does**, because
+averaging a number with itself leaves the number. By L2B16's rule -- spreads add through
+their squares, which L3B26 used for degree-days -- the floor is one species' swing times
+`root r`, so the species count has a **ceiling of 1/r**. Half-shared bad years cap an
+orchard at **two species' worth of steadiness whether it has five pollinators or five
+hundred**, and 12 species measure 1.85. **A diminishing return still rewards the next
+species; a ceiling does not**, and the only dial that moves a ceiling is *difference* --
+which is why more hives of the same bee is the one purchase that changes neither dial.
+
+Four process findings, three of them in labs built after the rules that cover them.
+
+**The ratio-averaging trap changes the decision, not just the figure.** Straw at C:N 80
+with grass at 15, half and half, is **26.3** and not the average 47.5 -- add the carbons and
+add the nitrogens, then divide. The wrong method says *well above 25, add far more grass*
+where the right one says *you are already there*, and following it builds a heap at C:N 18
+that turns to slime. **A checkpoint is worth most when the wrong method produces a wrong
+action rather than a wrong number.**
+
+**The break-even sat exactly on a reachable dial position and fell in the wrong band.**
+`locks = balance < 0` put C:N exactly 25 -- the setting the lesson *sends the learner to* --
+into the *below 25, the plant is fed* branch, when nothing moves at all there. A third band
+fixed it. That is the threshold rule for the third time, now in a lab written after the rule
+was already in this file.
+
+**Both new labs composed themselves into the bottom quarter of the stage on the first
+render**, because the ground was pinned to `artBase` and everything above it carried a fixed
+pixel cap -- 86px of plant in a 419px stage. Deriving every height from
+`avail = soilTop - artTop - 2` fixed both, and it is the rule CLAUDE.md already states for
+*scale artwork to the height available*, failing in a new way: **a cap chosen for a phone
+becomes a floor on a desktop.**
+
+**And an arrow placed between two objects has to clear the larger one at its largest
+setting.** L3C33's nitrogen arrow ran from the heap to the plant and collided with the
+plant's highest leaf, whose reach grows with the plant -- invisible in the file, obvious in
+the render. It now goes over the top of both, which is also the clearer picture. This is the
+same class as the converging-label defect, with the moving thing being the *art* rather than
+the label.
+
 **Four closing biology lessons now turn on a shape rather than a fact**, and each
 says so: L3B18's two curves gave a **ratio** that collapses, L3B19's two factors a
 **product** that peaks, L3B20's a **reciprocal** that turns a steady decline into a

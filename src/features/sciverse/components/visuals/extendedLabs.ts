@@ -245,6 +245,9 @@ import { L2B32TreeLab } from './L2B32TreeLab';
 import { L3P32FilterLab } from './L3P32FilterLab';
 import { L3C32RidgeLab } from './L3C32RidgeLab';
 import { L3B32CycleLab } from './L3B32CycleLab';
+import { L3P33PathwayLab } from './L3P33PathwayLab';
+import { L3C33RatioLab } from './L3C33RatioLab';
+import { L3B33PortfolioLab } from './L3B33PortfolioLab';
 import { L2C17SteelLab } from './L2C17SteelLab';
 import { L2B17HollowLab } from './L2B17HollowLab';
 import { L3P17BucklingLab } from './L3P17BucklingLab';
@@ -506,6 +509,9 @@ export const EXTENDED_LAB_COMPONENTS: Record<string, ComponentType<LabProps>> = 
     l3p32: L3P32FilterLab,
     l3c32: L3C32RidgeLab,
     l3b32: L3B32CycleLab,
+    l3p33: L3P33PathwayLab,
+    l3c33: L3C33RatioLab,
+    l3b33: L3B33PortfolioLab,
     l2c17: L2C17SteelLab,
     l2b17: L2B17HollowLab,
     l3p17: L3P17BucklingLab,

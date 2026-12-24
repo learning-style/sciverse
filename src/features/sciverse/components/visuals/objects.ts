@@ -421,3 +421,150 @@ export const drawSun = (ctx: Ctx, cx: number, cy: number, r: number,
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     paint(ctx, fill, ink, Math.max(1, r * 0.13));
 };
+
+/**
+ * A tuft of grass growing out of the ground: blades fanning from one point, longer in
+ * the middle. Takes the ground line rather than a centre, because grass stands ON
+ * something. For any lab whose producer is a plant rather than a curve.
+ */
+export const drawGrassTuft = (ctx: Ctx, cx: number, baseY: number, w: number, h: number,
+    ink: string) => {
+    ctx.strokeStyle = ink;
+    ctx.lineCap = 'round';
+    const blades = 7;
+    for (let k = 0; k < blades; k++) {
+        const f = blades === 1 ? 0 : k / (blades - 1) - 0.5;        // -0.5 .. 0.5
+        const tall = h * (1 - Math.abs(f) * 0.85);
+        ctx.lineWidth = Math.max(0.9, w * 0.035);
+        ctx.beginPath();
+        ctx.moveTo(cx, baseY);
+        ctx.bezierCurveTo(cx + f * w * 0.5, baseY - tall * 0.55,
+            cx + f * w * 1.1, baseY - tall * 0.80,
+            cx + f * w * 1.5, baseY - tall);
+        ctx.stroke();
+    }
+};
+
+/**
+ * A grasshopper seen from the side: a long body, a head, one folded wing, and the big
+ * back leg that is the whole reason anybody recognises one. Drawn facing right.
+ */
+export const drawGrasshopper = (ctx: Ctx, cx: number, cy: number, w: number, h: number,
+    fill: string, ink: string) => {
+    const lw = Math.max(0.7, h * 0.07);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, w * 0.40, h * 0.26, 0, 0, Math.PI * 2);
+    paint(ctx, fill, ink, lw);
+    ctx.beginPath();
+    ctx.ellipse(cx + w * 0.42, cy - h * 0.06, w * 0.15, h * 0.20, 0, 0, Math.PI * 2);
+    paint(ctx, fill, ink, lw);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'round';
+    // the folded wing along the back
+    ctx.beginPath();
+    ctx.moveTo(cx - w * 0.34, cy - h * 0.12);
+    ctx.lineTo(cx + w * 0.22, cy - h * 0.18);
+    ctx.stroke();
+    // the jumping leg: up to the knee, then down to the foot
+    ctx.beginPath();
+    ctx.moveTo(cx + w * 0.10, cy + h * 0.14);
+    ctx.lineTo(cx - w * 0.16, cy - h * 0.34);
+    ctx.lineTo(cx - w * 0.44, cy + h * 0.44);
+    ctx.stroke();
+    // two walking legs and an antenna
+    ctx.lineWidth = Math.max(0.6, lw * 0.75);
+    ctx.beginPath();
+    ctx.moveTo(cx + w * 0.10, cy + h * 0.20);
+    ctx.lineTo(cx + w * 0.26, cy + h * 0.46);
+    ctx.moveTo(cx - w * 0.10, cy + h * 0.22);
+    ctx.lineTo(cx - w * 0.02, cy + h * 0.46);
+    ctx.moveTo(cx + w * 0.52, cy - h * 0.18);
+    ctx.lineTo(cx + w * 0.80, cy - h * 0.42);
+    ctx.stroke();
+};
+
+/**
+ * A plant with a few leaves on a stem, rooted at baseY. The leaf fill is the caller's,
+ * because the whole point in some labs is that the leaves go yellow.
+ */
+export const drawLeafyPlant = (ctx: Ctx, cx: number, baseY: number, w: number, h: number,
+    leaf: string, ink: string) => {
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(1, w * 0.05);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, baseY);
+    ctx.lineTo(cx, baseY - h);
+    ctx.stroke();
+    const lw = Math.max(0.6, w * 0.035);
+    [[0.80, -1], [0.58, 1], [0.34, -1]].forEach(([f, side]) => {
+        const ly = baseY - h * f;
+        const len = w * 0.52 * (0.7 + f * 0.4);
+        ctx.beginPath();
+        ctx.moveTo(cx, ly);
+        ctx.bezierCurveTo(cx + side * len * 0.4, ly - h * 0.16,
+            cx + side * len * 0.9, ly - h * 0.12, cx + side * len, ly + h * 0.02);
+        ctx.bezierCurveTo(cx + side * len * 0.8, ly + h * 0.12,
+            cx + side * len * 0.35, ly + h * 0.10, cx, ly);
+        ctx.closePath();
+        paint(ctx, leaf, ink, lw);
+    });
+};
+
+/**
+ * A bee from above: a striped oval body, a head, two wings and a pair of antennae.
+ * `furry` roughens the body outline, because a furred thorax and a smooth one are what
+ * make two bees respond to a cold morning differently -- so a lab that is about the
+ * species being unalike can draw them unalike.
+ */
+export const drawBee = (ctx: Ctx, cx: number, cy: number, w: number, h: number,
+    fill: string, ink: string, furry: boolean) => {
+    const lw = Math.max(0.6, h * 0.06);
+    ctx.strokeStyle = ink;
+    ctx.fillStyle = '#ffffff';
+    // wings first, so the body sits over them
+    [-1, 1].forEach(side => {
+        ctx.beginPath();
+        ctx.ellipse(cx - w * 0.05, cy + side * h * 0.34, w * 0.26, h * 0.20,
+            side * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = Math.max(0.5, lw * 0.7);
+        ctx.stroke();
+    });
+    ctx.beginPath();
+    if (furry) {
+        const steps = 36;
+        for (let i = 0; i <= steps; i++) {
+            const a = (i / steps) * Math.PI * 2;
+            const rr = 1 + 0.10 * Math.sin(a * 11);
+            const x = cx + Math.cos(a) * w * 0.40 * rr;
+            const y = cy + Math.sin(a) * h * 0.30 * rr;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+    } else {
+        ctx.ellipse(cx, cy, w * 0.40, h * 0.30, 0, 0, Math.PI * 2);
+    }
+    paint(ctx, fill, ink, lw);
+    // stripes across the abdomen
+    ctx.lineWidth = Math.max(0.8, h * 0.08);
+    [-0.10, 0.12].forEach(f => {
+        ctx.beginPath();
+        ctx.moveTo(cx + w * f, cy - h * 0.24);
+        ctx.lineTo(cx + w * f, cy + h * 0.24);
+        ctx.stroke();
+    });
+    ctx.beginPath();
+    ctx.arc(cx + w * 0.45, cy, h * 0.17, 0, Math.PI * 2);
+    paint(ctx, ink, ink, lw);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(0.5, lw * 0.7);
+    ctx.lineCap = 'round';
+    [-1, 1].forEach(side => {
+        ctx.beginPath();
+        ctx.moveTo(cx + w * 0.52, cy + side * h * 0.08);
+        ctx.lineTo(cx + w * 0.72, cy + side * h * 0.28);
+        ctx.stroke();
+    });
+};
