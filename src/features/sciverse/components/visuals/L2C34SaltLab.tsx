@@ -68,11 +68,17 @@ export const L2C34SaltLab = ({ state, onStateChange }: Props) => {
             ctx.lineTo(left + fullW, zoneTop);
             ctx.stroke();
 
-            // the salt. One grain is a fixed mass, so the count IS the arithmetic and a
-            // learner can read the build-up off the picture without the number.
-            const perGrain = 2000;                       // kg of salt per drawn grain
+            // The salt. One dot is a fixed mass, so the count IS the arithmetic and a
+            // learner can read the build-up off the picture -- but only if something
+            // says what a dot is worth, which a reader asked for. A tonne a dot keeps
+            // the lattice legible across the whole dial: 2 dots after a year at 500
+            // mg/L, and 164 at the dial's worst corner. In kg, like the footer.
+            const perGrain = 1000;                       // kg of salt per drawn dot
             const grains = Math.max(0, Math.min(260, Math.round(total / perGrain)));
             const gr = Math.max(1.4, Math.min(zoneH * 0.035, 4));
+            // rows packed to the dots' own size, but never so tall that the deepest
+            // row would be cut off by the legend at the foot of the zone
+            const rowStep = Math.max(5, Math.min(gr * 3.2, (zoneH - 34) / 13));
             ctx.fillStyle = SALT;
             for (let i = 0; i < grains; i++) {
                 // a fixed lattice, never random: the picture must not change per frame
@@ -80,53 +86,69 @@ export const L2C34SaltLab = ({ state, onStateChange }: Props) => {
                 const row = Math.floor(i / 20);
                 const x = left + 8 + (col + 0.5) * ((fullW - 16) / 20)
                     + (row % 2 ? (fullW - 16) / 40 : 0);
-                const y = zoneTop + 7 + row * Math.max(5, (zoneH - 14) / 13);
-                if (y > artBase - 4) break;
+                const y = zoneTop + 7 + row * rowStep;
+                if (y > artBase - 26) break;
                 ctx.beginPath();
                 ctx.arc(x, y, gr, 0, Math.PI * 2);
                 ctx.fill();
             }
 
-            // water arriving and leaving again as vapour, which is why the salt stays
-            ctx.strokeStyle = WATER_INK;
-            ctx.lineWidth = 1.4;
-            ctx.lineCap = 'round';
-            const cols = Math.max(3, Math.floor(fullW / 60));
-            for (let i = 0; i < cols; i++) {
-                const x = left + (i + 0.5) * (fullW / cols);
-                ctx.beginPath();
-                ctx.moveTo(x, artTop + 8);
-                ctx.lineTo(x, zoneTop - 6);
-                ctx.stroke();
-            }
-            ctx.strokeStyle = VAPOUR;
-            ctx.lineWidth = 2.4;
-            for (let i = 0; i < cols; i++) {
-                const x = left + (i + 0.5) * (fullW / cols) + 9;
-                ctx.beginPath();
-                ctx.moveTo(x, zoneTop - 6);
-                ctx.bezierCurveTo(x + 7, zoneTop - 26, x - 7, zoneTop - 40, x + 4, artTop + 8);
-                ctx.stroke();
-            }
-
             // the crop, which is the verdict
+            const plantX = left + fullW * 0.84;
+            const plantW = Math.min(fullW * 0.20, 72);
             const plantH = Math.min((zoneTop - artTop) * 0.62, 110);
             if (plantH > 24 && !dying) {
-                drawLeafyPlant(ctx, left + fullW * 0.84, zoneTop, Math.min(fullW * 0.20, 72),
-                    plantH, stressed ? LEAF_BAD : LEAF_OK, stressed ? BAD : OK);
+                drawLeafyPlant(ctx, plantX, zoneTop, plantW, plantH,
+                    stressed ? LEAF_BAD : LEAF_OK, stressed ? BAD : OK);
             } else if (plantH > 24) {
                 // nothing grows: a bare stump, which is what a salted field looks like
                 ctx.strokeStyle = BAD;
                 ctx.lineWidth = 3;
                 ctx.beginPath();
-                ctx.moveTo(left + fullW * 0.84, zoneTop);
-                ctx.lineTo(left + fullW * 0.84, zoneTop - plantH * 0.26);
+                ctx.moveTo(plantX, zoneTop);
+                ctx.lineTo(plantX, zoneTop - plantH * 0.26);
                 ctx.stroke();
             }
 
-            outlineText(ctx, 'water in, vapour out', left + fullW * 0.30, artTop + 12,
-                'bold 11px monospace', WATER_INK, 'center', fullW * 0.56);
-            outlineText(ctx, 'salt stays in the root zone', left + fullW / 2,
+            // water arriving and leaving again as vapour, which is why the salt stays.
+            // Nothing is drawn across the crop, so its own label stays legible.
+            const cols = Math.max(3, Math.floor(fullW / 60));
+            const clearOfPlant = (x: number) => Math.abs(x - plantX) > plantW * 0.7;
+            ctx.lineCap = 'round';
+            for (let i = 0; i < cols; i++) {
+                const x = left + (i + 0.5) * (fullW / cols);
+                if (!clearOfPlant(x)) continue;
+                ctx.strokeStyle = WATER_INK;
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(x, artTop + 22);
+                ctx.lineTo(x, zoneTop - 6);
+                ctx.stroke();
+                ctx.strokeStyle = VAPOUR;
+                ctx.lineWidth = 2.4;
+                ctx.beginPath();
+                ctx.moveTo(x + 9, zoneTop - 6);
+                ctx.bezierCurveTo(x + 16, zoneTop - 26, x + 2, zoneTop - 40,
+                    x + 13, artTop + 22);
+                ctx.stroke();
+            }
+
+            // Every part of the picture named where it is. A reader watching dots
+            // appear had to assume they were salt, and the one label that said so sat
+            // at the bottom of the zone while the dots fill from the top.
+            outlineText(ctx, 'water in', left + fullW * 0.16, artTop + 12,
+                'bold 11px monospace', WATER_INK, 'center', fullW * 0.30);
+            outlineText(ctx, 'vapour out', left + fullW * 0.52, artTop + 12,
+                'bold 11px monospace', WATER_INK, 'center', fullW * 0.30);
+            if (plantH > 24) {
+                const cropTop = zoneTop - (dying ? plantH * 0.26 : plantH);
+                outlineText(ctx, 'the crop', plantX, cropTop - 7,
+                    'bold 11px monospace', dying || stressed ? BAD : OK, 'center',
+                    fullW * 0.30);
+            }
+            outlineText(ctx, 'the root zone', left + fullW / 2, artBase - 19,
+                'bold 11px monospace', SOIL, 'center', fullW - 10);
+            outlineText(ctx, 'one dot = 1,000 kg of salt', left + fullW / 2,
                 artBase - 5, 'bold 11px monospace', SOIL, 'center', fullW - 10);
 
             if (fit >= 1) {

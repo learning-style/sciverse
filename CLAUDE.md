@@ -703,6 +703,29 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**Label every part of a drawing, not only the one the lesson is about.** A reader moved
+L2C34's year dial, watched dots appear in the soil, and said *assume that is salt -- can
+you label that?* The lab did have a label, `salt stays in the root zone` -- at the
+**bottom** of the zone, while the dots fill from the **top**, so it never pointed at
+anything. And it named the dots without saying what one was worth, which is the same
+defect as L2P34's unlabelled band one commit earlier.
+
+The repair names all five parts where each one is: `water in` over the arrows coming
+down, `vapour out` over the curls going up, `the crop` over the plant (and over the
+**stump** when the field is dead, because the label had been sitting where a healthy
+plant's head would be), `the root zone` on the band, and **`one dot = 1,000 kg of salt`**,
+which turns the dots from a texture into a count. The reader's own instruction is the
+rule: **it is better to label every small detail in the visual**, and a label costs one
+of ten strings while an unexplained mark costs the whole picture.
+
+**Two things the labelling exposed that reading never would.** The dots were worth 2,000
+kg each, so the dial's worst corner drew **82** of a 260-slot lattice and the field never
+looked full; at 1,000 kg it draws 164, and the counts across the dial read 2, 18, 36, 164.
+And the lattice spaced its rows by `(zoneH - 14) / 13`, so in a tall zone twenty years of
+salt sat as two thin lines at the top of an empty band -- the rows are now packed to the
+**dots' own size**, bounded so the deepest row can never reach the legend at the foot.
+**A legend forces you to check the thing it is counting.**
+
 **A picture can show the start and the end of a calculation and leave out the step that
 explains it.** L2P34 drew two columns -- what the crop needs, and what the pump must send
 -- and a reader followed the lesson's own chain back at it: *needs 450, rain is already
