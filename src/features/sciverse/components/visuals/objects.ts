@@ -568,3 +568,77 @@ export const drawBee = (ctx: Ctx, cx: number, cy: number, w: number, h: number,
         ctx.stroke();
     });
 };
+
+/** A cloud: three overlapping lobes on a flat base, for anything that rains. */
+export const drawCloud = (ctx: Ctx, cx: number, cy: number, w: number, h: number,
+    fill: string, ink: string) => {
+    const r = h * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - w / 2, cy + r);
+    ctx.lineTo(cx + w / 2, cy + r);
+    ctx.arc(cx + w * 0.26, cy + r * 0.1, r * 0.78, 0.2, Math.PI * 1.25, true);
+    ctx.arc(cx, cy - r * 0.30, r * 0.95, Math.PI * 1.8, Math.PI * 1.1, true);
+    ctx.arc(cx - w * 0.28, cy + r * 0.1, r * 0.72, Math.PI * 1.85, Math.PI * 0.8, true);
+    ctx.closePath();
+    paint(ctx, fill, ink, Math.max(0.9, h * 0.05));
+};
+
+/**
+ * An ear of wheat: a central stem with grains in two offset columns and an awn off
+ * each one, which is the silhouette anybody recognises. Rooted at baseY.
+ */
+export const drawWheatEar = (ctx: Ctx, cx: number, baseY: number, w: number, h: number,
+    fill: string, ink: string) => {
+    const lw = Math.max(0.8, w * 0.045);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = lw * 1.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, baseY);
+    ctx.lineTo(cx, baseY - h);
+    ctx.stroke();
+    const rows = 7;
+    const earTop = baseY - h;
+    const earBot = baseY - h * 0.42;
+    const gw = w * 0.22;
+    const gh = (earBot - earTop) / rows * 1.5;
+    for (let k = 0; k < rows; k++) {
+        const y = earTop + ((earBot - earTop) * (k + 0.5)) / rows;
+        const taper = 0.45 + 0.55 * Math.min(1, k / (rows - 1) + 0.25);
+        [-1, 1].forEach(side => {
+            ctx.beginPath();
+            ctx.ellipse(cx + side * gw * 0.6 * taper, y, gw * taper, gh * 0.5,
+                side * 0.45, 0, Math.PI * 2);
+            paint(ctx, fill, ink, lw);
+            ctx.strokeStyle = ink;
+            ctx.lineWidth = lw * 0.7;
+            ctx.beginPath();
+            ctx.moveTo(cx + side * gw * taper, y - gh * 0.25);
+            ctx.lineTo(cx + side * gw * taper * 2.1, y - gh * 1.3);
+            ctx.stroke();
+        });
+    }
+};
+
+/** A ladybird from above: a round shell, a line down it, spots, and a head. */
+export const drawLadybird = (ctx: Ctx, cx: number, cy: number, r: number,
+    fill: string, ink: string) => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    paint(ctx, fill, ink, Math.max(0.8, r * 0.1));
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(0.8, r * 0.11);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - r);
+    ctx.lineTo(cx, cy + r);
+    ctx.stroke();
+    ctx.fillStyle = ink;
+    [[-0.45, -0.30], [0.45, -0.30], [-0.42, 0.38], [0.42, 0.38]].forEach(([fx, fy]) => {
+        ctx.beginPath();
+        ctx.arc(cx + fx * r, cy + fy * r, r * 0.17, 0, Math.PI * 2);
+        ctx.fill();
+    });
+    ctx.beginPath();
+    ctx.arc(cx, cy - r * 0.92, r * 0.42, Math.PI, Math.PI * 2);
+    ctx.fill();
+};

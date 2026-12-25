@@ -352,6 +352,9 @@ import { getL3B32Script } from './l3b32-the-damage-is-the-repair';
 import { getL3P33Script } from './l3p33-where-the-rest-goes';
 import { getL3C33Script } from './l3c33-the-element-that-runs-out';
 import { getL3B33Script } from './l3b33-different-beats-many';
+import { getL2P34Script } from './l2p34-water-in-millimetres';
+import { getL2C34Script } from './l2c34-the-salt-left-behind';
+import { getL2B34Script } from './l2b34-when-not-to-spray';
 import { getL3P16Script } from './l3p16-making-a-field';
 import { getL3C16Script } from './l3c16-why-magnets-stay';
 import { getL3B16Script } from './l3b16-the-compass-that-cannot-say-north';
@@ -1480,6 +1483,9 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l3p33': getL3P33Script,
     'l3c33': getL3C33Script,
     'l3b33': getL3B33Script,
+    'l2p34': getL2P34Script,
+    'l2c34': getL2C34Script,
+    'l2b34': getL2B34Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -2095,6 +2101,9 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'l3p33', title: 'Where the Rest Goes', subtitle: 'Three fractions, and the soil gets thirteen times what the next level up gets', discipline: 'physics', bigIdea: 33, bigIdeaTitle: 'How Do Ecosystems Support Human Life?', icon: '🌾', accentColor: 'indigo', crossLinks: ['l2p33', 'l3c33'], level: 3 },
     { id: 'l3c33', title: 'The Element That Runs Out First', subtitle: 'A decomposer needs nitrogen too, so the break-even is 25 parts carbon to 1', discipline: 'chemistry', bigIdea: 33, bigIdeaTitle: 'How Do Ecosystems Support Human Life?', icon: '🍂', accentColor: 'emerald', crossLinks: ['l2c33', 'l3p33'], level: 3 },
     { id: 'l3b33', title: 'Different Beats Many', subtitle: 'The steadiness has a ceiling, and it is one over how alike they are', discipline: 'biology', bigIdea: 33, bigIdeaTitle: 'How Do Ecosystems Support Human Life?', icon: '🐝', accentColor: 'rose', crossLinks: ['l2b33', 'l3c33'], level: 3 },
+    { id: 'l2p34', title: 'Water in Millimetres', subtitle: 'A depth is litres per square metre, and efficiency buys land', discipline: 'physics', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '💧', accentColor: 'indigo', crossLinks: ['p34', 'l2c34'], level: 2 },
+    { id: 'l2c34', title: 'The Salt Left Behind', subtitle: 'Water leaves as vapour and the salt cannot follow it', discipline: 'chemistry', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '🧂', accentColor: 'emerald', crossLinks: ['c34', 'l2p34'], level: 2 },
+    { id: 'l2b34', title: 'When Not to Spray', subtitle: 'The break-even infestation, and why the spray you skip matters', discipline: 'biology', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '🐞', accentColor: 'rose', crossLinks: ['b34', 'l2c34'], level: 2 },
     { id: 'l3b23', title: 'Why the Edge Does the Work', subtitle: 'One rule for every shape: the largest circle that fits', discipline: 'biology', bigIdea: 23, bigIdeaTitle: 'How Do Materials Break and Recover?', icon: '⭕', accentColor: 'rose', crossLinks: ['l2b23', 'l3c23'], level: 3 },
     { id: 'l3p19', title: 'Why the Ground Stops Drinking', subtitle: 'Dry soil pulls, but the pull has further to reach', discipline: 'physics', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🪨', accentColor: 'indigo', crossLinks: ['l2p19', 'p19'], level: 3 },
     { id: 'l3c19', title: 'Why Nitrate Is the One That Leaves', subtitle: 'Soil grips positive ions and repels nitrate', discipline: 'chemistry', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🌱', accentColor: 'emerald', crossLinks: ['l2c19', 'l3p19'], level: 3 },

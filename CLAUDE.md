@@ -703,6 +703,59 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**Big Idea 34's collision scan killed two designs out of three, and that is the entry
+worth keeping.** Its listed ground is irrigation, fertiliser and pests, and almost none
+of it was free. **Big Idea 19 owns the soil arithmetic**: L2P19 is `runoff = rainfall
+rate - infiltration rate` in mm/h, and L2C19 is `fertiliser to apply = what the crop
+takes away / the share the plants catch`, with the 120 kg/ha surplus. **Big Idea 9 owns
+the bag**: L2C9 is the N-P-K percentages and L3C9 is the oxide numbers, P2O5 at 62/142
+and K2O at 78/94. So the runoff lesson and the fertiliser-label lesson were both already
+written, by Big Ideas whose questions are *how does soil support life* and *how do things
+grow*. Big Idea 15 owns the Haber process and Big Idea 33 had just taken pollinators.
+
+**The way out was in the title.** Big Idea 34 asks *How Do Farms Feed a Growing World?*
+-- which is a question about **people**, not about soil -- so the trio became the three
+numbers a farmer uses to decide **where to stop**, and all three turned out to be
+divisions: `need / efficiency`, `salt in / salt the drainage carries`,
+`spray cost / what one pest costs`. **Check the title's own words before assuming a Big
+Idea's ground is taken; the overlap is usually with the topic and not with the question.**
+
+**L2P34's unit is the lesson.** Irrigation is measured as a **depth** because what a crop
+loses happens at a surface, so a depth already means litres per square metre -- 1 mm over
+a hectare is **10 m3, or 10,000 litres** -- and two farms of different sizes become
+comparable. Then efficiency **divides** when you work backwards from the roots, and a
+fixed allocation of 500,000 m3 waters **138 hectares by sprinkler and 225 by drip**.
+**Efficiency does not save water on a farm, it grows more food with the water there
+already is**, which is the Big Idea's question answered in one line.
+
+**L2C34 then reverses L2P34 while keeping all of its figures**, which is the L3B21 move
+at Level 2. Irrigation water is a **solution**: at 500 mg/L the sprinkler farm's 3,640 m3
+brings **1,820 kg of salt a hectare a year**, and water leaves as vapour so **none of it
+can follow**. The only exit is drainage -- the thing L2P34 called waste. At steady state
+the share that must drain is `500 / 2,500 = 0.20`, so **the best possible efficiency is
+80% and drip's 90% is already past it**. The sprinkler's inefficiency was doing **two**
+jobs and only one was being measured. **An efficiency measured against one thing is not
+an efficiency**, and that sentence is worth reaching for whenever a lesson scores
+something out of 100.
+
+**L2B34 derives a published constant instead of quoting one.** `threshold = cost of
+spraying / what one pest costs` = `25 / (0.030 t x GBP 200)` = **4.2 aphids per ear**,
+and the figure cereal farmers actually use, from years of field trials, is about **5**.
+The arithmetic never saw it and landed on it. That is worth far more than being handed
+the 5, and it is the opposite of the L2C22 failure -- here the constant is *derived* and
+the measurement *confirms* it.
+
+**Three process notes.** A **shell** heredoc has the Python-heredoc newline trap too: a
+line break typed inside a `hint:` string went in as a real newline, and `check-syntax`
+reported it on the first run, which is the fourth time that family has been caught before
+CI rather than by it. **Two explore bullets named dial values the sliders cannot reach**
+-- 1,500 mg/L for a five-year failure that really needs 950, and a GBP 167 grain price on
+a dial that steps by 25 -- both found by enumerating the reachable set, which is now
+routine and has never once come back empty. And **L2B34's money bars were scaled to the
+dial's maximum**, which left both of them as slivers at the setting a learner starts on;
+scaling to whichever bar is taller keeps the ratio, which is the only thing the picture
+is for.
+
 **Big Idea 33's Level 2 predates the *still standing* convention, so there was nothing to
 answer and the trio had to be mined instead of read.** What worked was to find the
 quantity each Level 2 lesson gave a **single number** to -- an efficiency, a decomposition
