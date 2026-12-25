@@ -1356,6 +1356,33 @@ The word-presence check passes them, because the lesson echoes them once. If a
 word on the canvas is not the plain name of the thing, it is jargon -- say
 *share*, or name the quantity.
 
+**A gauge whose two ends name two different nouns cannot be read at all.** L2C33's bar
+ran `Sink: losing` against `Source: gaining`, and a reader asked the only question
+available: *which one is the sink?* Both ends were true and neither said what the bar was
+measuring, because **sink** and **source** are two nouns rather than two ends of one
+quantity. The rule already in this file -- both ends say the same kind of thing -- is not
+only about sentence shape: it means they must be **the same quantity, differing in one
+word**. The repair names the quantity in the caption and lets the ends be the two
+directions it can go: `Which Way the Carbon Goes`, `to the plants` against `to the air`.
+The words *sink* and *source* keep their job in the line underneath, where each can say
+what it means -- `a carbon sink: the air loses` -- and that is where a verdict belongs.
+
+**And the same reader's second complaint was a word the canvas said six times without
+ever defining: *job*.** L2B33's lab was *the job*, *Species Doing the Job*, *Chance the
+Job Still Gets Done* -- an abstraction standing where the lesson had a concrete example
+all along. The lesson's job is **pollination**, so the canvas says that, the twelve dots
+are drawn as **bees**, and the note names a **honeybee**, a **bumblebee** and a
+**hoverfly**. **A lab that generalises further than its lesson does has lost something
+for nothing**: the formula is still general, and only the picture had to be specific.
+
+Cutting that lab's abstraction also cleared two standing findings for free. L2C33 was at
+**13 strings on the stage**, three of which said what the picture already said -- the
+arrows point out of the air and into it, and the gauge now reads *to the plants* against
+*to the air* in the same words. Dropping them took it to 10 and removed the wall-of-text
+finding, and shortening two footers took the readability backlog from 340 to 337.
+**A string that duplicates the geometry is the cheapest one to cut**, and it is usually
+the one a reader was tripping over.
+
 **A gauge must say what is good, not just how big.** "Reflects 99.90%" tells a
 visual-only learner nothing about whether that is success or failure -- and in
 L3B22 it is failure, because nothing gets past and there is no scan, while the

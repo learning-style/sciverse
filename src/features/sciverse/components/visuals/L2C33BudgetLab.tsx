@@ -30,8 +30,7 @@ export const L2C33BudgetLab = ({ state, onStateChange }: Props) => {
         ctx.strokeStyle = '#0369a1';
         ctx.lineWidth = 2;
         ctx.strokeRect(boxX, airY, boxW, boxH);
-        outlineText(ctx, 'the air', safeRight / 2, airY + 20, 'bold 15px monospace', '#0c4a6e', 'center', boxW - 12);
-        outlineText(ctx, 'the reservoir we are tracking', safeRight / 2, airY + 36, 'bold 11px monospace', '#0c4a6e', 'center', boxW - 12);
+        outlineText(ctx, 'the air', safeRight / 2, airY + 28, 'bold 15px monospace', '#0c4a6e', 'center', boxW - 12);
 
         // The plants-and-soil reservoir
         ctx.fillStyle = '#bbf7d0';
@@ -69,33 +68,33 @@ export const L2C33BudgetLab = ({ state, onStateChange }: Props) => {
         // Each flux is labelled with what it is, how big it is, and which way it
         // goes. A bare number here reads as an amount of carbon rather than a
         // flow, which is exactly the confusion the lesson is trying to remove.
-        const labelW = boxW * 0.46;
-        outlineText(ctx, 'photosynthesis', downX, midY - 22, 'bold 12px monospace', '#b91c1c', 'center', labelW);
-        outlineText(ctx, `${photo.toFixed(1)} kg carbon per m² per year`, downX, midY - 6, 'bold 12px monospace', '#b91c1c', 'center', labelW);
-        outlineText(ctx, 'OUT OF the air', downX, midY + 10, 'bold 11px monospace', '#b91c1c', 'center', labelW);
-        outlineText(ctx, 'respiration + decay', upX, midY - 22, 'bold 12px monospace', '#166534', 'center', labelW);
-        outlineText(ctx, `${decomp.toFixed(1)} kg carbon per m² per year`, upX, midY - 6, 'bold 12px monospace', '#166534', 'center', labelW);
-        outlineText(ctx, 'INTO the air', upX, midY + 10, 'bold 11px monospace', '#166534', 'center', labelW);
+        const labelW = boxW * 0.48;
+        outlineText(ctx, 'photosynthesis', downX, midY - 14, 'bold 12px monospace', '#b91c1c', 'center', labelW);
+        outlineText(ctx, `${photo.toFixed(1)} kg a year`, downX, midY + 2, 'bold 12px monospace', '#b91c1c', 'center', labelW);
+        outlineText(ctx, 'respiration + decay', upX, midY - 14, 'bold 12px monospace', '#166534', 'center', labelW);
+        outlineText(ctx, `${decomp.toFixed(1)} kg a year`, upX, midY + 2, 'bold 12px monospace', '#166534', 'center', labelW);
 
         const statusLine = net < -0.05
-            ? 'carbon sink -- the air is losing carbon'
+            ? 'a carbon sink: the air loses'
             : net > 0.05
-                ? 'carbon source -- the air is gaining carbon'
-                : 'steady state -- the air is neither losing nor gaining';
-        outlineText(ctx, 'a flux is a flow per year, not an amount stored',
-            safeRight / 2, stageBottom - 46, 'bold 11px monospace', '#334155', 'center', safeRight - 30);
-        outlineText(ctx, `net change in the air = ${decomp.toFixed(1)} - ${photo.toFixed(1)} = ${net > 0 ? '+' : ''}${net.toFixed(1)} kg carbon per year`,
-            safeRight / 2, stageBottom - 28, 'bold 13px monospace', '#0f172a', 'center', safeRight - 30);
+                ? 'a carbon source: the air gains'
+                : 'steady state: no change';
+        // the direction named in the same words as the gauge's two ends, so the bar
+        // and the line underneath it cannot be read as two different quantities
+        const flow = Math.abs(net) < 0.005
+            ? 'the air neither loses nor gains'
+            : `${Math.abs(net).toFixed(1)} kg a year to the ${net < 0 ? 'plants' : 'air'}`;
+        outlineText(ctx, flow,
+            safeRight / 2, stageBottom - 34, 'bold 12px monospace', '#0f172a', 'center', safeRight - 30);
         // The status is always shown with what it means for the AIR, because
         // "sink" reads backwards when you are watching the land fill up.
-        outlineText(ctx, statusLine, safeRight / 2, stageBottom - 10,
+        outlineText(ctx, statusLine, safeRight / 2, stageBottom - 14,
             'bold 12px monospace', net > 0.05 ? '#166534' : net < -0.05 ? '#b91c1c' : '#334155',
             'center', safeRight - 30);
 
-        fitText(ctx, `After 50 years: the air ${net < -0.005 ? 'loses' : net > 0.005 ? 'gains' : 'neither loses nor gains'} ${Math.abs(overFifty) < 0.5 ? '' : Math.abs(overFifty).toFixed(0) + ' kg'} of carbon per square metre`,
+        fitText(ctx, `${Math.abs(overFifty).toFixed(0)} kg moved in 50 years`,
             safeRight / 2, 94, safeRight - 24, 16);
-        fitText(ctx, 'net change = into the air - out of the air; whatever the air loses, the land gains',
-            safeRight / 2, 118, safeRight - 24, 13);
+        fitText(ctx, 'carbon: the air and the plants', safeRight / 2, 118, safeRight - 24, 13);
 
         const note = net < -0.05
             ? 'Photosynthesis pulls out more than decay puts back, so the air is losing carbon. This land is a carbon sink.'
@@ -105,9 +104,9 @@ export const L2C33BudgetLab = ({ state, onStateChange }: Props) => {
         return {
             meter: {
                 fraction: Math.max(0, Math.min(1, (net + 1.8) / 3.6)),
-                caption: 'Carbon Source or Carbon Sink',
-                low: 'Sink: losing',
-                high: 'Source: gaining',
+                caption: 'Which Way the Carbon Goes',
+                low: 'to the plants',
+                high: 'to the air',
                 // Asserted as a tuple: drawScene is a standalone const, so the
                 // contextual type from LabFooter never reaches this literal and it
                 // would otherwise infer as string[].
