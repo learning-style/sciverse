@@ -779,6 +779,17 @@ written for. It is **scoped to `components/visuals/`**, because the shared `stri
 mangles apostrophes inside double-quoted lesson prose and 14 lesson files then report
 `ATP`, `SET_VISUAL` and `THAT`, every one legal.
 
+**And the second red build was a second thing no checker looked for, in a class the same
+checker already covered.** `const blades = 7` gives tsc the literal type `7`, so
+`blades === 1` is **TS2367** -- the identical rejection `check-unused.py` had been
+catching for two years in its ternary form (`const puffs = warmer ? 5 : 2` compared with
+1). The union case was checked and the **one-literal** case was not. It is now, and the
+trap in writing it is that the left operand must be the **whole** side: a naive match
+reads `(i + 1) % perRow !== 0` as `perRow !== 0` and reports a legal line. Python's
+lookbehind is fixed-width, so the prefix has to be read and tested rather than matched.
+**When a checker catches a shape, ask what the degenerate case of that shape looks
+like** -- one literal is the degenerate case of two, and it is the commoner mistake.
+
 **An arrow placed between two objects has to clear the larger one at its largest
 setting.** L3C33's nitrogen arrow ran from the heap to the plant and collided with the
 plant's highest leaf, whose reach grows with the plant -- invisible in the file, obvious in

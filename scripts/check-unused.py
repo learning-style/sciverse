@@ -125,6 +125,24 @@ def check(path):
                                 + cmp_m.group(1) + ' (line '
                                 + str(t[:cmp_m.start()].count('\n') + 1)
                                 + '): tsc rejects that comparison')
+    # the same defect with ONE literal instead of two: `const blades = 7` has the
+    # literal type 7, so `blades === 1` is TS2367 as surely as a union is. It went
+    # red on the build after the union form was already being checked for.
+    # The left operand must be the whole side -- `(i + 1) % perRow !== 0` is legal
+    # and a naive match reads it as `perRow !== 0`.
+    for m in re.finditer(r'\b(?:const)\s+([A-Za-z_]\w*)\s*=\s*(-?\d+(?:\.\d+)?)\s*;', t):
+        nm, val = m.group(1), m.group(2)
+        for cmp_m in re.finditer(r'\b' + re.escape(nm) + r'\s*(?:===|!==)\s*'
+                                 r'(-?\d+(?:\.\d+)?)\b', t):
+            # Python lookbehind is fixed width, so read the prefix and test it here
+            before = t[:cmp_m.start()].rstrip()
+            if before and before[-1] in '%*/+-':
+                continue
+            if cmp_m.group(1) != val:
+                problems.append("'" + nm + "' is always " + val
+                                + ' but is compared with ' + cmp_m.group(1))
+                break
+
     # Lab components only. Lesson files are prose in double-quoted strings full of
     # apostrophes, which the shared strip() mangles, so ATP and SET_VISUAL survive
     # into the scan as bare words -- 14 of them, every one legal. A checker that
@@ -133,6 +151,7 @@ def check(path):
         for name in undeclared_caps(raw):
             problems.append('used but declared nowhere in this file: ' + name)
     return problems
+
 
 
 def undeclared_caps(src):
@@ -178,6 +197,11 @@ SELFTEST = [
     ('const n: number = warmer ? 5 : 2;\nif (n === 1) { go(); }\nuse(n);', 0),
     # arithmetic use, never compared
     ('const dir = warmer ? -1 : 1;\nconst y = base + dir * 10;\nuse(y);', 0),
+    # one literal rather than two: tsc rejects this just as hard
+    ('const blades = 7;\nconst f = blades === 1 ? 0 : 2;\nuse(f);', 1),
+    ('const blades = 7;\nconst f = blades === 7 ? 0 : 2;\nuse(f);', 0),
+    # the left operand is an expression, not the constant
+    ('const perRow = 11;\nif ((i + 1) % perRow !== 0) { go(); }\nuse(perRow);', 0),
 ]
 
 # the real failure, and the shapes that must stay quiet. A scan that reports a

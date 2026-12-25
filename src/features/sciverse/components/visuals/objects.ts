@@ -433,7 +433,7 @@ export const drawGrassTuft = (ctx: Ctx, cx: number, baseY: number, w: number, h:
     ctx.lineCap = 'round';
     const blades = 7;
     for (let k = 0; k < blades; k++) {
-        const f = blades === 1 ? 0 : k / (blades - 1) - 0.5;        // -0.5 .. 0.5
+        const f = k / (blades - 1) - 0.5;                           // -0.5 .. 0.5
         const tall = h * (1 - Math.abs(f) * 0.85);
         ctx.lineWidth = Math.max(0.9, w * 0.035);
         ctx.beginPath();
