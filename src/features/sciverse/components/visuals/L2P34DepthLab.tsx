@@ -98,26 +98,48 @@ export const L2P34DepthLab = ({ state, onStateChange }: Props) => {
                     cw, cw * 0.46, '#ffffff', RAIN_INK);
             }
 
-            outlineText(ctx, 'the crop needs ' + NEED + ' mm', needX,
-                needTop - 7, 'bold 11px monospace', INK, 'center', fullW * 0.46);
-            outlineText(ctx, 'pumped ' + Math.round(pumped) + ' mm', pumpX,
-                soilTop - pumped * mmToPx - 7, 'bold 11px monospace', MUTED, 'center', fullW * 0.46);
-            if (rain * mmToPx >= 13) {
-                outlineText(ctx, 'rain ' + rain + ' mm', needX, soilTop - rain * mmToPx / 2 + 4,
-                    'bold 11px monospace', RAIN_INK, 'center', colW + 10);
-            }
-            if (irr * mmToPx >= 13) {
-                outlineText(ctx, 'to the roots', pumpX, gotTop + irr * mmToPx / 2 + 4,
-                    'bold 11px monospace', '#ffffff', 'center', colW + 10);
-            }
-            if (lost * mmToPx >= 13) {
-                outlineText(ctx, 'lost on the way', pumpX, gotTop - lost * mmToPx / 2 + 4,
-                    'bold 11px monospace', MUTED, 'center', colW + 16);
+            // A reader followed the lesson's own chain -- needs 450, rain gives 250,
+            // so pump 200, which at 55% is 364 -- and could not find the 200 anywhere
+            // on the picture. The drawing jumped from 450 to 364 with the step that
+            // explains it missing. So the need is a line across both columns, each
+            // band carries its own number, and the row underneath is the subtraction.
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.moveTo(left, needTop);
+            ctx.lineTo(left + fullW, needTop);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            outlineText(ctx, 'the crop needs ' + NEED + ' mm', left + fullW / 2,
+                needTop - 6, 'bold 11px monospace', INK, 'center', fullW - 8);
+
+            // the pumped total, in a fixed slot at the top right rather than riding its
+            // own column. Following the column made it collide with the need line
+            // wherever the two happen to top out together -- near rain = 450 x (1 - eff),
+            // which is 25 of the 204 reachable settings -- and suppressing it there lost
+            // the headline figure on an eighth of the dial.
+            if (avail > 90) {
+                outlineText(ctx, 'pump ' + Math.round(pumped) + ' mm', left + fullW - 2,
+                    artTop + 12, 'bold 11px monospace', MUTED, 'right', fullW * 0.44);
             }
 
+            // each band says what it is and how big, inside its own column's width
+            const inBand = (cx: number, mid: number, mm: number, text: string, col: string) => {
+                if (mm * mmToPx < 13) return;
+                outlineText(ctx, text, cx, mid + 4, 'bold 11px monospace', col,
+                    'center', fullW * 0.36);
+            };
+            inBand(needX, soilTop - rain * mmToPx / 2, rain, 'rain ' + rain, RAIN_INK);
+            inBand(needX, rainTop - irr * mmToPx / 2, irr, 'short ' + irr, '#ffffff');
+            inBand(pumpX, soilTop - irr * mmToPx / 2, irr, 'same ' + irr, '#ffffff');
+            inBand(pumpX, gotTop - lost * mmToPx / 2, lost,
+                'lost ' + Math.round(lost), MUTED);
+
             if (fit >= 1) {
-                outlineText(ctx, 'the roots get the same share',
-                    safeRight / 2, artBase + 13, 'bold 11px monospace', GOT, 'center', safeRight - 24);
+                outlineText(ctx, NEED + ' - ' + rain + ' = ' + irr + ' mm to pump',
+                    safeRight / 2, artBase + 13, 'bold 11px monospace',
+                    GOT, 'center', safeRight - 24);
             }
         }
 

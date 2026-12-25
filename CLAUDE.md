@@ -703,6 +703,34 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**A picture can show the start and the end of a calculation and leave out the step that
+explains it.** L2P34 drew two columns -- what the crop needs, and what the pump must send
+-- and a reader followed the lesson's own chain back at it: *needs 450, rain is already
+250, so pump only 200, which at 55% comes to 364*. Every one of those numbers was in the
+lesson. **Only 450 and 364 were on the drawing.** The 200 was there as a band with the
+label *to the roots* and no figure on it, so the picture jumped from the first number to
+the last with the subtraction invisible.
+
+The repair is to make the artwork carry the same four steps in the same order: a **dashed
+line** across both columns at the crop's 450, the rain band labelled with its own figure,
+the band above it marked **short 200**, and the matching band in the second column marked
+**same 200** so the two are visibly one quantity. Then the row under the drawing is
+`450 - 250 = 200 mm to pump` and the footer is `200 / 0.55 = 364 mm` -- **two lines, two
+operations, in the order the reader said them.**
+
+**The test this failed is not whether every number is present but whether the steps
+between them are.** A band whose label names what it is (*to the roots*) and not how big
+it is leaves the arithmetic to be taken on trust, which is the one thing a lab is for.
+**Label a band with its quantity, not only with its role** -- and where a lesson states a
+chain, check that the drawing can be read in the same order.
+
+**A headline label that follows its own column will collide where two columns meet.**
+The pumped total sat at the top of its bar, and the two bars top out together whenever
+`rain = 450 x (1 - efficiency)` -- **25 of the 204 reachable settings**. Suppressing the
+label there lost the headline figure on an eighth of the dial, so it went into a fixed
+slot at the top right instead. That is the converging-label rule again, with the moving
+thing being a bar rather than a drawing.
+
 **A second control panel landed on top of six new labs, and no checker could see it
 because it is not in the lab.** `LessonShell` renders a floating `LessonControlDock` --
 a white card reading *Lab Controls / Reset Visual* -- for any lesson whose visual has no
