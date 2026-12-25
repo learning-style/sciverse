@@ -119,20 +119,20 @@ export const L2C33BudgetLab = ({ state, onStateChange }: Props) => {
     return (
         <LabCanvas
             title="The Carbon Budget"
-            readout={({ raw }) => `Photosynthesis pulls ${(Math.round(raw) / 10).toFixed(1)} kg of carbon out of the air, per square metre each year`}
+            readout={({ raw }) => `Photosynthesis takes ${(Math.round(raw) / 10).toFixed(1)} kg of carbon to the plants, per square metre each year`}
             controlLabel="Photosynthesis"
             controlKey="photosynthesis"
             controlMin={2}
             controlMax={20}
             controlInitial={12}
-            controlDisplay={raw => `${(Math.round(raw) / 10).toFixed(1)} kg of carbon OUT OF the air, per m² per year`}
+            controlDisplay={raw => `${(Math.round(raw) / 10).toFixed(1)} kg of carbon to the plants, per m² per year`}
             control2={{
                 label: 'Decomposition',
                 key: 'decomposition',
                 min: 2,
                 max: 20,
                 initial: 12,
-                display: raw => `${(Math.round(raw) / 10).toFixed(1)} kg of carbon INTO the air, per m² per year`,
+                display: raw => `${(Math.round(raw) / 10).toFixed(1)} kg of carbon to the air, per m² per year`,
             }}
             accent="emerald"
             sky={['#f0f9ff', '#f8fafc']}
