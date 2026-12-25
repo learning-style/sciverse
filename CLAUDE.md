@@ -703,6 +703,31 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**A second control panel landed on top of six new labs, and no checker could see it
+because it is not in the lab.** `LessonShell` renders a floating `LessonControlDock` --
+a white card reading *Lab Controls / Reset Visual* -- for any lesson whose visual has no
+controls of its own, and it decided that from `LESSONS_WITH_NATIVE_CONTROLS`, **a
+hand-kept set of 334 lesson ids**. Every LabCanvas lab has to be added to it by hand, and
+the only six labs missing were the six shipped in this session: Big Idea 33's Level 3 and
+Big Idea 34's Level 2. The dock is positioned `absolute left-3 bottom-3`, so it sat
+across the meter bar, and a reader sent a screenshot of it.
+
+**The fix is the one CLAUDE.md already applies to the checkers' STOP lists: derive it,
+do not keep a second copy.** Every entry in `extendedLabs.ts` is a LabCanvas lab with its
+own panel, so the condition is now
+`!LESSONS_WITH_NATIVE_CONTROLS.has(lesson.id) && !ExtendedLab`, and the set is left to
+cover the 96 Level 1 labs that are paired through the ternary chain instead. **A list that
+must be updated every time a lab is added will be out of date by exactly the labs you
+added last**, which is the worst possible set to be wrong about -- they are the ones
+nobody has looked at yet.
+
+**One related thing is reported rather than changed.** The effect that injects the
+*Adjust one control at a time* hint is called `normalizeLevel1Ui` and is gated on
+`lesson.bigIdea >= 21` rather than on the **level**, so it runs on every Level 2 and
+Level 3 lesson from Big Idea 21 up. It is harmless today -- `LEVEL1_MAX_VISIBLE_CONTROLS`
+is 2, which is what those labs have -- but it prepends Level 1 copy to their control
+panels, and the gate is a Big Idea number standing where a level belongs.
+
 **Big Idea 34's collision scan killed two designs out of three, and that is the entry
 worth keeping.** Its listed ground is irrigation, fertiliser and pests, and almost none
 of it was free. **Big Idea 19 owns the soil arithmetic**: L2P19 is `runoff = rainfall

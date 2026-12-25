@@ -111,6 +111,10 @@ const DISCIPLINE_CONFIG = {
     biology: { icon: Dna, color: 'text-rose-600', bg: 'bg-rose-500/10', border: 'border-rose-500/30', accent: 'rose' },
 } as const;
 
+// Lessons whose visual draws its own controls, so the shell must not add a second
+// floating dock over the top of it. Every lab in extendedLabs.ts is one of these and is
+// covered automatically at the point of use; this list is the Level 1 labs, which are
+// paired through the ternary chain below and are not in that map.
 const LESSONS_WITH_NATIVE_CONTROLS = new Set([
     'p1', 'c1', 'p2', 'c2', 'b2',
     'p3', 'c3', 'b3',
@@ -865,7 +869,12 @@ export const LessonShell = () => {
 
                     {enhancement && <LessonDepthCard enhancement={enhancement} />}
 
-                    {!LESSONS_WITH_NATIVE_CONTROLS.has(lesson.id) && (
+                    {/* The dock is for a lesson whose visual has no controls of its own.
+                        Every LabCanvas lab draws its own panel, so the test is derived
+                        from the lab map rather than read off the hand-kept list below --
+                        that list had fallen six labs behind, and the dock was landing on
+                        top of their meters. A derived test cannot fall behind. */}
+                    {!LESSONS_WITH_NATIVE_CONTROLS.has(lesson.id) && !ExtendedLab && (
                         <LessonControlDock onResetVisual={handleResetVisual} />
                     )}
 
