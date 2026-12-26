@@ -703,6 +703,35 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**An unexpanded acronym is still an unexplained word, and a currency code is the easiest
+one to miss.** A reader asked what **GBP** meant in L2B34. It was there **80 times** --
+60 in the lesson, 15 in the assessment, 5 on the canvas -- and expanded nowhere, against
+the standing rule that every acronym is expanded at its first use in each lesson. It was
+also the only currency code in the corpus; every other lesson says *dollars*. The fix was
+both halves: the symbol **£** everywhere, which is shorter on a canvas where characters
+are scarce, and one sentence of prose at first use saying it means **pounds**.
+
+**The checker had been quietly preferring the worse of the two.** `check-visual`'s unit
+rule accepts a unit, a superscript, `%`, `x`/`times`/`per`, **or any naming word of three
+letters** -- so `25 GBP` passed on the three letters of the code and `£25` failed, because
+the symbol was not in `UNITISH` or `UNITY`. A currency symbol is a unit of money exactly
+as `mm` is a unit of length, so `£`, `$` and `€` are now units, with both directions
+pinned: a pound row quiet, a dollar row quiet, a bare `damage = 12` still caught. **A rule
+written for physical units will reward an abbreviation over a symbol unless it is told
+otherwise, and the abbreviation is the one that then needs a paragraph of prose.**
+
+**A corpus scan for the same defect was worth running and is not worth shipping.** Every
+all-caps token of 2 to 6 letters in lesson prose, filtered against the corpus's own
+lower-case word counts (so `MORE` and `NOT` drop out as emphasis) and against neighbouring
+digits and subscripts (so `CO`, `NH` and `HCO` drop out as formula fragments), then tested
+for a nearby run of words whose initials spell it. It reports **23 lessons**, of which
+**22 are false positives** -- `WHOOSH`, `BRRR` and `OUCH` are noises, `AUG`, `UGG` and
+`GCT` are codons, `LASIK`, `SMAP` and `LEGO` are names. The twenty-third was real: L3B32's
+closing summary table said **VOC** and **NOx**, both borrowed from the chemistry lesson
+and neither expanded in the biology one. **At 22 false positives it stays a scan and does
+not become a checker**, but it found the thing it was written for, which is what a one-off
+scan is for.
+
 **Label every part of a drawing, not only the one the lesson is about.** A reader moved
 L2C34's year dial, watched dots appear in the soil, and said *assume that is salt -- can
 you label that?* The lab did have a label, `salt stays in the root zone` -- at the

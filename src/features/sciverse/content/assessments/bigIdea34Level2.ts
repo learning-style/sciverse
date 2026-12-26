@@ -45,11 +45,11 @@ export const bigIdea34Level2Assessment: AssessmentData = {
             id: 3,
             difficulty: 'easy',
             discipline: 'biology',
-            question: 'There are 2 aphids on an average wheat ear. Each aphid per ear costs about GBP 6 of grain per hectare, and spraying costs GBP 25 per hectare. What should the farmer do?',
-            options: ['Spray — the aphids will multiply, so dealing with them early is always cheaper', 'Spray — any damage at all is worth preventing', 'Spray half the field as a compromise', 'Not spray — the damage is GBP 12 and the spray is GBP 25, so spraying makes the loss bigger'],
+            question: 'There are 2 aphids on an average wheat ear. Each aphid per ear costs about £6 of grain per hectare -- the £ sign means pounds, the British unit of money -- and spraying costs £25 per hectare. What should the farmer do?',
+            options: ['Spray — the aphids will multiply, so dealing with them early is always cheaper', 'Spray — any damage at all is worth preventing', 'Spray half the field as a compromise', 'Not spray — the damage is £12 and the spray is £25, so spraying makes the loss bigger'],
             correctIndex: 3,
             hint: 'Compare the two amounts of money before deciding anything about insects.',
-            explanation: 'Two aphids an ear is 2 x GBP 6 = GBP 12 of damage, against a GBP 25 spray. Spraying leaves the farmer GBP 13 worse off than doing nothing, and the field looks the same either way. Spraying is a purchase, and it is worth making only when what it returns is worth more than what it costs.'
+            explanation: 'Two aphids an ear is 2 x £6 = £12 of damage, against a £25 spray. Spraying leaves the farmer £13 worse off than doing nothing, and the field looks the same either way. Spraying is a purchase, and it is worth making only when what it returns is worth more than what it costs.'
         },
         {
             id: 4,
@@ -87,11 +87,11 @@ export const bigIdea34Level2Assessment: AssessmentData = {
             id: 7,
             difficulty: 'medium',
             discipline: 'biology',
-            question: 'The spray threshold is 4.2 aphids per ear at a grain price of GBP 200 a tonne. The price doubles to GBP 400. What happens to the threshold?',
-            options: ['It halves, to about 2.1 — each aphid now costs GBP 12 instead of GBP 6, so a smaller infestation justifies the same GBP 25 spray', 'It doubles, to about 8.4 — the crop is worth more, so it can afford to carry more pests', 'It does not change, because the price of grain is not part of the calculation', 'It falls to zero, because any damage is now unacceptable'],
+            question: 'The spray threshold is 4.2 aphids per ear at a grain price of £200 a tonne. The price doubles to £400. What happens to the threshold?',
+            options: ['It halves, to about 2.1 — each aphid now costs £12 instead of £6, so a smaller infestation justifies the same £25 spray', 'It doubles, to about 8.4 — the crop is worth more, so it can afford to carry more pests', 'It does not change, because the price of grain is not part of the calculation', 'It falls to zero, because any damage is now unacceptable'],
             correctIndex: 0,
             hint: 'The price sits in the denominator. What does doubling a denominator do?',
-            explanation: 'The threshold is the spray cost divided by what one pest costs, and what a pest costs is kilograms times price. Double the price and each aphid costs GBP 12, so 25 / 12 = 2.1. The threshold moves the opposite way to the crop value: expensive grain, spray sooner; cheap grain, leave it alone for longer. Same aphids, same field, opposite decision.'
+            explanation: 'The threshold is the spray cost divided by what one pest costs, and what a pest costs is kilograms times price. Double the price and each aphid costs £12, so 25 / 12 = 2.1. The threshold moves the opposite way to the crop value: expensive grain, spray sooner; cheap grain, leave it alone for longer. Same aphids, same field, opposite decision.'
         },
         {
             id: 8,
@@ -133,7 +133,7 @@ export const bigIdea34Level2Assessment: AssessmentData = {
             options: ['Both recover together, so the field returns to the balance it had', 'The aphids go through about four generations for the ladybird one, so the field is left with pests and no predators — and the next outbreak grows unchecked past the threshold', 'The ladybirds recover first, because they are larger and tougher', 'Neither recovers, so the field has no insects for the rest of the season'],
             correctIndex: 1,
             hint: 'A month is about four aphid generations and about one ladybird generation.',
-            explanation: 'The survivors rebuild at their own speeds and those are not the same speed. A single ladybird larva eats roughly 400 aphids before it pupates, so removing it in June means nothing is eating aphids in July. The farmer bought a GBP 13 loss on the day, a field with no predators, and a second outbreak that really will need spraying -- the spray that was not needed is what creates the spray that is.'
+            explanation: 'The survivors rebuild at their own speeds and those are not the same speed. A single ladybird larva eats roughly 400 aphids before it pupates, so removing it in June means nothing is eating aphids in July. The farmer bought a £13 loss on the day, a field with no predators, and a second outbreak that really will need spraying -- the spray that was not needed is what creates the spray that is.'
         },
         {
             id: 12,

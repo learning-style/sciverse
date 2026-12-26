@@ -30,7 +30,12 @@ import sys
 VISUALS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                        'src/features/sciverse/components/visuals')
 
-UNITY = ('°', '%', 'µ', 'Ω', '²', '³', 'm', 'g', 'A', 'V', 'W', 'J', 'K', 'L', 's',
+# A currency symbol is a unit of money in the way mm is a unit of length. Without it
+# the only thing saving a money row was the three letters of a currency CODE, which is
+# an abbreviation a lesson then has to expand -- so the checker was quietly preferring
+# the less readable of the two.
+UNITY = ('°', '%', 'µ', 'Ω', '²', '³', '£', '€', '$',
+         'm', 'g', 'A', 'V', 'W', 'J', 'K', 'L', 's',
          'N', 'Hz', 'kg', 'cm', 'mm', 'km', 'kJ', 'MJ', 'mT', 'pH', 'ppm', 'per',
          'atm', 'bar', 'tonne', 'spoon', 'bucket', 'step', 'turn', 'year', 'day',
          'hour', 'min', 'cue', 'bit', 'ATP', 'mol')
@@ -459,7 +464,7 @@ def shape_count(src):
 # parenthesised ternary -- `(done ? ', all 20 cut' : ' of 20')` -- whose words a
 # placeholder collapse throws away, so every branch's literals are read.
 SUPERS = '\u00b2\u00b3\u00b9\u2070\u2074\u2075\u2076\u2077\u2078\u2079'
-UNITISH = re.compile(r"(?:%|\u00b0|\u00b5|[" + SUPERS + r"]|\bx\b|\btimes\b|\bper\b|"
+UNITISH = re.compile(r"(?:%|\u00b0|\u00b5|\u00a3|\u20ac|\$|[" + SUPERS + r"]|\bx\b|\btimes\b|\bper\b|"
                      r"\b(?:mm|cm|m|km|nm|s|ms|us|min|h|hr|g|kg|t|N|J|kJ|W|K|V|A|L|mL|Hz"
                      r"|MHz|eV|atm|bar|Pa|hPa|kPa|mol|cal|kcal|ppm|dB|rpm|yr)\b)")
 
@@ -828,6 +833,16 @@ def selftest():
     want('a symbolic formula is exempt',
          unitless_results("outlineText(ctx, 'Q = m x c x dT', x, y);"), [])
     # str.isalnum() is true for the superscript digits, so a naive \b broke here
+    # A currency symbol is the unit on a money row. Before this the row passed only
+    # because the currency CODE is three letters, so the checker was rewarding an
+    # abbreviation over a symbol -- and an abbreviation has to be expanded in prose.
+    want('a pound sign is a unit',
+         unitless_results("outlineText(ctx, 'damage \u00a3' + d + ' of \u00a3' + S, x, y);"), [])
+    want('a dollar sign is a unit',
+         unitless_results("outlineText(ctx, 'cost = $' + c, x, y);"), [])
+    want('a bare money number is still caught',
+         bool(unitless_results("outlineText(ctx, 'damage = ' + d, x, y);")), True)
+
     want('a superscript unit counts as a unit',
          unitless_results("outlineText(ctx, 'I = \u03c0 r / 4 = ' + i + ' mm\u2074', x, y);"), [])
     # the tail is often a ternary, whose branch words a placeholder collapse loses

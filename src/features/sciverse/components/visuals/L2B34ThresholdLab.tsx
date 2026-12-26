@@ -11,7 +11,7 @@ interface Props {
 // side as bars. Whichever bar is taller is the decision, so a learner who only looks has
 // still been told -- and the ladybird is drawn only while the field is not being sprayed,
 // which is the cost that appears in neither bar.
-const SPRAY = 25;              // GBP a hectare to spray
+const SPRAY = 25;              // pounds a hectare to spray
 const PER_APHID_T = 0.030;     // tonnes a hectare lost per aphid per ear
 const INK = '#0f172a';
 const EAR = '#fde68a';         // pale, drawing only
@@ -30,7 +30,7 @@ export const L2B34ThresholdLab = ({ state, onStateChange }: Props) => {
     const drawScene = ({ ctx, safeRight, raw, raw2, stageTop, stageBottom }: LabScene) => {
         const aphids = aphidsOf(raw);
         const price = priceOf(raw2);
-        const perAphid = PER_APHID_T * price;           // GBP per aphid per ear
+        const perAphid = PER_APHID_T * price;           // pounds per aphid per ear
         const damage = aphids * perAphid;
         const threshold = SPRAY / perAphid;
         const worth = damage > SPRAY;
@@ -113,12 +113,12 @@ export const L2B34ThresholdLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, 'damage ' + damage.toFixed(0) + ' of ' + SPRAY + ' GBP',
+        outlineText(ctx, 'damage £' + damage.toFixed(0) + ' of £' + SPRAY,
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
         outlineText(ctx, 'spray above ' + threshold.toFixed(1) + ' aphids',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', EAR_INK, 'center', safeRight - 30);
 
-        fitText(ctx, 'GBP ' + damage.toFixed(0) + ' of grain a hectare', safeRight / 2, 94, safeRight - 24, 16);
+        fitText(ctx, '£' + damage.toFixed(0) + ' of grain a hectare', safeRight / 2, 94, safeRight - 24, 16);
         fitText(ctx, 'one ear, one hectare of wheat', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
@@ -152,7 +152,7 @@ export const L2B34ThresholdLab = ({ state, onStateChange }: Props) => {
                 max: 400,
                 initial: 200,
                 step: 25,
-                display: raw => priceOf(raw) + ' GBP a tonne',
+                display: raw => '£' + priceOf(raw) + ' a tonne',
             }}
             accent="rose"
             sky={['#fff1f2', '#f8fafc']}
