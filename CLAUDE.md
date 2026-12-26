@@ -703,6 +703,36 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**Layer a Level 2 lesson instead of weaving it: one material on the main line, every
+contrast behind a click.** A reader read L2C35 and said *can we just talk about aluminium?
+adding plastic complicates the lesson. You can use plastic as a follow up question -- if
+students click on it, explain that part. Let's build layers.* They were right, and the
+measurement says why: **plastic appeared in 8 of the 12 nodes**, so a learner could not
+finish one story before the second one interrupted it.
+
+Plastic is now a **node of its own**, reached from an option on `checkpoint_correct` --
+*Yes -- what about plastic bottles?* -- and rejoining at `discovery`. It keeps the chains
+that snap, the downcycling and the 5 tonnes against 25 tonnes. The main line is **1,754
+words of aluminium**, down from 2,421 of aluminium-and-plastic, and the checkpoint is a
+new aluminium-only one: a town's 5 tonnes of cans is **66,500 kWh**, which is about
+**25 homes** for a year.
+
+**The dialog graph already supported this and nothing in the corpus was using it.** Every
+lesson ran as a single chain with only the right/wrong branch points. An optional node is
+free -- the graph walk finds it, the checkers do not care, and a learner who does not
+click never sees it. **A second example, a second material, an exception, a caveat: all of
+them are branches rather than paragraphs**, and the test is whether the main line still
+makes sense with the branch deleted.
+
+**And every lesson now opens its `complete` node with a four-sentence takeaway.** The same
+reader asked for one -- *as the content is looking more intense, can you summarize each
+lesson properly?* -- and a summary table is not a summary: it is a lookup. Four sentences
+that state the finding, the number and the consequence give a learner something to leave
+with, and they cost less than the recap bullets they replace.
+
+Big Idea 35 after all three edits: **2,175, 1,970 and 1,718 words** against a Level 2
+median of **1,625**, from 2,473, 2,421 and 2,885.
+
 **A reader said L2B35 was too much, and it was the sixth longest Level 2 lesson in the
 corpus.** 2,885 words against a Level 2 median of **1,616**, with 294 digits and 8 tables.
 The rewrite is **1,618 words, 172 digits, 6 tables**, with both findings intact -- and the
