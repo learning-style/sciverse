@@ -703,6 +703,31 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**A reader said L2B35 was too much, and it was the sixth longest Level 2 lesson in the
+corpus.** 2,885 words against a Level 2 median of **1,616**, with 294 digits and 8 tables.
+The rewrite is **1,618 words, 172 digits, 6 tables**, with both findings intact -- and the
+method was the one this file already records: **carry one example the whole way.** Ravi's
+1 m heap and Sara's 0.3 m heap are named in the first paragraph and are still the ones
+being argued about in the checkpoint, so no node has to introduce a figure the reader has
+not already met.
+
+What actually came out, in the order it was worth the most:
+
+| | |
+|---|---|
+| the **same table twice** | the tie-all-three table was in `checkpoint_correct` **and** `complete`; it now lives only in `complete` |
+| a **recap of a recap** | `discovery` was 16 bullets of what `complete` then tabulated; 11 now |
+| a **second-order idea at full weight** | a paragraph citing L3C33's carbon-to-nitrogen ratio, which is a true finding and not this lesson's |
+| **new numbers per node** | the `math_check` used a fresh 0.6 m heap; it now triples **Sara's** |
+
+**And the rewrite immediately reproduced the rounding bug it was written after.** The
+lesson said a 0.9 m heap reaches **55 C** and the lab shows **56**, because 45 x 0.9 is
+55.5 and JavaScript rounds a half upward; Sara's 0.3 m heap says 28 and shows **29** for
+the same reason. A three-line sweep comparing every temperature the prose prints with
+`Math.round` of the lab's own expression found both. **Write that sweep whenever a lesson
+and its lab quote the same figure** -- it costs nothing and it has now caught something in
+two lessons running.
+
 **Every number a canvas prints must be computable from the other numbers it prints.** A
 reader looked at L2P35 reading `aluminium 70 of 120 kg` above `purity 59%`, did the
 division, got 58, and asked where 59 came from. It came from the figures **behind** the
