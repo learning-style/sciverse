@@ -38648,9 +38648,7 @@ A buyer wants about **95%**. This bale is rejected, or sold for a fraction of th
 
 **When the thing you are looking for is a small part of what you are looking through, a small mistake is a big contamination.** That is the whole of why sorting is hard.`,options:[{id:"cont",label:"So what are the two numbers I should be watching?",nextNodeId:"defining"}]},defining:{id:"defining",speaker:"AI",content:`**Two, and they are not the same question.**
 
-The frame of reference first: both shares below are measured against the material **entering that sorter**, and **junk** means everything that is not the target, whatever it happens to be.
-
-**That includes the other metals**, which is the part people find surprising. A steel can in an **aluminium** bale is junk. The furnace that melts aluminium works at **660 °C** and steel does not melt until about **1,500 °C**, so the steel would sit in the bottom of it unmelted -- and a little steel dissolved into the aluminium ruins the alloy for the thing it was going to be made into. **Every metal gets its own bale**, and a sorting line that mixes two of them has not half-succeeded, it has failed.
+The frame of reference first: both shares are measured against the material **entering the sorter**, and **junk** means everything that is not the target.
 
 **Recovery** is how much of the target you caught.
 
@@ -38660,20 +38658,13 @@ The frame of reference first: both shares below are measured against the materia
 
 **purity = target in the bale / everything in the bale**
 
-Recovery asks *did I get it?* Purity asks *is it clean?* A sorter can be brilliant at one and hopeless at the other, which is why quoting one number alone tells a buyer nothing.
+Recovery asks *did I get it?* Purity asks *is it clean?* A sorter can be good at one and hopeless at the other, which is why quoting one number alone tells a buyer nothing.
 
-And here is the physical reason they fight each other, which is the sentence P35 was really making. **A sorter does not recognise objects. It acts on a property** -- being magnetic, being light, being less dense than the liquid. So it catches everything that shares the property, and the only way to catch more of the target is to be less fussy about the property, which lets more of everything else through as well.
+**The junk includes the other metals**, which is the part people find surprising. A steel can in an **aluminium** bale is junk: the furnace melts aluminium at **660 °C** and steel does not melt until about **1,500**, so the steel sits in the bottom unmelted and a little of it dissolved into the aluminium ruins the alloy. **Every metal gets its own bale.**
 
-| **turn the air jet up** | **turn it down** |
-| --- | --- |
-| catches more aluminium | catches less aluminium |
-| **recovery rises** | **recovery falls** |
-| blows more plastic over too | blows less plastic over |
-| **purity falls** | **purity rises** |
+And here is why the two numbers fight. **A sorter does not recognise objects. It acts on a property** -- being magnetic, being light, being less dense than the liquid. So it catches everything that shares the property, and the only way to catch more of the target is to be less fussy, which lets more of everything else through too.
 
-So the two dials under the picture are really one decision. **You do not choose how good the sorter is. You choose where on that trade you want to sit.**
-
-(Big Idea 6 took one of these machines apart -- L2C6 works out the salt solution a float tank needs to split two plastics. This lesson is about how the whole line is **judged**, whichever machines are on it.)`,options:[{id:"work",label:"So how do you ever get a clean bale?",nextNodeId:"worked"}]},worked:{id:"worked",speaker:"AI",content:`**You run it through again.**
+**You do not choose how good the sorter is. You choose where on that trade to sit.**`,options:[{id:"work",label:"So how do you ever get a clean bale?",nextNodeId:"worked"}]},worked:{id:"worked",speaker:"AI",content:`**You run it through again.**
 
 Take the 108 kg bale -- 90 kg of aluminium, 18 kg of junk -- and put it back through the same sorter at the same settings. Nothing about the machine changes.
 
@@ -38707,16 +38698,15 @@ So a real sorting line is not one clever machine. It is **the same crude machine
 
 **Answering 95%** quotes the **recovery** when the question asked for the **purity**. They are different questions with different denominators, and this is exactly why both get quoted: a seller who says *95% efficient* has told you nothing about whether the bale is clean.
 
-Notice this line did better than the aluminium one even though its magnet is worse, carrying over 4% instead of 2%. The reason is that **steel is a fifth of this stream and aluminium was a tenth of the other one.** The more of the target there is to start with, the more junk you can tolerate -- which is why a line sorting a stream it has already roughly split does far better than one facing raw mixed waste.`,options:[{id:"retry",label:"Check which pile each percentage is a share of.",nextNodeId:"explore"}]},explore:{id:"explore",speaker:"AI",content:`The picture draws one sorting line: the mixed waste going in at the left, the sorter above the belt, and the two piles coming out -- the **bale** it kept and the rejects it let go. The bale is drawn as what it really is, a block of mixed pieces, and the share of it that is not the target is drawn in.
+Notice this line did better than the aluminium one even though its magnet is worse, carrying over 4% instead of 2%. The reason is that **steel is a fifth of this stream and aluminium was a tenth of the other one.** The more of the target there is to start with, the more junk you can tolerate -- which is why a line sorting a stream it has already roughly split does far better than one facing raw mixed waste.`,options:[{id:"retry",label:"Check which pile each percentage is a share of.",nextNodeId:"explore"}]},explore:{id:"explore",speaker:"AI",content:`The picture draws one sorting line: mixed waste on the belt, the **bale** it kept on the right -- a crushed block a factory will buy -- and the rejects below.
 
 Things worth doing:
 
-- Start at **90%** caught and **2%** junk. The bale reads **83% pure**, under the 95% a buyer wants, and the picture shows why: the junk block is nearly a fifth of the bale
-- Turn **How Much Junk Comes With It** down to **1%** and leave the catch alone. The bale jumps to **91%** -- so **halving the junk did more than any change to the catch could**
-- Now prove that. Put the junk back to 2% and run the catch from 50% all the way to 100%. The purity only moves from **74% to 85%**, and it never reaches 95%. **The catch dial cannot fix a purity problem**
-- Find a pair of settings that passes 95%. You need the junk down at about **0.5%**, and the catch at **90%** or more as well -- at a low catch there is less metal in the bale to dilute the junk with. **But the junk dial is doing almost all of the work**
-- And read the rejects pile as you go. At a high catch it is small and at a low catch it is large, and the aluminium in it is gone for good -- that is what recovery is measuring
-- Then remember the second pass. Nothing on this lab does it for you, but the arithmetic is in the lesson: run the bale through again and the junk is multiplied by the small number **twice**`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"explore"}},options:[{id:"cp",label:"Checkpoint",nextNodeId:"checkpoint"}]},checkpoint:{id:"checkpoint",speaker:"AI",content:`**Checkpoint.** A plant manager is told their aluminium bales keep being rejected for being under 95% pure. They have two things they could spend money on.
+- Start at **90%** caught and **2%** junk. The bale reads **83%**, under the 95% a buyer wants, and the picture shows why: the junk block is nearly a fifth of it
+- Turn the junk down to **1%** and leave the catch alone. The bale jumps to **91%** -- **halving the junk did more than any change to the catch could**
+- Now prove it. Put the junk back to 2% and run the catch from 50% to 100%. The purity only moves from **74% to 85%**, and never reaches 95%. **The catch dial cannot fix a purity problem**
+- To pass 95% you need the junk near **0.5%** and the catch at **90%** or more -- at a low catch there is less metal in the bale to dilute the junk with
+- And watch the rejects heap. The aluminium in it is gone for good: that is what recovery measures`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"explore"}},options:[{id:"cp",label:"Checkpoint",nextNodeId:"checkpoint"}]},checkpoint:{id:"checkpoint",speaker:"AI",content:`**Checkpoint.** A plant manager is told their aluminium bales keep being rejected for being under 95% pure. They have two things they could spend money on.
 
 **Option A** -- a better sensor, so the sorter catches **98%** of the aluminium instead of 90%. The junk carried over stays at 2%.
 
@@ -38748,30 +38738,28 @@ So the answer is Option B, and even then the manager is at 91% and still short. 
 
 One point against eight. Purity is a fraction whose problem is in the **junk** term, and making the target term bigger barely moves it. **You cannot fix a contamination problem by catching more of the thing you wanted.**
 
-The trap in Option A is worth naming, because it is how the money usually gets spent: 98% **sounds** like purity. It has the word *better* on it and the number is near 100. It is **recovery**, and recovery was not the complaint.
+The trap in Option A is how the money usually gets spent: 98% **sounds** like purity. It is **recovery**, and recovery was not the complaint.
 
-Even Option B leaves them at 91%. Clearing 95% needs the junk near **0.5%**, or the **second pass** -- 99.6% purity for 9 kg of aluminium.
+Even Option B leaves them at 91%. Clearing 95% needs a **second pass** -- 99.6% purity for 9 kg of aluminium.
 
-And that is the answer to the Big Idea's question, which is sharper than it first looks. *How can we turn waste into resources?* A bin of mixed waste **already contains** the aluminium. Nobody has to make any. **The entire value of a recycling plant is in separating it**, and the arithmetic above says what separating actually costs: not money for cleverer machines, but **recovery** -- a share of the target, deliberately thrown away, to get the rest clean enough that somebody will buy it.
+And that answers the Big Idea's question. A bin of mixed waste **already contains** the aluminium; nobody has to make any. **The whole value of a recycling plant is separating it**, and separation is paid for in **recovery** -- a share of the target thrown away on purpose so the rest is worth buying.
 
-Which is why the cheapest sorting of all happens in a kitchen. Putting the can in the right bin is a separation done at **zero** carry-over, by somebody who can see what the object is -- and a sorter never can.`,options:[{id:"disc",label:"Purity is bought with recovery!",nextNodeId:"discovery"}]},discovery:{id:"discovery",speaker:"AI",content:`**You found the two numbers that judge a sorting line, and that they pull against each other.**
+Which is why the cheapest sorting happens in a kitchen. Putting the can in the right bin is a separation at **zero** carry-over, done by somebody who can see what the object is -- and a sorter never can.`,options:[{id:"disc",label:"Purity is bought with recovery!",nextNodeId:"discovery"}]},discovery:{id:"discovery",speaker:"AI",content:`**You found the two numbers that judge a sorting line, and that they pull against each other.**
 
-- A line makes a **bale** -- a block of sorted material a factory will buy, but only if it is clean enough, usually about **95%**
+- A line makes a **bale** -- a crushed block a factory will buy, but only if it is about **95%** clean
 - **recovery = target in the bale / target that went in.** Did I get it?
 - **purity = target in the bale / everything in the bale.** Is it clean?
-- The two percentages are shares of **different piles**, which is the trap: 90% of 100 kg of aluminium is 90 kg, while 2% of the other 900 kg is **18 kg**
-- So a sorter that catches nine tenths and makes a two per cent mistake produces a bale that is **83% pure** -- and is rejected
+- The two percentages are shares of **different piles**: 90% of 100 kg of aluminium is 90 kg, while 2% of the other 900 kg is **18 kg**. So the bale is **83% pure** and is rejected
 - **When the target is a small part of what you are looking through, a small mistake is a big contamination**
-- They fight because **a sorter acts on a property, never on an identity** -- magnetic, light, less dense -- so catching more of the target means being less fussy, which lets more junk through
-- **Purity is bought with recovery.** A second pass at the same settings takes the bale to **99.6%** at **81%** recovery, costing 9 kg of aluminium
-- It works because the junk is multiplied by the small number twice: 0.9 x 0.9 = 0.81 against 0.02 x 0.02 = **0.0004**, so **the junk falls five hundred times faster**. Same shape as L2B33's species, with the good sign
+- **The junk includes the other metals.** Steel melts at about 1,500 °C against aluminium's 660, and a little dissolved in ruins the alloy -- **every metal gets its own bale**
+- They fight because **a sorter acts on a property, never on an identity**, so catching more of the target means being less fussy
+- **Purity is bought with recovery.** A second pass reaches **99.6%** at **81%** recovery, because the junk is multiplied by the small number twice: 0.0004 against 0.81
 - **You cannot fix a contamination problem by catching more of the thing you wanted.** Catching 98% instead of 90% moves the purity one point; halving the junk moves it eight
 - **98% sounds like purity and is recovery.** Read which number the customer is complaining about before buying anything
-- A richer stream tolerates more junk: steel at a fifth of the stream beats aluminium at a tenth, **even with a worse magnet**
-- And the Big Idea's answer: **the bin already contains the aluminium.** Nobody makes any. The whole value of the plant is the **separation** -- which is why putting the can in the right bin is the cheapest sorting there is, done at zero carry-over by somebody who can see what the object is
-- **Still standing:** this treats carry-over as one number for the whole of the rest of the stream, when a sorter that confuses aluminium with steel will not confuse it with paper. And it never asks what the rejected pile costs to deal with -- it is still waste, and somebody still has to pay for it.`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"discovery"}},options:[{id:"done",label:"Complete Level 2 physics",nextNodeId:"complete"}]},complete:{id:"complete",speaker:"AI",content:`**Level 2 Complete -- Pure Enough to Sell!**
+- **The bin already contains the aluminium.** The whole value of the plant is the **separation** -- which is why the right bin in a kitchen is the cheapest sorting there is
+- **Still standing:** this treats carry-over as one number for the whole of the rest of the stream, when a sorter that confuses aluminium with steel will not confuse it with paper. And it never asks what the rejected pile costs -- it is still waste, and somebody still pays for it.`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"discovery"}},options:[{id:"done",label:"Complete Level 2 physics",nextNodeId:"complete"}]},complete:{id:"complete",speaker:"AI",content:`**Level 2 Complete -- Pure Enough to Sell!**
 
-P35 named the machines. This lesson says how the line is judged.
+**The takeaway.** A sorting line is judged by two numbers that pull against each other: **recovery**, how much of the aluminium you caught, and **purity**, how much of what you caught is aluminium. Because the aluminium is only a tenth of the stream, a 2% mistake on the other nine tenths fills a fifth of the bale -- so a sorter catching **90%** still makes a bale too dirty to sell. The cure is a **second pass**, which cuts the junk five hundred times faster than it cuts the metal. **Purity is bought with recovery**: you throw away some of the thing you wanted, to make the rest worth selling.
 
 **Summary Table:**
 | Idea | The Maths | What It Means |
@@ -38785,13 +38773,13 @@ P35 named the machines. This lesson says how the line is judged.
 
 **The one line to remember:** the bin already contains the aluminium, so the whole job is **separating** it -- and separation is paid for in **recovery**, a share of the target thrown away on purpose to make the rest worth selling.
 
-**Next in Level 2:** C35, and the separation that was already paid for a long time ago.`}}}function C7(){return{root:{id:"root",speaker:"AI",content:`C35 told you that recycling aluminium takes about **5%** of the energy of making it new, and that metals recycle perfectly while plastics do not. Both true, and both handed over without a reason.
+**Next in Level 2:** C35, and the separation that was already paid for a long time ago.`}}}function C7(){return{root:{id:"root",speaker:"AI",content:`C35 told you that recycling aluminium takes about **5%** of the energy of making it new. True, and handed over without a reason.
 
 Your dials are **What the Can Is Made Of** and **How Many Cans**.
 
-Here is the question, and it is about what the two routes have to **do**, not about which is tidier.
+Here is the question, and it is about what the two routes have to **do**.
 
-Aluminium does not occur as metal. It occurs as **aluminium oxide**, written **Al₂O₃** -- aluminium atoms locked to oxygen atoms. To get metal you have to break that bond, and it is one of the strongest bonds in common industry.
+Aluminium does not occur as metal. It occurs as **aluminium oxide**, written **Al₂O₃** -- aluminium atoms locked to oxygen atoms, in one of the strongest bonds in common industry.
 
 A drinks can thrown in a bin is already metal.
 
@@ -38835,26 +38823,11 @@ So the saving is not really about furnaces being efficient. **It is that the sep
 | made from scrap | 0.013 x 0.7 | **0.009 kWh** |
 | **saved by recycling one can** | | **0.173 kWh** |
 
-That is a small-looking number, so turn it into something you can picture. A bright **LED** bulb -- a light emitting diode -- uses about **10 watts**, which is 10 joules every second, or 0.010 kWh in an hour.
+That is a small-looking number, so turn it into something you can picture. A bright **LED** bulb -- a light emitting diode -- uses about **10 watts**, which is 0.010 kWh in an hour.
 
 **0.173 / 0.010 = 17 hours**
 
-**One can. Seventeen hours of light.** And if the can goes in the wrong bin, that is not a small waste of effort -- it is seventeen hours of a bulb, thrown away, and then paid again by the next smelter.
-
-Now the comparison the Big Idea is really about. Do the same for plastic.
-
-Melting a plastic bottle is also just a **change of state** -- no reaction, not much energy, roughly the same story as the aluminium. So why is plastic not closed-loop?
-
-**Because the chains break.** A plastic is made of long molecules, and L2C13 counted the units in one: a polythene chain is about **3,600** ethylene units long. Heat it to melt it and some of those chains snap in the middle. The material that comes out is made of **shorter chains**, and shorter chains mean a weaker plastic.
-
-| | **aluminium** | **plastic** |
-| --- | --- | --- |
-| what melting does | atoms slide apart | atoms slide apart **and chains snap** |
-| when it cools | re-stacks exactly | re-sets **shorter** |
-| so the new material is | **the same** | **weaker** |
-| C35's word for it | **closed-loop** | **downcycling** |
-
-**Metals re-stack. Chains do not re-grow.** A bottle becomes a fleece, the fleece becomes a park bench, and the bench becomes nothing -- each step down a quality ladder that only goes one way.`,options:[{id:"check",label:"Let me try one.",nextNodeId:"math_check"}]},math_check:{id:"math_check",speaker:"AI",content:`**Your turn.** A household puts out **60 aluminium cans** a year, each **13 g**.
+**One can. Seventeen hours of light.** And a can in the wrong bin is not a small waste of effort -- it is seventeen hours of a bulb thrown away, and then paid again by the next smelter.`,options:[{id:"check",label:"Let me try one.",nextNodeId:"math_check"}]},math_check:{id:"math_check",speaker:"AI",content:`**Your turn.** A household puts out **60 aluminium cans** a year, each **13 g**.
 
 Making that aluminium from ore takes **14 kWh per kg**; from scrap it takes **0.7**.
 
@@ -38866,71 +38839,65 @@ Making that aluminium from ore takes **14 kWh per kg**; from scrap it takes **0.
 
 **Answering 13.3** used the per-kilogram figure as though there were exactly one kilogram. There is 0.78 of one, so the answer must be smaller. **Check what the quantity is per, then multiply by how many you have** -- the same habit L2P34 needed for millimetres and hectares.
 
-And 10.4 kWh is worth picturing too. It is about **two days of a fridge**, from one household's cans, for the cost of walking them to the right bin.`,options:[{id:"retry",label:"A saving is the difference between the two routes.",nextNodeId:"explore"}]},explore:{id:"explore",speaker:"AI",content:`The picture draws the two routes side by side for whatever you have chosen: the long one that starts at the rock and the short one that starts at the bin. The bars are the energy, drawn to one scale, so the difference is something you see rather than something you are told.
+And 10.4 kWh is worth picturing too. It is about **two days of a fridge**, from the cans of one home, for the cost of walking them to the right bin.`,options:[{id:"retry",label:"A saving is the difference between the two routes.",nextNodeId:"explore"}]},explore:{id:"explore",speaker:"AI",content:`The picture draws the two routes side by side: the long one that starts at the rock and the short one that starts at the bin. The bars are the energy, drawn to one scale, so the difference is something you see rather than something you are told.
 
 Things worth doing:
 
 - Start on **aluminium** with **1 can**. The ore bar towers over the scrap bar: **0.182 kWh** against **0.009**. Read the hours of light underneath
-- Run **How Many Cans** up to **60**, a household's year. The saving reads **10.4 kWh**, about two days of a fridge
-- Now switch **What the Can Is Made Of** to **plastic** and watch what happens to the two bars. They come **close together** -- melting a bottle was never the expensive part -- and a third thing appears: the chains, drawn shorter after the melt
-- That is the whole contrast in one move. **The metal's saving is large and the plastic's is small**, and the plastic's material is worse afterwards while the metal's is not
-- Try **steel** as well, at about **6 kWh per kg** from ore and **1.2** from scrap. It saves **80%**, between aluminium's 95% and plastic's 75% -- steel from ore is made in a blast furnace rather than by electrolysis, so the gap is real and smaller
-- And compare the scrap figures across all three: **0.7, 1.2 and 0.5 kWh per kilogram**. They stay within a factor of about two, because **melting is melting** -- what changes between the materials is how expensive the route you are avoiding was`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"explore"}},options:[{id:"cp",label:"Checkpoint",nextNodeId:"checkpoint"}]},checkpoint:{id:"checkpoint",speaker:"AI",content:`**Checkpoint.** A council can afford to collect **one** of these two separately, and wants the bigger energy saving.
+- Run **How Many Cans** up to **60**, a year for one home. The saving reads **10.4 kWh**, about two days of a fridge
+- The first dial has two other materials on it, **steel** and **plastic**. Try them once you have finished the aluminium story -- the lesson comes back to plastic at the end, and it is a different answer
+- Watch the **scrap** bar as you switch. It barely moves, because melting is melting. What changes between the three is only how expensive the route you are avoiding was`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"explore"}},options:[{id:"cp",label:"Checkpoint",nextNodeId:"checkpoint"}]},checkpoint:{id:"checkpoint",speaker:"AI",content:`**Checkpoint.** A town throws away **5 tonnes** of aluminium cans a year.
 
-**Option A** -- **aluminium cans**. The town throws away **5 tonnes** a year.
+From ore the metal costs **14 kWh** per kilogram; from scrap it costs **0.7**.
 
-**Option B** -- **plastic bottles**. The town throws away **25 tonnes** a year, five times as much.
+**How much electricity would recycling all of them save in a year?**`,options:[{id:"right",label:"About 66,500 kWh. Five tonnes is 5,000 kg, and the saving is 14 − 0.7 = 13.3 kWh on each one.",nextNodeId:"checkpoint_correct",sentiment:"positive"},{id:"small",label:"About 66.5 kWh, because 5 × 13.3 = 66.5.",nextNodeId:"checkpoint_wrong"},{id:"full",label:"70,000 kWh, because 5,000 kg would otherwise have needed 14 kWh each.",nextNodeId:"checkpoint_wrong"}]},checkpoint_wrong:{id:"checkpoint_wrong",speaker:"AI",content:`**66,500 kWh, and the two slips are both about scale.**
 
-Making plastic from oil takes about **2 kWh per kg**, and melting it again takes about **0.5**.
+5 tonnes is **5,000 kg**, and the saving is 14 - 0.7 = **13.3 kWh** on each one:
 
-**Which collection saves more energy?**`,options:[{id:"right",label:"Aluminium, and it is not close. 5 tonnes × 13.3 = 66,500 kWh against 25 tonnes × 1.5 = 37,500 — the smaller pile wins because its saving per kilogram is nine times bigger.",nextNodeId:"checkpoint_correct",sentiment:"positive"},{id:"wrong",label:"Plastic. There is five times as much of it, so even a smaller saving on each kilogram must add up to more overall.",nextNodeId:"checkpoint_wrong"}]},checkpoint_wrong:{id:"checkpoint_wrong",speaker:"AI",content:`**Five times the mass, and a ninth of the saving on each kilogram. Do both sums.**
+**5,000 x 13.3 = 66,500 kWh**
 
-| | **saving per kg** | **tonnes** | **total** |
-| --- | --- | --- | --- |
-| **aluminium** | 14 - 0.7 = **13.3 kWh** | 5 | **66,500 kWh** |
-| **plastic** | 2 - 0.5 = **1.5 kWh** | 25 | **37,500 kWh** |
+**Answering 66.5** used 5 instead of 5,000. A tonne is a thousand kilograms, and the energy figures are **per kilogram** -- so the units have to be made to match before anything is multiplied.
 
-Aluminium wins by nearly two to one, from a pile a fifth the size.
+**Answering 70,000** multiplied by the full 14 and forgot that recycling is not free. The furnace still costs 0.7 a kilogram. **A saving is a difference between two routes, never the whole of one of them.**
 
-The reason goes straight back to the first node. **The saving is the size of the job you are not doing again**, and for aluminium that job is an electrolysis cell tearing atoms off oxygen. For plastic it is a much smaller job to begin with, because oil arrives already full of carbon chains -- the chemistry has less to undo.
+And 66,500 kWh is worth picturing. A house uses roughly **2,700 kWh** of electricity in a year, so one town's cans are about **25 houses** -- from a pile of metal somebody was going to throw away.`,options:[{id:"retry",label:"Five tonnes is 5,000 kg, and a saving is a difference.",nextNodeId:"checkpoint_correct"}]},checkpoint_correct:{id:"checkpoint_correct",speaker:"AI",content:`**Right: 5,000 kg x 13.3 = 66,500 kWh.**
 
-So the honest summary is uncomfortable for the way recycling is usually talked about. **The bin that matters most is the one with the least in it.** A kilogram of cans is worth nine kilograms of bottles in energy terms, and a council counting lorry loads will get this exactly backwards.
+A house uses roughly **2,700 kWh** of electricity in a year, so one town's cans come to about **25 houses** -- from a pile of metal somebody was going to throw away.
 
-None of which says bottles should go in the rubbish. They should not -- plastic in the sea is a different problem from plastic in a furnace, and this lesson only counted energy. **A sum answers the question you asked it**, and *which saves more electricity* is not the same question as *which should we collect*.`,options:[{id:"retry",label:"The saving per kilogram beats the tonnage.",nextNodeId:"checkpoint_correct"}]},checkpoint_correct:{id:"checkpoint_correct",speaker:"AI",content:`**Right, and from a pile a fifth the size.**
+And that is C35's half of the Big Idea. **Waste is not raw material -- it is finished material**, and everything valuable about it is work somebody has already done. Aluminium's value is the separation from oxygen: done once, and permanent.
 
-| | **saving per kg** | **tonnes** | **total** |
-| --- | --- | --- | --- |
-| **aluminium** | 14 - 0.7 = **13.3 kWh** | 5 | **66,500 kWh** |
-| **plastic** | 2 - 0.5 = **1.5 kWh** | 25 | **37,500 kWh** |
+Which leaves a question. **Everything above was about a metal.** A plastic bottle melts too, and melting is cheap, so is plastic the same story?`,options:[{id:"plastic",label:"Yes — what about plastic bottles?",nextNodeId:"plastic"},{id:"disc",label:"The saving is the job you are not doing again!",nextNodeId:"discovery"}]},plastic:{id:"plastic",speaker:"AI",content:`**No, and the reason is the one thing a metal does not have: chains.**
 
-The reason is the first node again. **The saving is the size of the job you are not doing again**, and aluminium's job is an electrolysis cell tearing atoms off oxygen. Plastic's is smaller to begin with, because oil arrives already full of carbon chains.
+Melting plastic is a **change of state** as well, and it is cheap -- about **2 kWh** per kilogram to make from oil against **0.5** to melt again. So far so similar.
 
-**So the bin that matters most is the one with the least in it**, and a council counting lorry loads will get this backwards.
+But a plastic is made of long molecules, and L2C13 counted the units in one: a polythene chain is about **3,600** ethylene units long. Heat it enough to melt it and some of those chains **snap in the middle**. What comes out is made of shorter chains, and shorter chains mean a weaker plastic.
 
-One honest caution. This sum counted **energy** and nothing else. Plastic in the sea is a different problem from plastic in a furnace, and *which saves more electricity* is not the same question as *which should we collect*. **A sum answers the question you asked it.**
+| | **aluminium** | **plastic** |
+| --- | --- | --- |
+| when it cools | re-stacks exactly | re-sets **shorter** |
+| so the new material is | **the same** | **weaker** |
+| C35's word for it | **closed-loop** | **downcycling** |
 
-And that is C35's half of the Big Idea. **Waste is not raw material -- it is finished material**, and everything valuable about it is work that somebody has already done. Aluminium's value is the separation from oxygen, done once and permanent. A plastic's value is the chains, and they are **not** permanent: every melt snips some of them, which is why that ladder only goes down.
+**Metals re-stack. Chains do not re-grow.** A bottle becomes a fleece, the fleece becomes a bench, and the bench becomes nothing.
 
-Which leaves one question hanging, and L2P35 asked it first. All of this assumes the scrap arrives as scrap -- clean, sorted, nothing else in the bale. **The energy sums are the easy part.**`,options:[{id:"disc",label:"The saving is the job you are not doing again!",nextNodeId:"discovery"}]},discovery:{id:"discovery",speaker:"AI",content:`**You turned C35's 5% into a reason.**
+It also changes which bin matters. The saving per kilogram is 14 - 0.7 = **13.3 kWh** for aluminium and 2 - 0.5 = **1.5** for plastic, nearly nine times less -- so **5 tonnes of cans beats 25 tonnes of bottles**, 66,500 kWh against 37,500. **The bin that matters most is the one with the least in it.**
+
+Though that sum counted **energy** and nothing else. Plastic in the sea is a different problem from plastic in a furnace, and **a sum answers the question you asked it.**`,options:[{id:"disc",label:"Metals re-stack and chains do not re-grow!",nextNodeId:"discovery"}]},discovery:{id:"discovery",speaker:"AI",content:`**You turned C35's 5% into a reason.**
 
 - Aluminium does not occur as metal. It occurs as **aluminium oxide, Al₂O₃**, with every aluminium atom locked to oxygen
-- Getting metal out of that is a **reaction**, and it cannot be done by heating -- it takes **electrolysis**, a large electric current through the molten oxide
+- Getting metal out of that is a **reaction**, and heating cannot do it -- it takes **electrolysis**, a large electric current through the molten oxide
 - **A can in a bin is already metal.** Nothing about throwing it away turned it back into oxide, so the chemical job stays done
-- So recycling is a **change of state** and not a reaction: **14 kWh per kg** from ore against **0.7** from scrap
-- **0.7 / 14 = 5%**, which is C35's figure, now a division
-- Roughly where the 0.7 goes: warm the metal 640 degrees to its **660 °C** melting point and then melt it, about **1,000 kJ** or 0.27 kWh, with a real furnace losing the rest
+- So recycling is a **change of state** and not a reaction: **14 kWh per kg** from ore against **0.7** from scrap, and **0.7 / 14 = 5%**
+- Where the 0.7 goes: warm the metal 640 degrees to its **660 °C** melting point and then melt it, about **1,000 kJ**, with a real furnace losing the rest
 - **No bond is broken.** The atoms stop holding their places and then stack back exactly as they were, which is why recycled aluminium is the same metal -- **closed-loop**
-- One **13 g** can saves **0.173 kWh**, which runs a 10 W **LED** -- light emitting diode -- for **17 hours**. Sixty cans a year saves **10.4 kWh**, about two days of a fridge
-- **A saving is a difference between two routes**, never the whole of one: 14 - 0.7, not 14
-- Melting plastic is a change of state too, and cheap -- **but the chains break**. L2C13's 3,600-unit polythene chain comes out shorter, and shorter chains are weaker
-- **Metals re-stack; chains do not re-grow.** Bottle to fleece to bench to nothing -- **downcycling**, a ladder that goes one way
-- **The saving is the size of the job you are not doing again.** Aluminium saves 13.3 kWh a kilogram and plastic 1.5, so **5 tonnes of cans beats 25 tonnes of bottles**, 66,500 kWh against 37,500
-- **The bin that matters most is the one with the least in it**, and a council counting lorry loads gets that backwards
-- But **a sum answers the question you asked it**: this one counted energy, and plastic in the sea is a different problem from plastic in a furnace
+- One **13 g** can saves **0.173 kWh**, which runs a 10 W **LED** -- light emitting diode -- for **17 hours**
+- A town's **5 tonnes** of cans saves **66,500 kWh**, about **25 houses** for a year
+- **A saving is a difference between two routes**, never the whole of one: 14 - 0.7, not 14. And a tonne is a thousand kilograms
 - **Waste is finished material**, and its value is work somebody has already done
-- **Still standing:** the 14 kWh is the **electrolysis alone**. Mining and refining the ore cost more again, which is L2P49's subject, so the real gap is wider than 20 times. And the 0.7 assumes the scrap arrives **clean** -- which L2P35 showed is the hard part, and the energy sums are the easy one.`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"discovery"}},options:[{id:"done",label:"Complete Level 2 chemistry",nextNodeId:"complete"}]},complete:{id:"complete",speaker:"AI",content:`**Level 2 Complete -- The Separation Already Paid For!**
+- And if you followed the plastic question: **metals re-stack and chains do not re-grow**, so melting a plastic makes a weaker one -- **downcycling** -- and its saving per kilogram is nearly nine times smaller
+- **Still standing:** the 14 kWh is the **electrolysis alone**. Mining and refining the ore cost more again, which is L2P49's subject, so the real gap is wider than 20 times. And the 0.7 assumes the scrap arrives **clean** -- which L2P35 showed is the hard part.`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"discovery"}},options:[{id:"done",label:"Complete Level 2 chemistry",nextNodeId:"complete"}]},complete:{id:"complete",speaker:"AI",content:`**Level 2 Complete -- The Separation Already Paid For!**
 
-C35 gave you 5%. This lesson says where it comes from and what it does not cover.
+**The takeaway.** Aluminium ore is aluminium locked to oxygen, and breaking that bond takes **electrolysis** -- 14 kWh for every kilogram. A can in a bin is already metal, so recycling it only has to **melt** it: 0.7 kWh, a twentieth as much. That saving is not about efficient furnaces; it is the size of the job you are **not doing again**. One can saves enough electricity to run a 10 W bulb for **17 hours**.
 
 **Summary Table:**
 | Idea | The Maths | What It Means |
@@ -38939,10 +38906,7 @@ C35 gave you 5%. This lesson says where it comes from and what it does not cover
 | Breaking that is a reaction | **electrolysis**, 14 kWh/kg | Heat alone cannot do it |
 | A can is already metal | melting, **0.7 kWh/kg** | A change of state, not a reaction |
 | So the ratio | 0.7 / 14 = **5%** | C35's figure, derived |
-| One can | 0.173 kWh = **17 hours** of a 10 W bulb | And 60 a year is two days of a fridge |
-| Plastic is different | the chains **snap** | Weaker each time -- **downcycling** |
-
-**The one line to remember:** waste is **finished material**, and the energy you save by recycling is exactly the size of the job you are not doing again -- which is why a kilogram of cans is worth nine kilograms of bottles, and why the bin that matters most is the one with the least in it.
+| One can | 0.173 kWh = **17 hours** of a 10 W bulb | A town's 5 tonnes is **25 houses** |
 
 **Next in Level 2:** B35, where nobody separates anything and something still has to be supplied.`}}}function L7(){return{root:{id:"root",speaker:"AI",content:`B35 told you a compost heap gets **hot**, that the heat kills weed seeds, and that without **air** it goes slow, cold and smelly.
 
@@ -39038,6 +39002,8 @@ And that closes Big Idea 35. All three lessons asked **what do you have to suppl
 - **Say what a number is measured from before you multiply it** -- treble the rise, not the temperature
 - **When something disobeys a rule, check the rule's conditions** before applying more of it. Adding material to a cold smelly heap builds a bigger airless middle
 - **Still standing:** the rule is a straight line and a real heap is not. Past about **70 °C** the decomposers themselves die, so the middle goes quiet and the heap stops heating -- which is why big heaps are split rather than built bigger, and why the 82 °C the rule predicts for 1.5 m is never measured.`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"discovery"}},options:[{id:"done",label:"Complete Big Idea 35, Level 2",nextNodeId:"complete"}]},complete:{id:"complete",speaker:"AI",content:`**Level 2 Complete -- How Can We Turn Waste Into Resources?**
+
+**The takeaway.** A compost heap makes heat everywhere inside it and loses heat only at its **surface**, so a big heap settles hot and a small one never does. Ravi's 1 m heap sits **45 °C above the yard** and kills weed seeds; Sara's 30 cm heap reaches **29 °C** and never will, however long she waits. **Air** decides how much heat there is to begin with -- decomposers with oxygen get **16 kJ** from a gram of sugar and without it about **1**. That is why an airless heap is cold, slow and smelly all at once: it is one fact counted three ways.
 
 Level 1 described three processes. Level 2 asks what each one costs, and the three answers are the same kind of thing.
 
