@@ -703,6 +703,42 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**Every number a canvas prints must be computable from the other numbers it prints.** A
+reader looked at L2P35 reading `aluminium 70 of 120 kg` above `purity 59%`, did the
+division, got 58, and asked where 59 came from. It came from the figures **behind** the
+display: at a 5.5% carry-over the junk is really 49.5 kg, so the lab divided 70 by 119.5
+while showing 70 and 120. **In 31 of its 231 reachable settings the printed numbers could
+not reproduce the printed answer**, and no checker can see it -- every string is well
+formed and every value is correct.
+
+The fix is one line and it is the right way round: **round first, then compute.** The lab
+now derives the purity, the verdict and the meter from the kilograms it is going to
+print, so the division on screen is the division it did. A reader who checks the
+arithmetic is the most valuable reader a lesson has, and a lab that cannot survive being
+checked is worse than one with no numbers on it.
+
+**The same applies to a threshold.** `sells` compared the unrounded purity with 95%,
+so a bale displaying **95%** could be labelled *rejected*. It now compares the percentage
+that is shown. **Where a verdict and a display describe the same quantity, compute both
+from the same rounded value.**
+
+**The same scan found one more and cleared the rest.** Looking for the exact shape -- a
+canvas that prints an `A of B` row **and** a percentage -- gives **3 labs of 92**, which is
+a short enough list to read by hand. L3B21 is clean by construction, because CLAUDE.md
+had already made its dial divide the pool into whole countable dots. L3B33's relationship
+needs a square root, which nobody checks by eye. And **L3B31 had the identical defect in
+177 of its 520 settings** -- it printed `oxygen in 0.03 of 0.10 mm` beside a share
+computed from the unrounded 0.0333. Rounding before deriving fixes it, as it did L2P35.
+**A looser scan for the same class reported 77 labs and was useless**; the narrow shape
+reported 3 and found the one that mattered.
+
+**And a trap for verifying any of this in Python: `round()` is not `Math.round()`.**
+Python rounds a half to even -- `round(4.5)` is **4** -- while JavaScript rounds a half
+upward, so `Math.round(4.5)` is **5**. A sweep written in Python said the 95% line fell at
+a 70% catch when the lab really puts it at 90%, which would have sent a lesson bullet
+wrong in the course of fixing one. **Use `math.floor(x + 0.5)` when checking a lab's
+rounding**, and be suspicious of any verification whose answers all land on a half.
+
 **A label that names a category instead of the thing is the same defect as no label.**
 L2P35's bale was drawn in two bands reading `metal 90 kg` and `junk 18 kg`, and a reader
 asked where the word **aluminium** was. It was nowhere on the canvas -- and *metal* is

@@ -37,9 +37,13 @@ export const L3B31FilmLab = ({ state, onStateChange }: Props) => {
         const film = filmOf(raw);
         const oxy = oxyOf(raw2);
         const pen = PEN_AT_9 * Math.sqrt(oxy / 9);
-        const aerobic = Math.min(film, pen);
+        // Rounded to the two decimals the canvas prints BEFORE anything is derived from
+        // it, so the subtraction and the percentage on screen are the ones a reader
+        // doing them by hand would get. Computing the share from the unrounded skin
+        // disagreed with the printed millimetres in 177 of the 520 settings.
+        const aerobic = Math.round(Math.min(film, pen) * 100) / 100;
         const anaerobic = Math.max(0, film - aerobic);
-        const share = anaerobic / film;
+        const share = film > 0 ? anaerobic / film : 0;
         const sulfide = anaerobic > 0.001;
 
         const artTop = stageTop + 18;

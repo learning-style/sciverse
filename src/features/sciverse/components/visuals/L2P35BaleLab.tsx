@@ -29,11 +29,19 @@ export const L2P35BaleLab = ({ state, onStateChange }: Props) => {
     const drawScene = ({ ctx, safeRight, raw, raw2, stageTop, stageBottom }: LabScene) => {
         const r = catchOf(raw) / 100;
         const c = junkOf(raw2) / 100;
-        const got = TARGET * r;
-        const junk = (TOTAL - TARGET) * c;
+        // Every figure is computed from the KILOGRAMS THE CANVAS PRINTS, not from the
+        // exact values behind them. A reader asked how 59% came from 'aluminium 70 of
+        // 120 kg', and it did not: the junk was really 49.5 kg, so the purity was
+        // 70/119.5 while the screen showed 70 and 120. In 31 of the 231 reachable
+        // settings the printed numbers could not reproduce the printed answer.
+        const got = Math.round(TARGET * r);
+        const junk = Math.round((TOTAL - TARGET) * c);
         const bale = got + junk;
         const purity = bale > 0 ? got / bale : 0;
-        const sells = purity >= SELLS;
+        // and the verdict follows the percentage that is SHOWN, so a bale reading 95%
+        // never says it is rejected
+        const shown = Math.round(purity * 100);
+        const sells = shown >= SELLS * 100;
 
         const artTop = stageTop + 18;
         const artBottom = stageBottom - 52;
@@ -153,7 +161,7 @@ export const L2P35BaleLab = ({ state, onStateChange }: Props) => {
                     baleY + junkH + (baleH - junkH) / 2 + 4, 'bold 11px monospace',
                     '#ffffff', 'center', fullW * 0.34);
             }
-            outlineText(ctx, 'rejects ' + Math.round(rejects) + ' kg', rx,
+            outlineText(ctx, 'rejects ' + rejects + ' kg', rx,
                 floorY - rh * 1.45 - 16, 'bold 11px monospace', JUNK, 'center', fullW * 0.46);
 
             if (fit >= 1) {
@@ -164,13 +172,13 @@ export const L2P35BaleLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, 'aluminium ' + Math.round(got) + ' of ' + Math.round(bale) + ' kg',
+        outlineText(ctx, 'aluminium ' + got + ' of ' + bale + ' kg',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
-        outlineText(ctx, 'purity ' + (purity * 100).toFixed(0) + '% of the 95% wanted',
+        outlineText(ctx, 'purity ' + shown + '% of the 95% wanted',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace',
             sells ? OK : JUNK, 'center', safeRight - 30);
 
-        fitText(ctx, (purity * 100).toFixed(0) + '% aluminium', safeRight / 2, 94, safeRight - 24, 16);
+        fitText(ctx, shown + '% aluminium', safeRight / 2, 94, safeRight - 24, 16);
         fitText(ctx, 'a bale is a block to sell', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
