@@ -830,6 +830,63 @@ Level 3 lesson from Big Idea 21 up. It is harmless today -- `LEVEL1_MAX_VISIBLE_
 is 2, which is what those labs have -- but it prepends Level 1 copy to their control
 panels, and the gate is a Big Idea number standing where a level belongs.
 
+**Big Idea 35 was the most heavily encircled yet, and the scan paid for itself four
+times.** Its listed ground is sorting, recycling chemistry and composting, and almost
+every obvious lesson was already written. **L2C6 is literally a recycling plant's float
+tank**, dissolving salt to split PET from PVC, so density separation was gone. **L2C13
+and L3C13** own polymer chain length and the HDPE/LDPE crystallinity, so *chains snap
+when heated* could only be cited. **L3C33**, three days old, owns the compost
+carbon-to-nitrogen ratio, the greens and browns and the break-even at 25. **Big Idea 9**
+owns the fertiliser label, **15** owns the Haber process, **16** owns magnets and **2**
+owns surface-area-to-volume.
+
+**What was left was better than what was taken, and the test was the Big Idea's own
+question.** *How can we turn waste into resources?* -- so each lesson asks **what you have
+to supply**, and in none of the three is the answer the material.
+
+**L2P35 is the finding worth keeping.** A sorting line is judged by **two** numbers and
+the trap is that they are shares of **different piles**: 90% of 100 kg of aluminium is 90
+kg, while 2% of the other 900 kg is **18 kg**, so a sorter that catches nine tenths and
+makes a two per cent mistake produces a bale at **83%** and is rejected. **When the target
+is a small part of what you are looking through, a small mistake is a big contamination.**
+The cure is a second pass, where the junk is multiplied by the small number twice --
+0.0004 against 0.81, so **the junk falls five hundred times faster** -- and the price is
+nine kilograms of aluminium. **Purity is bought with recovery.** Its checkpoint is the one
+that matters: a better sensor moves the purity **one** point and a slower belt moves it
+**eight**, because 98% *sounds* like purity and is recovery.
+
+**L2C35 derives Level 1's 5% from a distinction rather than a measurement:** making
+aluminium is a **reaction** -- the metal is locked to oxygen in Al2O3 and only
+electrolysis breaks it -- and recycling is a **change of state**. A can in a bin is
+already metal and nothing about throwing it away undid that. 14 kWh/kg against 0.7, so one
+13 g can saves 0.173 kWh, which is **17 hours of a 10 W bulb**. And the sting: **5 tonnes
+of cans beats 25 tonnes of bottles**, 66,500 kWh against 37,500, so **the bin that matters
+most is the one with the least in it**.
+
+**L2B35 anchors on a measurement, in the L2P32 way**, rather than on constants: a
+well-aired 1 m heap sits **45 C above the yard**, and everything scales from that one
+figure. Heat is made in the volume and lost at the surface, so the rise goes with size,
+and a **0.3 m heap reaches 28 C** and can never kill a weed seed. **A small heap is not a
+slow heap, it is a cooler one.** Then air: decomposers with oxygen get **16 kJ** from a
+gram of sugar and without it **1 kJ**, so **cold, slow and smelly are one fact counted
+three ways** -- a sixteenth of the heat, sixteen times the food for the same growth, and
+leftovers that are acids rather than a gas.
+
+**The close is the strongest part, and it came out of writing the third lesson rather
+than being planned.** All three supply something small and unlike the material --
+**recovery, heat, air** -- and in all three **leaving it out does not slow the process
+down, it changes what the process is**. A rejected bale is not a slow bale; an airless
+heap is not a slow heap. **Recycling does not fail gradually, it falls off a threshold**,
+which is why one wrong item in a bin can matter more than the rest of the load.
+
+**Three claims in the explore nodes were wrong and the reachable-set sweep caught all
+three.** *The junk at 0.5% passes whatever the catch is doing* -- it does not, you need
+the catch at 90% too, because at a low catch there is less metal to dilute the junk with.
+*Steel's bars sit between the two* -- at the figure the lab held, steel saved **less** than
+plastic, so the lab's number was wrong rather than the sentence. And the heap passes 70 C
+at **1.3 m**, not the 1.6 the bullet claimed. **Writing a bullet that names a dial value
+is writing a test, and it fails about once per Big Idea.**
+
 **Big Idea 34's collision scan killed two designs out of three, and that is the entry
 worth keeping.** Its listed ground is irrigation, fertiliser and pests, and almost none
 of it was free. **Big Idea 19 owns the soil arithmetic**: L2P19 is `runoff = rainfall

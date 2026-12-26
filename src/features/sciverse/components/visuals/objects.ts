@@ -642,3 +642,41 @@ export const drawLadybird = (ctx: Ctx, cx: number, cy: number, r: number,
     ctx.arc(cx, cy - r * 0.92, r * 0.42, Math.PI, Math.PI * 2);
     ctx.fill();
 };
+
+/**
+ * A thermometer: a bulb, a stem, and mercury filling it to `fill` of its length. The
+ * caller gives the fill rather than a temperature, because only the lab knows its scale.
+ */
+export const drawThermometer = (ctx: Ctx, cx: number, baseY: number, h: number,
+    fill: number, liquid: string, ink: string) => {
+    const r = Math.max(3, h * 0.085);
+    const w = r * 0.86;
+    const top = baseY - h;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(cx - w / 2, top + w / 2);
+    ctx.arc(cx, top + w / 2, w / 2, Math.PI, 0);
+    ctx.lineTo(cx + w / 2, baseY - r * 1.4);
+    ctx.arc(cx, baseY - r, r, -Math.PI * 0.38, Math.PI * 1.38);
+    ctx.closePath();
+    paint(ctx, '#ffffff', ink, Math.max(0.9, r * 0.2));
+    // the liquid: the bulb always, then up the stem by the fill
+    const stemTop = top + w / 2;
+    const stemBot = baseY - r * 1.4;
+    ctx.fillStyle = liquid;
+    ctx.beginPath();
+    ctx.arc(cx, baseY - r, r * 0.68, 0, Math.PI * 2);
+    ctx.fill();
+    const level = stemBot - Math.max(0, Math.min(1, fill)) * (stemBot - stemTop);
+    ctx.fillRect(cx - w * 0.2, level, w * 0.4, stemBot - level + 2);
+    // a few scale marks, so it reads as a thermometer rather than a tube
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = Math.max(0.6, r * 0.12);
+    for (let k = 1; k <= 4; k++) {
+        const y = stemBot - (k / 5) * (stemBot - stemTop);
+        ctx.beginPath();
+        ctx.moveTo(cx + w / 2, y);
+        ctx.lineTo(cx + w * 0.9, y);
+        ctx.stroke();
+    }
+};

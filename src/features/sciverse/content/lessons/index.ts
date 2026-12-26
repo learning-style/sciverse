@@ -355,6 +355,9 @@ import { getL3B33Script } from './l3b33-different-beats-many';
 import { getL2P34Script } from './l2p34-water-in-millimetres';
 import { getL2C34Script } from './l2c34-the-salt-left-behind';
 import { getL2B34Script } from './l2b34-when-not-to-spray';
+import { getL2P35Script } from './l2p35-pure-enough-to-sell';
+import { getL2C35Script } from './l2c35-the-separation-already-paid-for';
+import { getL2B35Script } from './l2b35-why-a-small-heap-stays-cold';
 import { getL3P16Script } from './l3p16-making-a-field';
 import { getL3C16Script } from './l3c16-why-magnets-stay';
 import { getL3B16Script } from './l3b16-the-compass-that-cannot-say-north';
@@ -1486,6 +1489,9 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l2p34': getL2P34Script,
     'l2c34': getL2C34Script,
     'l2b34': getL2B34Script,
+    'l2p35': getL2P35Script,
+    'l2c35': getL2C35Script,
+    'l2b35': getL2B35Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -2104,6 +2110,9 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'l2p34', title: 'Water in Millimetres', subtitle: 'A depth is litres per square metre, and efficiency buys land', discipline: 'physics', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '💧', accentColor: 'indigo', crossLinks: ['p34', 'l2c34'], level: 2 },
     { id: 'l2c34', title: 'The Salt Left Behind', subtitle: 'Water leaves as vapour and the salt cannot follow it', discipline: 'chemistry', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '🧂', accentColor: 'emerald', crossLinks: ['c34', 'l2p34'], level: 2 },
     { id: 'l2b34', title: 'When Not to Spray', subtitle: 'The break-even infestation, and why the spray you skip matters', discipline: 'biology', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '🐞', accentColor: 'rose', crossLinks: ['b34', 'l2c34'], level: 2 },
+    { id: 'l2p35', title: 'Pure Enough to Sell', subtitle: 'Recovery and purity pull against each other, so purity is bought', discipline: 'physics', bigIdea: 35, bigIdeaTitle: 'How Can We Turn Waste Into Resources?', icon: '♻️', accentColor: 'indigo', crossLinks: ['p35', 'l2c35'], level: 2 },
+    { id: 'l2c35', title: 'The Separation Already Paid For', subtitle: 'A can is already metal, so recycling skips the reaction', discipline: 'chemistry', bigIdea: 35, bigIdeaTitle: 'How Can We Turn Waste Into Resources?', icon: '🥫', accentColor: 'emerald', crossLinks: ['c35', 'l2p35'], level: 2 },
+    { id: 'l2b35', title: 'Why a Small Heap Stays Cold', subtitle: 'Heat made in the volume, lost at the surface, and air worth sixteen', discipline: 'biology', bigIdea: 35, bigIdeaTitle: 'How Can We Turn Waste Into Resources?', icon: '🍂', accentColor: 'rose', crossLinks: ['b35', 'l2c35'], level: 2 },
     { id: 'l3b23', title: 'Why the Edge Does the Work', subtitle: 'One rule for every shape: the largest circle that fits', discipline: 'biology', bigIdea: 23, bigIdeaTitle: 'How Do Materials Break and Recover?', icon: '⭕', accentColor: 'rose', crossLinks: ['l2b23', 'l3c23'], level: 3 },
     { id: 'l3p19', title: 'Why the Ground Stops Drinking', subtitle: 'Dry soil pulls, but the pull has further to reach', discipline: 'physics', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🪨', accentColor: 'indigo', crossLinks: ['l2p19', 'p19'], level: 3 },
     { id: 'l3c19', title: 'Why Nitrate Is the One That Leaves', subtitle: 'Soil grips positive ions and repels nitrate', discipline: 'chemistry', bigIdea: 19, bigIdeaTitle: 'How Does Soil Support Life?', icon: '🌱', accentColor: 'emerald', crossLinks: ['l2c19', 'l3p19'], level: 3 },

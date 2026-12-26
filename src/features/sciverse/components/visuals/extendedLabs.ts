@@ -251,6 +251,9 @@ import { L3B33PortfolioLab } from './L3B33PortfolioLab';
 import { L2P34DepthLab } from './L2P34DepthLab';
 import { L2C34SaltLab } from './L2C34SaltLab';
 import { L2B34ThresholdLab } from './L2B34ThresholdLab';
+import { L2P35BaleLab } from './L2P35BaleLab';
+import { L2C35RoutesLab } from './L2C35RoutesLab';
+import { L2B35HeapLab } from './L2B35HeapLab';
 import { L2C17SteelLab } from './L2C17SteelLab';
 import { L2B17HollowLab } from './L2B17HollowLab';
 import { L3P17BucklingLab } from './L3P17BucklingLab';
@@ -518,6 +521,9 @@ export const EXTENDED_LAB_COMPONENTS: Record<string, ComponentType<LabProps>> = 
     l2p34: L2P34DepthLab,
     l2c34: L2C34SaltLab,
     l2b34: L2B34ThresholdLab,
+    l2p35: L2P35BaleLab,
+    l2c35: L2C35RoutesLab,
+    l2b35: L2B35HeapLab,
     l2c17: L2C17SteelLab,
     l2b17: L2B17HollowLab,
     l3p17: L3P17BucklingLab,
