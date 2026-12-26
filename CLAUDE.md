@@ -703,6 +703,28 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**A gauge that repeats its own dial has spent a slot and said nothing.** L2B34's bar was
+captioned *Aphids on Each Ear*, running from `none at all` to `20 an ear` -- which is the
+first dial, drawn twice. A reader asked the obvious question: *it does not show any result
+of the number of aphids -- did you mean to put a message like to spray or not to spray?*
+They were right, and the lesson is a **decision**, so the bar should carry it.
+
+It now measures the **damage against the GBP 25 spray**, from `spraying loses` to
+`spraying pays`, with the break-even at the **middle** of the bar. The gain is that it
+folds in **both** dials: 20 aphids at a low grain price reads the same as 5 at a normal
+one, which is the lesson's own finding and something the aphid count alone can never show.
+**Where a lab's subject is a decision, the gauge is where the decision goes** -- and the
+giveaway that it is not is a caption that could be copied from the control panel.
+
+**The scan for the same defect found five more and all five are fine**, which is worth
+recording so nobody repeats it. Five Level 2 and Level 3 gauges are captioned word for
+word with their first dial -- Temperature, Efficiency, Bits for Each Symbol -- but every
+one of them carries a **verdict** at the ends: `magnetic` against `magnetism gone`,
+`all work wasted` against `no work wasted`. Repeating the quantity is harmless when the
+ends say what it means. **The defect is not the echo, it is an echo with no verdict** --
+and `check-visual`'s existing rule misses that case, because it looks for two ends that
+are both bare *numbers* and `none at all` is a phrase.
+
 **An unexpanded acronym is still an unexplained word, and a currency code is the easiest
 one to miss.** A reader asked what **GBP** meant in L2B34. It was there **80 times** --
 60 in the lesson, 15 in the assessment, 5 on the canvas -- and expanded nowhere, against

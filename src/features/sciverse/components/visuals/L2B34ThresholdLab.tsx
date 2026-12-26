@@ -123,10 +123,15 @@ export const L2B34ThresholdLab = ({ state, onStateChange }: Props) => {
 
         return {
             meter: {
-                fraction: Math.max(0, Math.min(1, aphids / 20)),
-                caption: 'Aphids on Each Ear',
-                low: 'none at all',
-                high: '20 an ear',
+                // The bar used to repeat the first dial -- aphids, from none to twenty --
+                // which says how big and never says what to do, and this lesson is a
+                // decision. It now measures the damage against the GBP 25 spray, so the
+                // break-even sits at the MIDDLE of the bar and both dials move it: more
+                // aphids push right, and so does a higher grain price.
+                fraction: Math.max(0, Math.min(1, damage / (2 * SPRAY))),
+                caption: 'What the Spray Is Worth',
+                low: 'spraying loses',
+                high: 'spraying pays',
                 stops: ['#d1fae5', '#fcd34d', EAR_INK] as [string, string, string],
             },
             note: 'One ear of wheat with its aphids, and the two costs next to it: what the '
