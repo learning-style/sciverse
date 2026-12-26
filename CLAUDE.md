@@ -703,6 +703,27 @@ knew `divide` and not `division`, `destroy` and not `destructive` -- for **+0 ro
 394 words against 153 and 411 before this Big Idea existed.** Six lessons were added and
 the backlog went down.
 
+**A label that names a category instead of the thing is the same defect as no label.**
+L2P35's bale was drawn in two bands reading `metal 90 kg` and `junk 18 kg`, and a reader
+asked where the word **aluminium** was. It was nowhere on the canvas -- and *metal* is
+exactly the wrong word there, because **the other metals are junk**: a steel can in an
+aluminium bale is junk, since the furnace runs at 660 C and steel does not melt until
+about 1,500. The bands now read `aluminium` and `junk`, the headline reads
+`83% aluminium`, and the gauge reads **Aluminium in the Bale** from `mostly junk` to
+`clean aluminium`.
+
+**Moving the numbers out of the bands is what made it fit.** A band is as wide as the
+bale, which is 45px at a 240px panel, so `aluminium 90 kg` could never render there. The
+bands now say **what** and the footer says **how much** -- `aluminium 90 of 108 kg` --
+which is clearer as well as narrower. **Where a label will not fit beside the thing, split
+it: the name goes on the thing and the quantity goes on a full-width line.**
+
+**And the same reader asked what a bale is.** The word was on the canvas five times and
+defined only in the lesson. The `note` now defines it in its first sentence -- *a crushed
+block a factory will buy* -- and the second headline row carries `a bale is a block to
+sell`. **A word the canvas uses as a noun needs a definition the canvas can reach**, and
+the note is the only slot with room for one.
+
 **A gauge that repeats its own dial has spent a slot and said nothing.** L2B34's bar was
 captioned *Aphids on Each Ear*, running from `none at all` to `20 an ear` -- which is the
 first dial, drawn twice. A reader asked the obvious question: *it does not show any result

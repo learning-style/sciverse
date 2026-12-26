@@ -139,14 +139,19 @@ export const L2P35BaleLab = ({ state, onStateChange }: Props) => {
                 'bold 11px monospace', BELT, 'center', fullW * 0.44);
             outlineText(ctx, 'the bale', baleX, baleY - 7,
                 'bold 11px monospace', INK, 'center', fullW * 0.32);
+            // A reader asked where the word aluminium was, and it was nowhere on the
+            // canvas -- the bands said 'metal', which could have been any of them, and
+            // the whole point is that steel in an aluminium bale is junk. The bands now
+            // name what they are and the footer carries the kilograms, because a band
+            // the width of the bale cannot hold both at a 240px panel.
             if (junkH >= 13) {
-                outlineText(ctx, 'junk ' + Math.round(junk) + ' kg', baleX, baleY + junkH / 2 + 4,
-                    'bold 11px monospace', '#ffffff', 'center', baleW + 10);
+                outlineText(ctx, 'junk', baleX, baleY + junkH / 2 + 4,
+                    'bold 11px monospace', '#ffffff', 'center', fullW * 0.34);
             }
             if (baleH - junkH >= 13) {
-                outlineText(ctx, 'metal ' + Math.round(got) + ' kg', baleX,
+                outlineText(ctx, 'aluminium', baleX,
                     baleY + junkH + (baleH - junkH) / 2 + 4, 'bold 11px monospace',
-                    '#ffffff', 'center', baleW + 10);
+                    '#ffffff', 'center', fullW * 0.34);
             }
             outlineText(ctx, 'rejects ' + Math.round(rejects) + ' kg', rx,
                 floorY - rh * 1.45 - 16, 'bold 11px monospace', JUNK, 'center', fullW * 0.46);
@@ -159,26 +164,26 @@ export const L2P35BaleLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, Math.round(got) + ' of ' + Math.round(bale) + ' kg is metal',
+        outlineText(ctx, 'aluminium ' + Math.round(got) + ' of ' + Math.round(bale) + ' kg',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
         outlineText(ctx, 'purity ' + (purity * 100).toFixed(0) + '% of the 95% wanted',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace',
             sells ? OK : JUNK, 'center', safeRight - 30);
 
-        fitText(ctx, (purity * 100).toFixed(0) + '% pure', safeRight / 2, 94, safeRight - 24, 16);
-        fitText(ctx, 'one bale from 1,000 kg of waste', safeRight / 2, 118, safeRight - 24, 13);
+        fitText(ctx, (purity * 100).toFixed(0) + '% aluminium', safeRight / 2, 94, safeRight - 24, 16);
+        fitText(ctx, 'a bale is a block to sell', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
             meter: {
                 fraction: Math.max(0, Math.min(1, purity)),
-                caption: 'Purity of the Bale',
+                caption: 'Aluminium in the Bale',
                 low: 'mostly junk',
-                high: 'clean enough to sell',
+                high: 'clean aluminium',
                 stops: ['#fed7aa', '#fcd34d', OK] as [string, string, string],
             },
-            note: 'One sorting line seen from the side: mixed waste on the belt, the bale '
-                + 'it kept on the right, the rejects below. One piece in ten is the metal, '
-                + 'so a small mistake on the other nine fills a lot of the bale.',
+            note: 'One sorting line seen from the side: mixed waste on the belt, and the '
+                + 'bale it kept on the right -- a crushed block a factory will buy. One '
+                + 'piece in ten is aluminium; steel, plastic and all the rest is junk here.',
         };
     };
 
