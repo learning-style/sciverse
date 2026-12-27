@@ -17,6 +17,10 @@ const MJ_PER_MM = 2.4;         // L2B5's 2,400 J/g, as MJ to evaporate 1 mm from
 const RAIN = 250;              // mm a season, L2P34's figure
 const EFF = 0.9;               // drip, L2P34's figure
 const ALLOC = 500000;          // m3 of allocation, L2P34's figure
+// the most the two dials can ask the farmer for: 16 MJ across 180 days is 1,201 mm
+// of demand, less the 250 the rain brings. The gauge was scaled to 500 and so sat
+// pinned at full for every setting above it.
+const MAX_FIND = 950;
 const INK = '#0f172a';
 const SUNC = '#f59e0b';
 const SUN_INK = '#92400e';     // brightness 0.29 -- the words
@@ -138,10 +142,10 @@ export const L3P34DemandLab = ({ state, onStateChange }: Props) => {
 
         return {
             meter: {
-                fraction: Math.max(0, Math.min(1, fromFarmer / 500)),
+                fraction: Math.max(0, Math.min(1, fromFarmer / MAX_FIND)),
                 caption: 'What the Farmer Must Find',
-                low: 'no pumping at all',
-                high: '500 mm to pump',
+                low: '0 mm to pump',
+                high: MAX_FIND + ' mm to pump',
                 stops: [LEAF, '#fcd34d', WATER] as [string, string, string],
             },
             note: 'One square metre of field under the sun: the energy arriving has to go '

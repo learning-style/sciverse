@@ -17,6 +17,10 @@ const THRESH = 4.2;            // L2B34's spray threshold
 const BACK = 5;                // the population the spray was aimed at
 const CROWD = 50;              // past this an ear crowds and winged forms leave
 const DOTS_MAX = 24;
+// the widest gap the two dials can open: the slowest predators (35 days) against
+// the fastest aphids (back in 9). The gauge's top label is read off this, so the
+// number printed and the number divided by cannot drift apart.
+const MAX_WINDOW = 26;
 const INK = '#0f172a';
 const APHID = '#15803d';       // brightness 0.35 -- the aphids
 const EAR = '#fcd34d';
@@ -128,7 +132,7 @@ export const L3B34RaceLab = ({ state, onStateChange }: Props) => {
 
         outlineText(ctx, 'back to 5 aphids in ' + rec + ' days',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
-        outlineText(ctx, window > 0 ? 'then ' + window + ' days no aphid is eaten'
+        outlineText(ctx, window > 0 ? 'then ' + window + ' days unguarded'
             : 'predators back after ' + ret + ' days',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace',
             window > 0 ? FREE_INK : APHID, 'center', safeRight - 30);
@@ -139,10 +143,13 @@ export const L3B34RaceLab = ({ state, onStateChange }: Props) => {
 
         return {
             meter: {
-                fraction: Math.max(0, Math.min(1, window > 0 ? window / 26 : 0)),
+                fraction: Math.max(0, Math.min(1, window > 0 ? window / MAX_WINDOW : 0)),
                 caption: 'Days Nothing Eats the Aphids',
-                low: 'aphids always eaten',
-                high: '26 days free',
+                // a count, so both ends are the same quantity at its two values --
+                // 'aphids always eaten' against '26 days free' was a state against
+                // a number, which is two different kinds of thing on one bar
+                low: '0 days free',
+                high: MAX_WINDOW + ' days free',
                 stops: [APHID, '#fcd34d', BUG] as [string, string, string],
             },
             note: 'Three ears of wheat after a spray: the day it was sprayed, the day the '

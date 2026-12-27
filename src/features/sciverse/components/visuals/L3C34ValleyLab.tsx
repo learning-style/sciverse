@@ -179,7 +179,7 @@ export const L3C34ValleyLab = ({ state, onStateChange }: Props) => {
 
         outlineText(ctx, 'water taken: ' + shares.join(', ') + '%',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', FIELD, 'center', safeRight - 30);
-        outlineText(ctx, total + '% of the river, ' + ceiling + '% allowed',
+        outlineText(ctx, total + '% taken, ' + ceiling + '% allowed',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', INK, 'center', safeRight - 30);
 
         fitText(ctx, ceiling + '% of the river usable', safeRight / 2, 94, safeRight - 24, 16);
