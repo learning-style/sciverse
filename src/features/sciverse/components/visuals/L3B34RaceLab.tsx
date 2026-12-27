@@ -106,8 +106,13 @@ export const L3B34RaceLab = ({ state, onStateChange }: Props) => {
                 outlineText(ctx, 'day ' + d, left + slot * (i + 0.5), dayY,
                     'bold 11px monospace', i === 2 ? FREE_INK : MUTED, 'center', slot - 8);
             });
-            if (window > 0 && freeW > 90) {
-                outlineText(ctx, 'nothing eating them', left + freeW / 2, stripY + 11,
+            // the long form where the strip is wide enough for it, the short one
+            // otherwise -- but the aphids are named either way, never 'them'
+            if (window > 0 && freeW > 160) {
+                outlineText(ctx, 'nothing eats the aphids', left + freeW / 2,
+                    stripY + 11, 'bold 11px monospace', FREE_INK, 'center', freeW - 8);
+            } else if (window > 0 && freeW > 105) {
+                outlineText(ctx, 'no aphids eaten', left + freeW / 2, stripY + 11,
                     'bold 11px monospace', FREE_INK, 'center', freeW - 8);
             }
 
@@ -115,7 +120,7 @@ export const L3B34RaceLab = ({ state, onStateChange }: Props) => {
                 // 37 characters would not reach 11px on a 320px phone
                 outlineText(ctx, window <= 0 ? 'the predators get back first'
                     : crowded ? 'crowded: winged aphids leave'
-                    : finalPop + ' an ear, threshold ' + THRESH,
+                    : finalPop + ' aphids an ear, threshold ' + THRESH,
                     safeRight / 2, artBase + 13, 'bold 11px monospace',
                     window <= 0 ? APHID : FREE_INK, 'center', safeRight - 24);
             }
@@ -123,21 +128,21 @@ export const L3B34RaceLab = ({ state, onStateChange }: Props) => {
 
         outlineText(ctx, 'back to 5 an ear in ' + rec + ' days',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
-        outlineText(ctx, window > 0 ? 'then ' + window + ' free days: ' + finalPop + ' an ear'
+        outlineText(ctx, window > 0 ? 'then ' + window + ' days no aphid is eaten'
             : 'predators back after ' + ret + ' days',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace',
             window > 0 ? FREE_INK : APHID, 'center', safeRight - 30);
 
-        fitText(ctx, window > 0 ? finalPop + ' aphids an ear' : 'held under 5 an ear',
+        fitText(ctx, window > 0 ? finalPop + ' aphids an ear' : 'aphids held under 5 an ear',
             safeRight / 2, 94, safeRight - 24, 16);
         fitText(ctx, 'threshold ' + THRESH + ' an ear', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
             meter: {
                 fraction: Math.max(0, Math.min(1, window > 0 ? window / 26 : 0)),
-                caption: 'Days With Nothing Eating Them',
-                low: 'guarded all through',
-                high: '26 free days',
+                caption: 'Days Nothing Eats the Aphids',
+                low: 'aphids always eaten',
+                high: '26 days free',
                 stops: [APHID, '#fcd34d', BUG] as [string, string, string],
             },
             note: 'Three ears of wheat after a spray: the day it was sprayed, the day the '

@@ -159,8 +159,9 @@ export const L3C34ValleyLab = ({ state, onStateChange }: Props) => {
                 'bold 11px monospace', WATER, 'left', fullW * 0.40);
             outlineText(ctx, 'out ' + outSalt + ' mg/L', left + fullW, labelY,
                 'bold 11px monospace', SALT, 'right', fullW * 0.40);
-            outlineText(ctx, 'must leave: ' + (100 - ceiling) + '%', left + fullW * 0.5,
-                riverY - floorHalf - 4, 'bold 11px monospace', SALT, 'center', fullW * 0.52);
+            outlineText(ctx, 'water that must leave: ' + (100 - ceiling) + '%',
+                left + fullW * 0.5, riverY - floorHalf - 4, 'bold 11px monospace',
+                SALT, 'center', fullW * 0.92);
             if (fieldTop - artTop >= 16) {
                 outlineText(ctx, vapH > 6 ? 'farms: water leaves as vapour' : 'farms',
                     left + fullW * 0.5, fieldTop - vapH - 8,
@@ -176,9 +177,9 @@ export const L3C34ValleyLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, 'farms take ' + shares.join(', ') + '%',
+        outlineText(ctx, 'water taken: ' + shares.join(', ') + '%',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', FIELD, 'center', safeRight - 30);
-        outlineText(ctx, 'total ' + total + ' of ' + ceiling + '% allowed',
+        outlineText(ctx, total + '% of the river, ' + ceiling + '% allowed',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', INK, 'center', safeRight - 30);
 
         fitText(ctx, ceiling + '% of the river usable', safeRight / 2, 94, safeRight - 24, 16);
@@ -187,9 +188,9 @@ export const L3C34ValleyLab = ({ state, onStateChange }: Props) => {
         return {
             meter: {
                 fraction: Math.max(0, Math.min(1, ceiling / 100)),
-                caption: 'Share the Valley Can Consume',
-                low: 'none: too salty',
-                high: 'nearly all of it',
+                caption: 'Water the Valley Can Use',
+                low: 'none at all',
+                high: 'nearly all the water',
                 stops: [SALT, '#fcd34d', FIELD] as [string, string, string],
             },
             note: 'A valley of farms seen from above: the river runs left to right and '
@@ -217,7 +218,7 @@ export const L3C34ValleyLab = ({ state, onStateChange }: Props) => {
                 max: 70,
                 initial: 50,
                 step: 5,
-                display: raw => takeOf(raw) + '% of the flow',
+                display: raw => takeOf(raw) + '% of the water',
             }}
             accent="emerald"
             sky={['#ecfdf5', '#f8fafc']}
