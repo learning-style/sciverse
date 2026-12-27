@@ -93,7 +93,7 @@ export const bigIdea34Level3Assessment: AssessmentData = {
             options: ['The predators, because larger animals survive a spray better', 'They recover together, since both were cut by the same 95%', 'Neither — both are gone for the rest of the season', 'The aphids: 4.3 doublings is 13 days from survivors already on the plants, against about 21 days for predators that have to arrive, mate and lay'],
             correctIndex: 3,
             hint: 'One population is multiplying where it stands. What does the other have to do first?',
-            explanation: 'That leaves an eight-day window with nothing eating them — 2.67 doublings, a factor of 6.4 — so the field goes from 5 aphids per ear back to 5 and then on to 32, against L2B34\'s threshold of 4.2. The spray bought thirteen days and handed back eight times the population it was aimed at.'
+            explanation: 'That leaves an eight-day window with nothing eating the aphids — 2.67 doublings, a factor of 6.4 — so the field goes from 5 aphids per ear back to 5 and then on to 32, against L2B34\'s threshold of 4.2. The spray bought thirteen days and handed back eight times the population it was aimed at.'
         },
         {
             id: 8,

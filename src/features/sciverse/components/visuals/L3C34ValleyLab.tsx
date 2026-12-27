@@ -170,7 +170,7 @@ export const L3C34ValleyLab = ({ state, onStateChange }: Props) => {
 
             if (fit >= 1) {
                 outlineText(ctx, ceiling <= 0 ? 'already too salty to irrigate'
-                    : total >= ceiling ? 'these four have taken it all'
+                    : total >= ceiling ? 'nothing left for farms below'
                     : (ceiling - total) + '% is left for farms below',
                     safeRight / 2, artBase + 13, 'bold 11px monospace',
                     total >= ceiling ? SALT : FIELD, 'center', safeRight - 24);

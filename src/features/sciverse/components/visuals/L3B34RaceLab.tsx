@@ -11,7 +11,7 @@ interface Props {
 // are back to the threshold, and the day the predators finally return. The sequence is
 // drawn rather than animated, because a glance is a still frame -- and the aphids are
 // drawn as countable dots on the ear so the growth is read rather than asserted. The
-// shaded strip beneath is the time with nothing eating them, which is the whole finding.
+// shaded strip beneath is the time nothing is eating the aphids, which is the finding.
 const START = 0.25;            // aphids per ear left by a 95% kill of 5 per ear
 const THRESH = 4.2;            // L2B34's spray threshold
 const BACK = 5;                // the population the spray was aimed at
@@ -126,7 +126,7 @@ export const L3B34RaceLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, 'back to 5 an ear in ' + rec + ' days',
+        outlineText(ctx, 'back to 5 aphids in ' + rec + ' days',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
         outlineText(ctx, window > 0 ? 'then ' + window + ' days no aphid is eaten'
             : 'predators back after ' + ret + ' days',
@@ -135,7 +135,7 @@ export const L3B34RaceLab = ({ state, onStateChange }: Props) => {
 
         fitText(ctx, window > 0 ? finalPop + ' aphids an ear' : 'aphids held under 5 an ear',
             safeRight / 2, 94, safeRight - 24, 16);
-        fitText(ctx, 'threshold ' + THRESH + ' an ear', safeRight / 2, 118, safeRight - 24, 13);
+        fitText(ctx, 'aphid threshold ' + THRESH + ' an ear', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
             meter: {
@@ -147,7 +147,7 @@ export const L3B34RaceLab = ({ state, onStateChange }: Props) => {
             },
             note: 'Three ears of wheat after a spray: the day it was sprayed, the day the '
                 + 'aphids are back to where they started, and the day the ladybirds fly '
-                + 'in again. The shaded strip is the time with nothing eating them.',
+                + 'in again. The shaded strip is the time with nothing eating the aphids.',
         };
     };
 

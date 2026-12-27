@@ -121,7 +121,7 @@ export const L3P34DemandLab = ({ state, onStateChange }: Props) => {
                 'bold 11px monospace', INK, 'center', fullW * 0.80);
 
             if (fit >= 1) {
-                outlineText(ctx, fromFarmer === 0 ? 'the rain covers it: no pumping'
+                outlineText(ctx, fromFarmer === 0 ? 'the rain covers the crop'
                     : hectares + ' hectares on the allocation',
                     safeRight / 2, artBase + 13, 'bold 11px monospace',
                     fromFarmer === 0 ? LEAF : INK, 'center', safeRight - 24);
@@ -140,7 +140,7 @@ export const L3P34DemandLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, fromFarmer / 500)),
                 caption: 'What the Farmer Must Find',
-                low: 'the rain covers it',
+                low: 'no pumping at all',
                 high: '500 mm to pump',
                 stops: [LEAF, '#fcd34d', WATER] as [string, string, string],
             },
