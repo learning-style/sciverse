@@ -999,6 +999,120 @@ plastic, so the lab's number was wrong rather than the sentence. And the heap pa
 at **1.3 m**, not the 1.6 the bullet claimed. **Writing a bullet that names a dial value
 is writing a test, and it fails about once per Big Idea.**
 
+**Big Idea 35's Level 3 is the third trio built entirely from Level 2's confessions, and
+the first whose three lessons share a shape rather than a subject: each process is
+stopped by exactly the property that makes it work.** Level 2 asked what you have to
+supply -- recovery, heat, air. Level 3 asks what no amount of supplying can fix, and in
+all three cases the limit is the mechanism seen from the other side. **L3P35**: a sorter
+senses a *property*, so it is blind to anything that matches the target on it.
+**L3C35**: melting changes the state and therefore changes *nothing else*. **L3B35**: the
+heap's heat is made by the organisms the heat kills. **None of the three is a shortage,
+so none can be bought away** -- and that is a sharper close than Level 2's threshold,
+because a threshold can at least be reached.
+
+**L3P35 removes two dials and leaves one, which is the cheapest kind of removal there
+is.** L2P35 set *catch* and *carry-over* independently and admitted it could not, since a
+sorter that confuses aluminium with steel will not confuse it with paper. The mechanism:
+an eddy-current separator measures **how far a piece is thrown**, and a **divider** is
+put somewhere along that scale -- so recovery and carry-over are **two readings of one
+wall**. Aluminium lands 70-120 cm, the junk in a band of its own, and what is achievable
+is set not by the machine but by the **overlap**: `recovery at a clean bale =
+(50 - overlap) / 50`, so **each centimetre of overlap costs exactly 2 points**, and zero
+overlap costs nothing at all. **The stream was the thing to improve, not the machine.**
+
+**And the second pass turns out to have had a condition nobody stated.** `0.02 x 0.02` is
+`1 - (1-p)^n` wearing a different hat and holds **only while each pass is an independent
+try**. **Copper** is thrown exactly as far as aluminium, so it gets through with
+probability **1**, every pass -- ten passes leave all the copper and 35% of the
+aluminium. **A second pass cures a random error and cannot touch a systematic one**; what
+cures copper is a **second property**, 2.7 against 8.96 g/cm3 with no overlap at all.
+**Where a formula multiplies two tries together, ask what makes them independent**, and
+say so where the formula is introduced.
+
+**L3C35 is one position in one series with two consequences, and L2C35 had used only the
+first.** Aluminium is **fifth** in the reactivity series, so a furnace cannot win it from
+Al2O3 -- hence electrolysis, hence the 14 kWh L2C35 built its lesson on. The same fact
+says that **nothing below aluminium can ever be oxidised out of it**, and the proof is
+one equation a learner already owns: thermite, **Fe2O3 + 2Al -> Al2O3 + 2Fe**, means iron
+oxide cannot exist in an aluminium melt. **Hard to win, and impossible to clean.** The
+only control left is **dilution**: 0.95x + 0.05(1 - x) <= 0.50 caps mixed scrap at **50%**
+of the melt, so it costs **7.35 kWh/kg** and L2C35's 13.3 saving becomes **6.65** -- and
+read the other way, **every kilogram of mixed scrap drags in a kilogram of primary
+metal.** Cans kept apart are 0.45% iron, already under the limit, and keep the whole
+13.3. **When a Level 2 lesson states a fact to explain one thing, check what else that
+fact decides** -- the second consequence is usually the Level 3 lesson.
+
+**L3B35 finds where Level 2 stops rather than an error in it, which is a better handover
+than a correction.** L2B35's straight line -- 45 C above the yard for every metre -- is
+**exactly right below 1.2 m**, which is larger than any heap in a garden. Above it the
+heap **settles**: the heat is made by bacteria and fungi whose **enzymes are folded
+proteins**, so production does not level off, it **stops**, and 1.5 m, 2 m and 3 m all
+sit near 70 C with **81%, 61% and 41%** still working. **A bigger heap is not a hotter
+heap, it is a bigger dead middle**, which is why sites build many heaps instead of one.
+**Spores** -- resting cells holding almost no water, and dry protein holds its fold where
+wet protein cannot -- make the succession reversible, so the heap is **paused, not
+sterilised**.
+
+**The close is the fifth apparent waste to turn out to be the mechanism, and the first
+where the waste is the product.** The **55 C** that kills a weed seed and the **70 C**
+that kills a thermophile are **the same unfolding measured on two organisms**, so a heap
+cannot clean itself of seeds without starting to clean itself of its workers -- and the
+fifteen degrees between them is the whole working range of hot composting. It also adds a
+**ceiling the system builds for itself** to the closing-biology shapes, after L3B18's
+collapsing ratio, L3B19's peaking product, L3B20's reciprocal, L3B21's amplification by
+scarcity, L3B24's flat-bottomed optimum and L3B30's pair of saturating curves.
+
+**A drawing can contradict the lesson's own misconception node, and nothing checks it.**
+L3C35 spends a whole node denying that heavier things sink out of a melt -- and its lab
+drew the iron as two neat rows of dots **sitting on the bottom of the pot**, because the
+spacing was floored at a comfortable minimum and the lattice grew upward from the base.
+Every checker passed it: the words are in the lesson, the canvas prints none of them, and
+the dot count was exactly right. The repair is a **fixed five-by-five lattice spanning
+the whole melt, filled in a scattered order**, so the dots read as a *concentration* --
+which is also CLAUDE.md's countable-units rule, since one dot is 0.05% and the 0.50%
+limit is exactly ten. **After drawing a lab, read its misconception node against the
+picture**: the one claim a lesson works hardest to deny is the one its artwork is most
+likely to assert.
+
+**Build a lab's layout from the floor upwards in explicit slots, and the whole class of
+composition defect disappears.** L3P35's first render put the entire picture in the
+**bottom third** of the stage with three labels on top of one another -- the fifth time
+this file has recorded that shape. What fixed all three labs was the same move: derive
+`avail`, choose the slots from the base up (`floorY`, then the bands, then what is left
+above), and make every *optional* decoration conditional on the room actually above it
+rather than on a floor. The labels then **degrade in priority order** instead of
+colliding. The specific trap worth naming: **reserve room for the label of the thing the
+lesson is about**, because the natural stacking order dropped the *aluminium* band's
+label on a phone and kept the junk's.
+
+**And separate geometry from rendering when sweeping a layout.** Rendering a canvas per
+combination timed out at two minutes on one lab; computing only the **label boxes**
+swept **49,000 settings across three labs in seconds** and found the one real defect --
+`divider 120 cm` running past `safeRight` on a 320px phone, in 240 settings. Render four
+or five frames to *look* at; sweep the geometry to *check*. The two jobs want different
+code.
+
+**The explore node described a visual the lab does not draw, for the fourth Big Idea
+running.** L3C35's said *the bar on the left* and *the bar on the right* when the lab has
+dots and one gauge; L3B35's said *a band of colour across it* when the lab draws a dome
+with a grey disc inside. Both were written before the labs existed and never re-read.
+**Rewrite the explore node in the same commit as the scene** -- this file has now said so
+three times, and it has cost a sitting each time.
+
+**The textbook form of a reaction is part of being right.** `3FeO + 2Al -> Al2O3 + 3Fe`
+balances perfectly and is not thermite as anyone has met it; **Fe2O3** is. A balancer
+says nothing about this, so **check a named reaction against the name**, not only against
+the atom count.
+
+**check-plainness gained `ability` and `earthquake`**, both measured before being trusted:
+one row flips, four words go, and the corpus backlog falls 146/364 to **145/360** with no
+false negative introduced. Both directions are pinned in `--selftest`, including that a
+word merely *containing* `earth` does not inherit the pass. And **the Python-heredoc
+newline trap caught me for the fifth time** -- a `\n\n` written inside a normal Python
+string split a `content:` across three source lines. `check-syntax` and `check-strings`
+both reported it on the next run, which is the system working, but the rule is still the
+cheapest one in this file: **escape it as `\\n`, or rewrite by hand.**
+
 **Big Idea 34's collision scan killed two designs out of three, and that is the entry
 worth keeping.** Its listed ground is irrigation, fertiliser and pests, and almost none
 of it was free. **Big Idea 19 owns the soil arithmetic**: L2P19 is `runoff = rainfall
