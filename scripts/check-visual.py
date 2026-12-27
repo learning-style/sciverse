@@ -337,10 +337,34 @@ def words_of(text):
 
 
 def canvas_lines(src):
-    """The fitText lines -- the canvas's own two headline rows."""
+    """The fitText lines -- the canvas's own two headline rows.
+
+    It used to match only an argument that BEGAN with a quote, which is the same
+    blind spot first_arg() was written for on the label side. A headline written as
+    `need + ' mm of water'` was invisible, so a lab with two rows looked as though it
+    had one -- and the second-row rule, which judges lines[1], was never applied to
+    it at all. L3P34 printed '2.4 MJ evaporates 1 mm' as its second row, one naming
+    word, and was reported the moment its first row started with a literal instead.
+
+    What goes into the list is what a READER sees: the string literals, joined, with
+    each computed operand standing in as a value. A variable's own name is not text
+    on the canvas and must not count as a naming word.
+    """
     out = []
-    for m in re.finditer(r'fitText\(\s*ctx\s*,\s*(`[^`]*`|\'[^\']*\'|"[^"]*")', src, re.S):
-        out.append(m.group(1)[1:-1])
+    for m in re.finditer(r'fitText\(\s*ctx\s*,', src):
+        arg = first_arg(src, m.end()).strip()
+        if not arg:
+            continue
+        q = arg[0]
+        if q in '\'"`' and arg.endswith(q) and len(arg) > 1 and arg[1:-1].count(q) == 0:
+            out.append(arg[1:-1])
+            continue
+        parts = [a or b or c for a, b, c in
+                 re.findall(r"'([^']*)'|\"([^\"]*)\"|`([^`]*)`", arg)]
+        # no literal at all: the row exists and its wording is unknowable here, so it
+        # counts as a row and is not judged. Reading the variable's name instead
+        # reported `fitText(ctx, verdict, ...)` as 'symbols with no naming word'.
+        out.append(' '.join(p for p in parts if p))
     return out
 
 
@@ -620,7 +644,7 @@ def check(path):
         inner = ' '.join(re.findall(r'\$\{([^{}]*)\}', lines[0]))
         has_inner_word = bool(re.search(r"'[^']*[A-Za-z]{3,}", inner)) or '.name' in inner
         has_unit = any(u in re.sub(r'\$\{[^{}]*\}', '', lines[0]) for u in UNITY)
-        if not value_words and not has_unit and not has_inner_word:
+        if lines[0] and not value_words and not has_unit and not has_inner_word:
             probs.append('value line is bare numbers, naming nothing: ' + lines[0][:60])
         take = lines[1] if len(lines) > 1 else ''
         tw = words_of(take)
@@ -628,7 +652,13 @@ def check(path):
         # built from a variable is still a row; reading only literals made twelve
         # labs that already had two rows look as though they had one.
         rows = max(len(re.findall(r'fitText\(', src)), rows_in_band(src))
-        if rows < 2:
+        # One row is enough when that row is a SENTENCE. Two labs in the corpus use a
+        # single fully worded line instead of a value row plus a takeaway -- B46's
+        # 'Too dark for cones -- rods take over and everything looks grey' is not the
+        # defect this rule is aimed at, which is one row reading '450 mm'. The bar is
+        # well above the two naming words a second row has to clear.
+        head_naming = len([w for w in words_of(lines[0]) if w.lower() not in STOP])
+        if rows < 2 and head_naming < 4:
             probs.append('only one headline row: nothing says what the picture means')
         else:
             # A labelled value row -- 'AND says 1 | OR says 0', 'Average: 3.2 cm'
@@ -973,6 +1003,17 @@ def selftest():
     offgrid = counter.replace('controlMax={8}', 'controlMax={8.5}')
     want('a max off the step grid is reported',
          len(dial_scan(lambda n: offgrid, ['L.tsx'])), 1)
+
+    # canvas_lines must see a headline built from a variable, and a single row that
+    # is a whole sentence must not be reported as 'only one headline row'.
+    var_head = ("fitText(ctx, need + ' mm of water', safeRight / 2, 94, w, 16);\n"
+                "fitText(ctx, '1 mm of water takes 2.4 MJ', safeRight / 2, 118, w, 13);\n")
+    got = canvas_lines(var_head)
+    want('a headline built from a variable is seen', len(got), 2)
+    want('and only its literals are read', got[0].strip(), 'mm of water')
+    # a row with no literal at all is unknowable, not wordless
+    want('a row built from a bare variable is not judged',
+         canvas_lines("fitText(ctx, verdict, safeRight / 2, 94, w, 16);\n"), [''])
 
     print('selftest ok' if not bad else 'selftest FAILED (' + str(bad) + ')')
     return 1 if bad else 0

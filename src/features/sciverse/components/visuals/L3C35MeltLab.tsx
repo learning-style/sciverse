@@ -156,7 +156,7 @@ export const L3C35MeltLab = ({ state, onStateChange }: Props) => {
             safeRight / 2, stageBottom - 14, 'bold 12px monospace',
             over <= 0 ? OK : OVER, 'center', safeRight - 30);
 
-        fitText(ctx, kwh.toFixed(2) + ' kWh per kg', safeRight / 2, 94, safeRight - 24, 16);
+        fitText(ctx, 'metal takes ' + kwh.toFixed(2) + ' kWh per kg', safeRight / 2, 94, safeRight - 24, 16);
         fitText(ctx, 'can sheet allows 0.50% iron', safeRight / 2, 118, safeRight - 24, 13);
 
         return {

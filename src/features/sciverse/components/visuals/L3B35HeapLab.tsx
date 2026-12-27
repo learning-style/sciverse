@@ -153,7 +153,7 @@ export const L3B35HeapLab = ({ state, onStateChange }: Props) => {
             share === 100 ? OK : HOT_INK, 'center', safeRight - 30);
 
         fitText(ctx, core + ' C in the middle', safeRight / 2, 94, safeRight - 24, 16);
-        fitText(ctx, '45 C per metre: ' + Math.round(uncapped) + ' C',
+        fitText(ctx, '45 C a metre says ' + Math.round(uncapped) + ' C',
             safeRight / 2, 118, safeRight - 24, 13);
 
         return {
