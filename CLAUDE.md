@@ -1113,6 +1113,120 @@ string split a `content:` across three source lines. `check-syntax` and `check-s
 both reported it on the next run, which is the system working, but the rule is still the
 cheapest one in this file: **escape it as `\\n`, or rewrite by hand.**
 
+**Big Idea 34's Level 3 is the fourth trio built entirely from Level 2's confessions,
+and its spine is a boundary rather than a shape.** Level 2 drew a line round the field
+and balanced what crossed it -- water in, salt in, pests counted -- which gave three
+divisions that tell a farmer where to stop. **In all three, Level 3 finds the deciding
+term on the other side of that line**: the sun above the field, the farms upstream of
+it, the hedgerow beside it. And underneath that, one sentence covers all three:
+**every number Level 2 measured was a level, and a rate was still running underneath
+it.** A level says where you are; only a rate says where you are going, which is why
+every useful action in this Big Idea turns out to be on a rate.
+
+**L3P34 derives the level below's borrowed constant, which is the cheapest kind of
+Level 3 there is.** L2P34 did all its arithmetic on *the crop needs 450 mm* and never
+said where 450 came from. A leaf is a **wet surface in the sun**, so: 1 mm over 1 m2 is
+1 kg, evaporating it costs **2.4 MJ** -- L2B5's 2,400 J/g for sweat, inherited rather
+than invented -- a season averages **9 MJ/m2/day**, and `9 / 2.4 x 120 days = 450`.
+Nothing of the crop went into it, which the measurements confirm: swapping one
+well-watered crop for another moves the figure **10%** and swapping a dull season for a
+bright one moves it **50%**. **A crop does not drink, it is drained**, and it cannot opt
+out because the **stomata** that let water go are the ones that let CO2 in.
+
+**Then the limit, and it is L3B21's algebra for the third time.** The rain is subtracted
+**before** the division, so what the farmer must find is a **difference of two large
+numbers** -- and the fractional changes differ by exactly `450 / 200 = 2.25`. One
+megajoule is **11% on the demand and 25% on the pumping**, taking a fixed 500,000 m3
+allocation from **225 hectares to 180**, and a hot year at 12 MJ takes it to 129.
+**A water licence is written in cubic metres and rations a quantity whose real units are
+megajoules**, so the irrigated area shrinks without a rule being changed or a decision
+being made. **Where a quantity is a difference, look for the amplification before
+looking for anything else** -- that is now three Big Ideas in which it was the finding.
+
+**L3C34 moves L2C34's boundary outwards and the sum does not change, which is the
+point.** Salt is **conservative** -- `NaCl -> Na+ + Cl-` gives ions nothing in a river
+can eat, settle or break, and evaporation is a **solvent loss** -- so **salt in = salt
+out** across any boundary at all, and the concentration rises by the reciprocal of the
+water left. Draw the boundary round a valley and the share of its river that can ever be
+consumed is **1 - C_in / C_max**, which at L2C34's own figures is **80%**: L2C34's number
+again, now belonging to the valley and **unbeatable by any arrangement of farms**,
+verified across twelve combinations of river salt and diversion share. Four farms each
+taking half of what reaches them consume **40, 20, 10, 5%** -- an exact halving, because
+the still-consumable water obeys `u -> (1-d)u` -- **and the sum of the halving series IS
+the ceiling.**
+
+**And the two numbers were never independent: `efficiency = 1 - leaching fraction`.** The
+water the crop does not use is the water that drains, and the draining is what carries
+the salt out -- so a farm supplied at 2,000 mg/L **must not exceed 20% efficiency**, and
+drip at 90% is an instruction to stop flushing. That reverses L2P34 twice over: each
+farm's ceiling is **set upstream**, and because the valley's total is fixed, **a farm
+that consumes more takes it from below rather than from the river.** Efficiency does not
+make water; in a closed valley it moves it uphill.
+
+**L3B34 answers an arithmetical confession with anatomy, which is what a B slot is for.**
+L2B34 admitted its threshold assumed the aphids sit still. They do not, and the reason is
+reproductive **structure**: no males (**parthenogenesis**), no eggs (**viviparous**), and
+**telescoping generations** -- a newborn already carrying daughters who carry
+granddaughters -- so a colony doubles in three days on only **sixty young a female**. It
+wins on **how soon, not how many**, and its predator cannot answer at any density because
+a ladybird needs mating, four **instars** and a **pupa** for one or two generations a
+year. **The two animals are not playing the same game, and the mismatch is anatomical.**
+A spray resets both clocks: **13 days** against **21**, an eight-day window, 2.67
+doublings, and the field runs from 5 aphids an ear to **32** against a threshold of 4.2.
+
+**Its close is the Big Idea's: a field under the threshold is two fast rates cancelling,
+not an absence.** At 2 aphids an ear a colony doubling every three days is being eaten
+exactly as fast as it is born, free, and L2B34 read that as nothing happening. **A flat
+line is the output of two rates**, so the cost of the spray is GBP 25 plus the rest of
+the season's free control -- and each spray makes the next one more likely, a fortnight
+sooner each time.
+
+**The explore-node defect happened twice in one Big Idea, which makes it five Big Ideas
+running.** L3B34's `explore` described a *curve* climbing past a *dashed threshold line*
+when the lab draws three ears of wheat; L3C34's promised *the number under the river
+between farms* when the lab prints only the two ends, and never mentioned the dashed
+floor lines, which are the whole encoded argument. Both were written before their labs
+existed and neither was re-read. The rule this file already states is not strong enough,
+so here it is as a sequence: **write the lab, render it, and only then write the
+`explore` node** -- describing what the render shows, not what the design intended.
+
+**Three drawing defects that reading could not have found, all from one render each.**
+**A scale the dials can exceed clamps silently**: L3P34's column was scaled to 900 mm
+while the two dials reach 1,200, so the tallest settings were quietly cut off at the same
+height -- the fix is to scale to *the maximum the controls can ask for*, which is one
+multiplication. **A fixed block inside a total that varies is a lie at the small end**:
+the rain block was drawn 250 mm tall even when the whole season's need was 100 mm, so the
+column contradicted its own label. And **the subject must not be given the leftovers**:
+L3C34's fields took every pixel above the river and squashed the river -- which the lesson
+is about -- into a band at the bottom, so the farms read as bars on a chart. All three
+were rebuilt from the base upwards with explicit slots, and 49,500 settings sweep clean.
+
+**The main-path scan found a lesson's own thesis off the main path.** *A crop does not
+drink, it is drained* existed only in L3P34's `misconception` node, so a learner who
+answered the opening question correctly never met it -- and *carbon dioxide uses the same
+pores*, which is why the crop cannot save water, sat only behind an optional click. This
+is the L3B22 defect exactly, in the lesson whose headline claim it is. **Run the scan on
+every lesson before committing it; it has now found something in two Big Ideas running.**
+
+**check-biology was blind to insect development, and scored L3B34 at 1.4 per 1,000.** The
+list had been written against molecules, widened once for organismal anatomy and once for
+microbes, and had still never met a life cycle: `instar`, `pupa`, `parthenogen`,
+`viviparous` and seventeen more were invisible. Widened and measured first, as the rule
+requires: **exactly one row flips and it is the true positive**, with the corpus backlog
+going 21 to 20. **Organism names were deliberately kept out** -- a lesson that says
+*aphid* sixty times has explained nothing -- and `molt` was left out because it matches
+*molten*. Both directions are pinned in `--selftest`, including a fixture that names two
+insects throughout and must still fail.
+
+**And a scripted-edit trap worth naming: a batch that asserts before writing loses every
+edit in the batch when one assertion fails.** A single `swap()` helper applying four
+rewordings to a file died on the fourth, so the three that had already matched were never
+written -- and the run printed only the traceback, which reads like one failure rather
+than four. The three words sat in the lesson for another twenty minutes until
+`check-plainness` reported them again. **Either write after each successful edit, or read
+the checker output again after any aborted batch** -- an aborted script is not a no-op you
+can reason about, it is an unknown state.
+
 **Big Idea 34's collision scan killed two designs out of three, and that is the entry
 worth keeping.** Its listed ground is irrigation, fertiliser and pests, and almost none
 of it was free. **Big Idea 19 owns the soil arithmetic**: L2P19 is `runoff = rainfall
