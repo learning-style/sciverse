@@ -76,6 +76,11 @@ fourteenth fifteenth sixteenth
 # which an edit to the NEXT bullet pushed out of range. A brittle pass, not a
 # definition; the word is everyday and belongs here.
 ocean oceans
+# 'ability' and 'earthquake' both reported against L3P35, and both are words a
+# grades 9-12 reader has had since primary school. 'earthquake' is a compound of
+# two ordinary halves, but 'earth' was not in any list, so neither half cleared;
+# 'abilit' takes ability, abilities and inability through the inflection matcher.
+abilit ability abilities earth earths earthquake earthquakes
 # number words, which were absent altogether: "twenty-four" reported
 # because compound_ordinary() asks ordinary() about each half, and
 # ordinary() reads this list and CORE -- never ORDINARY.
@@ -377,6 +382,16 @@ def selftest():
         'open-ocean reported: ' + repr(hard_words('Perch and cod are open-ocean fish.'))
     # ...and widening it must not clear a compound whose halves are not everyday.
     assert not compound_ordinary('enteric-coated'), 'the compound rule went too wide'
+
+    # 'ability' and 'earthquake' are everyday and were reporting, which is the only
+    # reason they are in ORDINARY_STEMS. Both directions are pinned: the two words go
+    # quiet, a word that merely CONTAINS 'earth' does not inherit the pass, and the
+    # genuine jargon in the same sentence still reports.
+    assert not hard_words('It needs the ability to survive an earthquake.'), \
+        'ability or earthquake still reported: ' \
+        + repr(hard_words('It needs the ability to survive an earthquake.'))
+    assert hard_words('The earthquake caused liquefaction of the soil.'), \
+        'widening the list silenced a real hard word'
 
     # Big Idea 29's crop: everyday words the matcher did not know, including three
     # hyphenated compounds whose longer half was the only thing missing.
