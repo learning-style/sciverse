@@ -54,6 +54,18 @@ STRUCTURE = (
     # and 'coloniz' were dropped from the set, because neither matched anything and
     # a dead entry quietly weakens the list it is meant to widen.
     'biofilm', 'attach', 'secrete', 'matrix', 'microb', 'bacteri',
+    # development and insect anatomy, which the list had never met: L3B34 is about
+    # WHY an aphid's generation is days and a ladybird's is a year, and every word
+    # it uses to say so -- instar, pupa, parthenogenesis, viviparous -- was
+    # invisible, so it scored 1.4. These name a stage, a part or what it is for,
+    # exactly as 'seed' and 'bone' do. Organism NAMES are deliberately not here:
+    # a lesson that merely says 'aphid' sixty times has not explained anything.
+    # Measured before adding: of 34 L3B lessons, ONE row flips, and it is L3B34.
+    # 'molt' was left out because it would match 'molten'.
+    'larva', 'instar', 'pupa', 'metamorphosis', 'parthenogen', 'viviparous',
+    'parasitoid', 'moult', 'abdomen', 'thorax', 'cuticle', 'exoskeleton',
+    'antenna', 'stylet', 'embryo', 'ovar', 'egg', 'wing', 'host', 'mummy',
+    'mummies',
 )
 FLOOR = 10.0          # structural words per 1,000 words
 MAX_FORMULAS = 2
@@ -108,6 +120,29 @@ def selftest():
     w2, h2, perk2, f2 = score(explained)
     want('explained lesson clears the floor', perk2 >= FLOOR, True)
     want('explained lesson has no formulas', f2, 0)
+
+    # The development additions, both directions. A lesson that explains WHY one
+    # animal's generation is days and another's is a year must clear the floor; a
+    # passage that merely names insects a great many times must not, which is why
+    # organism names were kept out of the list.
+    develop = ('content: "The young are born as miniature animals rather than laid '
+               'as eggs, and inside a newborn there are already developing daughters '
+               'carrying granddaughters of their own. The predator has the full set '
+               'of stages instead: an egg, four larval instars and then a pupa, so '
+               'its abdomen is producing one generation a year against thirty.",\n')
+    w5, h5, perk5, f5 = score(develop)
+    want('development structure clears the floor', perk5 >= FLOOR, True)
+    # Naming the animals is not explaining them. This passage says 'aphid' and
+    # 'ladybird' throughout and names no stage, no part and no function.
+    named = ('content: "The aphid count was 5 and the ladybird count was 2, so the '
+             'ratio was 2.5 to 1. A week later the aphid count was 20 and the '
+             'ladybird count was 3, so the ratio was 6.7 to 1, which is 2.7 times '
+             'the first figure. Over the three weeks the aphid count went 5, 20, 80 '
+             'and the ladybird count went 2, 3, 4, so the aphid figure multiplied by '
+             '16 while the ladybird figure doubled. Dividing 16 by 2 gives 8, and 8 '
+             'is how many times worse the ratio became across the period.",\n')
+    w6, h6, perk6, f6 = score(named)
+    want('naming animals is not explaining them', perk6 < FLOOR, True)
 
     # The microbial additions, both directions. A lesson about where bacteria live
     # and what they build must clear the floor; arithmetic wearing one microbial noun

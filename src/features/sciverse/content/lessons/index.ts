@@ -355,6 +355,9 @@ import { getL3B33Script } from './l3b33-different-beats-many';
 import { getL2P34Script } from './l2p34-water-in-millimetres';
 import { getL2C34Script } from './l2c34-the-salt-left-behind';
 import { getL2B34Script } from './l2b34-when-not-to-spray';
+import { getL3P34Script } from './l3p34-a-fields-water-from-the-sun';
+import { getL3C34Script } from './l3c34-a-valley-of-farms-on-one-river';
+import { getL3B34Script } from './l3b34-aphids-and-what-eats-them';
 import { getL2P35Script } from './l2p35-pure-enough-to-sell';
 import { getL2C35Script } from './l2c35-the-separation-already-paid-for';
 import { getL2B35Script } from './l2b35-why-a-small-heap-stays-cold';
@@ -1492,6 +1495,9 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l2p34': getL2P34Script,
     'l2c34': getL2C34Script,
     'l2b34': getL2B34Script,
+    'l3p34': getL3P34Script,
+    'l3c34': getL3C34Script,
+    'l3b34': getL3B34Script,
     'l2p35': getL2P35Script,
     'l2c35': getL2C35Script,
     'l2b35': getL2B35Script,
@@ -2116,6 +2122,9 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'l2p34', title: 'Water in Millimetres', subtitle: 'A depth is litres per square metre, and efficiency buys land', discipline: 'physics', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '💧', accentColor: 'indigo', crossLinks: ['p34', 'l2c34'], level: 2 },
     { id: 'l2c34', title: 'The Salt Left Behind', subtitle: 'Water leaves as vapour and the salt cannot follow it', discipline: 'chemistry', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '🧂', accentColor: 'emerald', crossLinks: ['c34', 'l2p34'], level: 2 },
     { id: 'l2b34', title: 'When Not to Spray', subtitle: 'The break-even infestation, and why the spray you skip matters', discipline: 'biology', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '🐞', accentColor: 'rose', crossLinks: ['b34', 'l2c34'], level: 2 },
+    { id: 'l3p34', title: "A Field's Water From the Sun", subtitle: 'The 450 mm came out of the sky, not out of the crop', discipline: 'physics', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '☀️', accentColor: 'indigo', crossLinks: ['l2p34', 'l3c34'], level: 3 },
+    { id: 'l3c34', title: 'A Valley of Farms on One River', subtitle: 'Nothing destroys salt, so the valley has a ceiling no farm can beat', discipline: 'chemistry', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '🌊', accentColor: 'emerald', crossLinks: ['l2c34', 'l3p34'], level: 3 },
+    { id: 'l3b34', title: 'Aphids and What Eats Them', subtitle: 'A spray resets two clocks, and one of them runs seven times faster', discipline: 'biology', bigIdea: 34, bigIdeaTitle: 'How Do Farms Feed a Growing World?', icon: '🐞', accentColor: 'rose', crossLinks: ['l2b34', 'l3c34'], level: 3 },
     { id: 'l2p35', title: 'Pure Enough to Sell', subtitle: 'Recovery and purity pull against each other, so purity is bought', discipline: 'physics', bigIdea: 35, bigIdeaTitle: 'How Can We Turn Waste Into Resources?', icon: '♻️', accentColor: 'indigo', crossLinks: ['p35', 'l2c35'], level: 2 },
     { id: 'l2c35', title: 'The Separation Already Paid For', subtitle: 'A can is already metal, so recycling skips the reaction', discipline: 'chemistry', bigIdea: 35, bigIdeaTitle: 'How Can We Turn Waste Into Resources?', icon: '🥫', accentColor: 'emerald', crossLinks: ['c35', 'l2p35'], level: 2 },
     { id: 'l2b35', title: 'Why a Small Heap Stays Cold', subtitle: 'Heat made in the volume, lost at the surface, and air worth sixteen', discipline: 'biology', bigIdea: 35, bigIdeaTitle: 'How Can We Turn Waste Into Resources?', icon: '🍂', accentColor: 'rose', crossLinks: ['b35', 'l2c35'], level: 2 },
