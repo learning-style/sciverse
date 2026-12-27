@@ -117,8 +117,8 @@ export const L3P34DemandLab = ({ state, onStateChange }: Props) => {
                 outlineText(ctx, 'pump ' + fromFarmer, colX, groundY - rainH - farmH / 2 + 4,
                     'bold 11px monospace', '#ffffff', 'center', colW + 26);
             }
-            outlineText(ctx, need + ' mm a season', colX, groundY - rainH - farmH - 7,
-                'bold 11px monospace', INK, 'center', fullW * 0.50);
+            outlineText(ctx, 'water for the season', colX, groundY - rainH - farmH - 7,
+                'bold 11px monospace', INK, 'center', fullW * 0.80);
 
             if (fit >= 1) {
                 outlineText(ctx, fromFarmer === 0 ? 'the rain covers it: no pumping'
@@ -133,8 +133,8 @@ export const L3P34DemandLab = ({ state, onStateChange }: Props) => {
         outlineText(ctx, 'x ' + days + ' days = ' + need + ' mm',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', WATER, 'center', safeRight - 30);
 
-        fitText(ctx, need + ' mm a season', safeRight / 2, 94, safeRight - 24, 16);
-        fitText(ctx, '2.4 MJ evaporates 1 mm', safeRight / 2, 118, safeRight - 24, 13);
+        fitText(ctx, 'crop needs ' + need + ' mm of water', safeRight / 2, 94, safeRight - 24, 16);
+        fitText(ctx, '1 mm of water takes 2.4 MJ', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
             meter: {
