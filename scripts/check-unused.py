@@ -73,6 +73,15 @@ def body_after(text, open_index):
     return text[open_index:i]
 
 
+# A use of a local must not be preceded by a dot. `\bfloor\b` matches inside
+# `Math.floor`, so a local named after a method -- floor, round, min, max, abs,
+# name, length -- was invisible to this scan. L2B36's dead `const floor` reached
+# CI as TS6133 with this checker reporting the file clean. The second lookbehind
+# is there because a SPREAD has a dot before the name too: rejecting every dot
+# reported `[...types].sort()` as not using `types`.
+USE = r'(?<![$\w])(?:(?<!\.)|(?<=\.\.\.))%s\b'
+
+
 def check(path):
     raw = open(path).read()
     t = strip(raw)
@@ -81,7 +90,7 @@ def check(path):
     # module-level and nested const/let, skipping anything exported
     for m in re.finditer(r'(?<!export )\b(?:const|let)\s+([A-Za-z_]\w*)', t):
         nm, st, en = m.group(1), m.start(), m.end()
-        others = [x for x in re.finditer(r'\b' + re.escape(nm) + r'\b', t)
+        others = [x for x in re.finditer(USE % re.escape(nm), t)
                   if not (st <= x.start() < en)]
         if not others:
             problems.append("'" + nm + "' declared but never read (line "
@@ -93,7 +102,7 @@ def check(path):
         for prm in params.split(','):
             nm = prm.split(':')[0].split('=')[0].strip()
             if not nm.startswith('_') and re.match(r'^[A-Za-z]\w*$', nm):
-                if not re.search(r'\b' + re.escape(nm) + r'\b', body):
+                if not re.search(USE % re.escape(nm), body):
                     problems.append("parameter '" + nm + "' unused in " + fname + '()')
 
     # destructured scene params kept but never referenced
@@ -101,7 +110,7 @@ def check(path):
         body = t[m.end():]
         for prm in m.group(1).split(','):
             nm = prm.strip()
-            if nm and not re.search(r'\b' + re.escape(nm) + r'\b', body):
+            if nm and not re.search(USE % re.escape(nm), body):
                 problems.append("scene field '" + nm + "' destructured but unused")
 
     # imports never referenced (matched on raw source, which keeps the path)
@@ -109,7 +118,7 @@ def check(path):
         for tok in m.group(1).split(','):
             nm = tok.strip().split(' as ')[-1]
             # search raw, not the stripped copy: stripping shifts every offset
-            if nm and not re.search(r'\b' + re.escape(nm) + r'\b', raw[m.end():]):
+            if nm and not re.search(USE % re.escape(nm), raw[m.end():]):
                 problems.append("imports '" + nm + "' but never uses it")
 
     # a const assigned one of two numeric literals, then compared with a third:
@@ -219,6 +228,27 @@ CAPS_SELFTEST = [
 def selftest():
     import tempfile
     bad = 0
+    # A local named after a method must still be seen as unused, and a SPREAD must
+    # not be mistaken for a property access. The first of these reached CI as TS6133
+    # with this checker reporting the file clean, because \bfloor\b matches inside
+    # Math.floor; the obvious fix then reported [...types] as not using types.
+    import tempfile as _tf
+    for src, want, why in [
+        ("export const f = () => {\n  const floor = 3;\n  return Math.floor(1.5);\n};\n",
+         1, 'a dead local named after a method'),
+        ("export const g = (t: string[]) => [...t].sort().join(',');\n",
+         0, 'a spread is a use, not a property access'),
+        ("export const h = () => {\n  const n = 3;\n  return n + 1;\n};\n",
+         0, 'an ordinary use'),
+    ]:
+        with _tf.NamedTemporaryFile('w', suffix='.ts', delete=False) as fh:
+            fh.write(src); path = fh.name
+        got = [x for x in check(path) if 'never read' in x or 'unused' in x]
+        os.unlink(path)
+        if len(got) != want:
+            bad += 1
+            print('selftest FAILED (' + why + '): wanted ' + str(want)
+                  + ', got ' + str(len(got)) + ' ' + repr(got))
     for src, want in SELFTEST:
         with tempfile.NamedTemporaryFile('w', suffix='.ts', delete=False) as fh:
             fh.write(src)

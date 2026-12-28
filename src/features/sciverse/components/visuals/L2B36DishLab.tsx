@@ -35,7 +35,6 @@ export const L2B36DishLab = ({ state, onStateChange }: Props) => {
         // point of the lesson, so this floors rather than rounds
         const dots = Math.floor((perLitre * vol) / 1000);
         const tooMany = dots > TNTC;
-        const floor = Math.round((1000 / vol) * 10) / 10;
         const fails = dots >= 1;
 
         const artTop = stageTop + 18;
