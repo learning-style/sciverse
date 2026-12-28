@@ -1227,6 +1227,83 @@ than four. The three words sat in the lesson for another twenty minutes until
 the checker output again after any aborted batch** -- an aborted script is not a no-op you
 can reason about, it is an unknown state.
 
+**Big Idea 36's collision scan was done for it by a lesson written two Big Ideas
+earlier.** L2C31's header says outright: *Big Idea 36 owns chlorination, coagulation, pH
+and filtration -- the DRINKING side.* That one sentence settled in seconds what usually
+takes a sitting, and `log removal`, `turbidity`, `cfu` and `detection limit` all came
+back with **zero** corpus hits. **When a neighbouring Big Idea had to decide a boundary,
+it wrote the answer down** -- so grep the corpus for your own Big Idea's number before
+grepping for its topics.
+
+**Its Level 2 trio is three divisions, and the spine is that none of the three stages is
+trying to make the water safe.** Each is sized by what it hands the next, which is also
+the answer to the question P36 asked and dropped.
+
+**L2P36 answers *why not just use the finest filter for everything?*** A filter is bought
+by **the litres one square metre passes in an hour**, and that collapses: **5,000** for
+sand, **100** for a micro-filter, **20** for reverse osmosis. A plant cannot run longer to
+make up for it, because the town drinks all day -- so the only thing left to change is the
+area. 50,000 people at 150 litres is **312,500 litres an hour**, which is **62.5 m²** of
+sand or **15,625** of osmosis: **250 times**, a classroom against sixty tennis courts. Its
+checkpoint is the better finding -- the sand filter is kept even though the micro-filter
+catches everything it catches, because **that 100 litres is a clean-membrane figure** and
+river grit would blind it in hours. **A stage can exist entirely to keep the next one
+working**, and nothing about its own output says so.
+
+**L2C36 counts the trade-off C36 could only name.** Chlorine cannot tell a bacterium from
+a leaf, and by weight almost everything it meets is dissolved dead leaf -- so the dose is
+an **addition**, `what the water eats + what you want left over`. Filtered water asks
+**1.5 mg/L** and raw river water **4.5** for identical protection, which for a 7,500 m³
+town is **11 kg a day against 34**. And dosing harder is not available: chlorine plus
+organic matter makes **trihalomethanes**, and the dirty river needs three times the
+chlorine while offering four times the matter, so **the by-product climbs with the two
+multiplied**. The water that most needs disinfecting is the water that can least afford a
+heavy dose.
+
+**L2B36 asks what B36's clean result proves, and the answer needs no statistics.** One dot
+is the smallest reading there is, so **the fewest germs a test can see = 1 colony / the
+litres tested** -- which makes the standard's *0 per 100 mL* a statement about **10 per
+litre**. A drinker takes 2 litres a day against the dish's tenth of one. And the indicator
+is ***E. coli*** because it is **findable** -- a thousand million per gram of faeces and a
+colony overnight -- while the viruses and *Cryptosporidium* that actually hurt people are
+rarer and will not grow on jelly. **The test hunts the doorway, not the enemy, and is more
+sensitive for doing so**, because the flag is commoner than the danger.
+
+**The geometry sweep had been testing labels against LABELS and never against ARTWORK.**
+A render showed L2B36's sample-bottle label reaching back across the petri dish -- the
+sweep had passed it, because both the label and the dish were fine individually and no two
+*labels* overlapped. Widening the sweep to check every label box against every drawn
+object's box found the same shape twice more within a minute: **both the dish's and the
+bed's labels clamp down onto them when the drawing is tall**, because `max(artTop + 11,
+thing - 18)` pushes a label *into* the artwork rather than off the top. The fix in both
+cases is for the artwork to **reserve the room its own labels need** before it sizes
+itself. The one pair to exclude is a label drawn ON its object deliberately -- white text
+inside a coloured block is not a collision.
+
+**And the lesson's table and the lab must be computed from the same expression**, which
+this file already records from L3P31 and which happened again: 312,500 / 5,000 is exactly
+**62.5**, the lesson's table said 62.5, and the lab rounded the area to whole square
+metres and drew **63**. Nothing catches it -- both are internally consistent and every
+word is in the lesson. Rounding to one decimal fixed it, and the same change made the
+printed side the square root of the printed area.
+
+**Then CI went red on the thing all of that was not looking at.** `L2B36DishLab` had
+`const floor` declared and never read -- TS6133, the ordinary `noUnusedLocals` mistake --
+and `check-unused.py` reported the file clean. The reason is worth more than the fix:
+**it tested a use with `\bname\b`, and `\bfloor\b` matches inside `Math.floor`**, so a
+method call three lines below made the dead local look used. Any local sharing a name with
+a method -- floor, round, min, max, abs, name, length -- was invisible to it, which is a
+false **negative** and so the damaging direction.
+
+**The obvious fix was wrong, and the corpus said so immediately.** Rejecting any dot
+before the name also rejects a **spread**, so `[...types].sort()` reported as not using
+`types`. The matcher now rejects a property-access dot and allows the third dot of a
+spread, `(?<![$\w])(?:(?<!\.)|(?<=\.\.\.))`, and it was measured both ways before being
+trusted: **0 findings across 852 files old and new**, with the exact file that broke the
+build reported by the new one and not the old. **When a checker has let something reach
+CI, fix the matcher and then prove it on the file that got through** -- a selftest fixture
+alone would not have caught the spread.
+
 **Big Idea 34's collision scan killed two designs out of three, and that is the entry
 worth keeping.** Its listed ground is irrigation, fertiliser and pests, and almost none
 of it was free. **Big Idea 19 owns the soil arithmetic**: L2P19 is `runoff = rainfall
