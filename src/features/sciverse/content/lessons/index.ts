@@ -364,6 +364,9 @@ import { getL2B35Script } from './l2b35-why-a-small-heap-stays-cold';
 import { getL3P35Script } from './l3p35-what-the-sorter-cannot-see';
 import { getL3C35Script } from './l3c35-the-iron-that-will-not-leave';
 import { getL3B35Script } from './l3b35-the-heap-that-cooks-its-own-workers';
+import { getL2P36Script } from './l2p36-how-much-filter-a-town-needs';
+import { getL2C36Script } from './l2c36-the-chlorine-the-water-eats';
+import { getL2B36Script } from './l2b36-what-a-clean-test-proves';
 import { getL3P16Script } from './l3p16-making-a-field';
 import { getL3C16Script } from './l3c16-why-magnets-stay';
 import { getL3B16Script } from './l3b16-the-compass-that-cannot-say-north';
@@ -1504,6 +1507,9 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l3p35': getL3P35Script,
     'l3c35': getL3C35Script,
     'l3b35': getL3B35Script,
+    'l2p36': getL2P36Script,
+    'l2c36': getL2C36Script,
+    'l2b36': getL2B36Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -1802,6 +1808,9 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'p36', title: 'Trapped by the Filter', subtitle: 'Hole size decides what gets caught', discipline: 'physics', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🕳️', accentColor: 'indigo', crossLinks: ['c36', 'b36'] },
     { id: 'c36', title: 'Chlorine Patrol', subtitle: 'Chemistry destroys what filters miss', discipline: 'chemistry', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🧴', accentColor: 'emerald', crossLinks: ['p36', 'b36'] },
     { id: 'b36', title: 'Water Detectives', subtitle: 'Growing invisible germs until you can count them', discipline: 'biology', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🔬', accentColor: 'rose', crossLinks: ['p36', 'c36'] },
+    { id: 'l2p36', title: 'How Much Filter a Town Needs', subtitle: 'Finer holes pass less water, so the finest filter needs 250 times the area', discipline: 'physics', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🚰', accentColor: 'indigo', crossLinks: ['p36', 'l2c36'], level: 2 },
+    { id: 'l2c36', title: 'The Chlorine the Water Eats', subtitle: 'Only what is left after the demand can kill anything', discipline: 'chemistry', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🧪', accentColor: 'emerald', crossLinks: ['c36', 'l2p36'], level: 2 },
+    { id: 'l2b36', title: 'What a Clean Test Proves', subtitle: 'One dot is the smallest reading, so zero is short for a volume', discipline: 'biology', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🧫', accentColor: 'rose', crossLinks: ['b36', 'l2c36'], level: 2 },
 
     // Big Idea 37: "How Do We Store Energy for Later?"
     { id: 'p37', title: 'Save It for Later', subtitle: 'Pumping water uphill to store energy', discipline: 'physics', bigIdea: 37, bigIdeaTitle: 'How Do We Store Energy for Later?', icon: '⛰️', accentColor: 'indigo', crossLinks: ['c37', 'b37'] },
