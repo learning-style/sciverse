@@ -1280,6 +1280,27 @@ cases is for the artwork to **reserve the room its own labels need** before it s
 itself. The one pair to exclude is a label drawn ON its object deliberately -- white text
 inside a coloured block is not a collision.
 
+**A word a lesson never bolds is a word `check-clarity` cannot see, and *colony* was
+the whole lesson.** A reader asked the question L2B36 had been inviting since its first
+line: *why use the word colony? colony means a group of germs. However, you say each dot
+is one germ. is a dot a colony of germs or a single germ?* Both words were on the canvas
+and in the prose, used as synonyms, and the lesson **never defined either** -- its root
+node said flatly *each dot is one germ that was in the sample*, which is false. Every
+checker passed it: `check-lessons` word-presence sees *colony* in the lesson, and
+`check-clarity` counts a term as technical **only where the lesson bolds it**, so a word
+the lesson leans on from its first sentence and never emphasises is invisible to the one
+checker written to catch exactly this.
+
+**The resolution is the mechanism, and it is better than the shortcut it replaces.** One
+germ caught on the filter divides overnight into a mound of millions sitting on the spot
+where it landed; that visible mound is the **colony** and the dot you count. So a dot is
+millions of germs *and* it counts one -- which is why the test works at all, because one
+bacterium is invisible and a day's growth is not. The canvas chain now ends on the germs
+and the headline on what grew from them: `100 mL is 0.10 litres`, `70 x 0.10 = 7 germs`,
+`7 colonies on the filter`, `each colony grew from one germ`. **Where two words name the
+same mark for different reasons, say what turns one into the other** -- the conversion is
+usually the thing the lesson is about.
+
 **And the lesson's table and the lab must be computed from the same expression**, which
 this file already records from L3P31 and which happened again: 312,500 / 5,000 is exactly
 **62.5**, the lesson's table said 62.5, and the lab rounded the area to whole square

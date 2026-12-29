@@ -7,7 +7,7 @@ interface Props {
 }
 
 // The dish on the bench the next morning: the round filter lying on its jelly, with one
-// dot for every germ the sample happened to hold, and the sample bottle beside it drawn
+// colony for every germ the sample happened to hold, and the sample bottle beside it drawn
 // to the volume tested. The dots are COUNTABLE on purpose -- the lesson turns on there
 // being no such thing as half a colony, so the picture has to be a count and not a bar.
 const TNTC = 60;               // past this a laboratory reports 'too many to count'
@@ -107,11 +107,11 @@ export const L2B36DishLab = ({ state, onStateChange }: Props) => {
             outlineText(ctx, 'the filter', cx, Math.max(artTop + 11, cy - r - 6),
                 'bold 11px monospace', DISH, 'center', fullW * 0.58);
             outlineText(ctx, vol + ' mL tested', left + fullW, benchY + 14,
-                'bold 11px monospace', WATER, 'right', fullW * 0.40);
+                'bold 11px monospace', WATER, 'right', fullW * 0.56);
 
             if (fit >= 1) {
                 outlineText(ctx, tooMany ? 'too many to count'
-                    : fails ? 'fails: the limit is none in 100 mL'
+                    : fails ? 'fails: the limit is 0 in 100 mL'
                     : 'passes: no colonies at all',
                     safeRight / 2, artBase + 13, 'bold 11px monospace',
                     fails ? GERM : OK, 'center', safeRight - 24);
@@ -125,13 +125,13 @@ export const L2B36DishLab = ({ state, onStateChange }: Props) => {
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK,
             'center', safeRight - 30);
         outlineText(ctx, perLitre + ' x ' + (vol / 1000).toFixed(2) + ' = '
-            + dots + (dots === 1 ? ' dot' : ' dots'),
+            + dots + (dots === 1 ? ' germ' : ' germs'),
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', GERM, 'center',
             safeRight - 30);
 
         fitText(ctx, dots + (dots === 1 ? ' colony' : ' colonies') + ' on the filter',
             safeRight / 2, 94, safeRight - 24, 16);
-        fitText(ctx, 'a dot is one germ in the sample', safeRight / 2, 118, safeRight - 24, 13);
+        fitText(ctx, 'each colony grew from one germ', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
             meter: {
@@ -141,9 +141,10 @@ export const L2B36DishLab = ({ state, onStateChange }: Props) => {
                 high: '60 colonies',
                 stops: [OK, '#fcd34d', GERM] as [string, string, string],
             },
-            note: 'The dish on the bench the next morning: the round filter lying on its '
-                + 'jelly, with one dot for every germ the sample held. The bottle beside '
-                + 'it is drawn to the volume that was poured through.',
+            note: 'The dish on the bench the next morning: the round filter lying on '
+                + 'its jelly. Every germ caught overnight grew into a colony of millions, '
+                + 'big enough to see and to count. The bottle is drawn to the volume '
+                + 'poured through.',
         };
     };
 
