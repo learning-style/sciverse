@@ -118,16 +118,20 @@ export const L2B36DishLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, perLitre + ' a litre x ' + (vol / 1000).toFixed(2) + ' L',
+        // the conversion gets its own line: the bottle is labelled in millilitres
+        // and the dial in germs a litre, and a reader should not have to hold the
+        // step between them in their head
+        outlineText(ctx, vol + ' mL is ' + (vol / 1000).toFixed(2) + ' litres',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK,
             'center', safeRight - 30);
-        outlineText(ctx, '= ' + dots + (dots === 1 ? ' dot' : ' dots') + ' on the filter',
+        outlineText(ctx, perLitre + ' x ' + (vol / 1000).toFixed(2) + ' = '
+            + dots + (dots === 1 ? ' dot' : ' dots'),
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', GERM, 'center',
             safeRight - 30);
 
         fitText(ctx, dots + (dots === 1 ? ' colony' : ' colonies') + ' on the filter',
             safeRight / 2, 94, safeRight - 24, 16);
-        fitText(ctx, 'one dot is one germ', safeRight / 2, 118, safeRight - 24, 13);
+        fitText(ctx, 'a dot is one germ in the sample', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
             meter: {
