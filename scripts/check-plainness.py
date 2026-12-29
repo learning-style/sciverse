@@ -81,6 +81,10 @@ ocean oceans
 # two ordinary halves, but 'earth' was not in any list, so neither half cleared;
 # 'abilit' takes ability, abilities and inability through the inflection matcher.
 abilit ability abilities earth earths earthquake earthquakes
+# 'reservoir' reported against L3B36, and it is a word a primary-school reader
+# has met -- a lake a town keeps its water in. It is not derivable from any stem
+# the list already holds, so it goes in whole, with its plural.
+reservoir reservoirs
 # number words, which were absent altogether: "twenty-four" reported
 # because compound_ordinary() asks ordinary() about each half, and
 # ordinary() reads this list and CORE -- never ORDINARY.
@@ -390,6 +394,13 @@ def selftest():
     assert not hard_words('It needs the ability to survive an earthquake.'), \
         'ability or earthquake still reported: ' \
         + repr(hard_words('It needs the ability to survive an earthquake.'))
+    # 'reservoir' is everyday; a word that merely CONTAINS it must not inherit
+    # the pass, and the surrounding sentence must still be judged normally.
+    assert not hard_words('The town keeps its water in two reservoirs.'), \
+        'reservoir still reported: ' \
+        + repr(hard_words('The town keeps its water in two reservoirs.'))
+    assert hard_words('The reservoir showed marked eutrophication.'), \
+        'reservoir quieted a sentence it should not have'
     assert hard_words('The earthquake caused liquefaction of the soil.'), \
         'widening the list silenced a real hard word'
 

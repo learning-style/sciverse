@@ -1280,6 +1280,104 @@ cases is for the artwork to **reserve the room its own labels need** before it s
 itself. The one pair to exclude is a label drawn ON its object deliberately -- white text
 inside a coloured block is not a collision.
 
+**Big Idea 36's Level 3 is the fifth trio built entirely from Level 2's confessions,
+and the first where the three lessons converge on a single OBJECT rather than a shape.**
+Each *still standing* line was the next lesson's first paragraph: L2P36 said its filter
+rates were clean-bed figures and *this lesson never counts that*; L2C36 said *nothing here
+says how long the chlorine needs to kill anything*; L2B36 said counting was treated as
+exact. Three confessions, three lessons, no guessing -- and the object all three turn out
+to be about is **the particle**.
+
+**L3P36 is Mechanism + Limit and its finding is a cancellation.** A bed does not have a
+lifetime, it has a **capacity** -- about **1,500 g/m²** before the head loss has eaten the
+2.5 m of water pushing from above -- so `run = capacity / (flow x dirt)`, which is
+1,500 / 25 = **60 hours** on L2P36's own plant. Then multiply the run by the flow and
+**the flow cancels**: `water per run = capacity / dirt`, a flat **300 m³/m²** at every
+speed, and the share lost to backwashing, `backwash x dirt / capacity`, has no flow in it
+either -- **1.7%** at 5 mg/L, **10%** at 30, **everything** at 300. So **a filter run is a
+property of the water, not of the filter**, and the only purchase that improves it is
+upstream, which is L3C34's valley ceiling again. Its limit is that something *does* depend
+on the flow and the gauge cannot see it: driven hard enough the dirt reaches the bottom and
+leaves in the outlet, which is **breakthrough**.
+
+**It checks itself against Level 2 from the other end.** That bed makes **18,750 m³** in a
+run, and the town drinks **7,500 m³ a day** -- so the 60-hour run is **2.5 days** twice
+over, once from the sand and once from the thirst. **A figure that can be reached from two
+unrelated directions is worth building a lesson on.**
+
+**L3C36 answers *how long* with a product.** Killing is a rate, not a threshold, so a tank
+buys **Ct** in mg·min/L and 4 mg/L for 30 minutes is the same purchase as 1 for 120 --
+which is what a folded contact tank is *for*. The chemistry underneath is speciation:
+**Cl₂ + H₂O → HOCl + H⁺ + Cl⁻**, then **HOCl ⇌ H⁺ + OCl⁻** with the sides equal at
+**pH 7.5**, and only the neutral HOCl crosses a membrane while OCl⁻ is turned away by a
+surface carrying its own charge. So raising the pH from 7 to 8 **to protect the pipes**
+takes *Giardia*'s requirement from 100 to 150 while the tank still delivers 120:
+**1.2 becomes 0.8 and no reading on the works changes.** That is L3P26's sin(latitude) and
+L3C26's condensation a third time -- **a calibration constant is a dependence nobody has
+noticed yet**, and *free chlorine* was hiding pH inside two words.
+
+**Its limit is a wall rather than a trade.** The measured ladder is *E. coli* **0.05**,
+viruses **6**, *Giardia* **100**, *Cryptosporidium* **15,000** -- a span of three hundred
+thousand, which is why the lab draws it on a scale that multiplies. At a drinkable 2 mg/L
+that last one wants **125 hours**. So it is not killed, it is **removed**, at 5 µm, by
+L3P36's bed. **The filter and the chlorine are a division of labour, and the dividing line
+is a table of numbers.**
+
+**L3B36 refuses the obvious answer, and that is the entry worth keeping.** L2B36 asked how
+much confidence a single zero buys, and the statistical answer -- Poisson -- would have
+been a probability lesson with germs as a premise, which the P/C/B test rejects: remove the
+biology and it still stands. The **biological** answer is structural and better. A dish
+counts **colony-forming units**, and a unit is one **clump**: forty-nine bacteria on one
+speck of clay make **one dot**. They are there because **a particle is a larder** -- food
+molecules gather on surfaces while open water is a desert -- using the same adhesins,
+secreted matrix and biofilm machinery L3B31 found on a sewer wall.
+
+**And then the same structure does the second job.** The outer cells eat the chlorine on
+its way in, so it reaches a fixed depth and **stops**, exactly as oxygen stops 0.1 mm into
+L3B31's film: a clump seven across keeps **25 of its 49** alive. **What hides the cells
+from the count is what shelters them from the kill**, so the two failures are not
+independent and the sample that most understates its germs is the one whose germs are
+hardest to destroy. Every effect runs the same way -- **a plate count always reads low**,
+which is the worst direction for a safety test to lean.
+
+**The close is an instrument that has never detected a germ.** You cannot measure whether
+water is safe, so a works measures **turbidity**: the particle the bed is sized by, the
+chlorine is defeated by and the germs are attached to. **Milwaukee, 1993** -- every
+coliform test passing, the turbidity rising, **403,000 ill**. That is the Big Idea
+answered, and no single lesson states it.
+
+Four process findings, all from the sweeps rather than from reading.
+
+**A checker counting printed formulas is right in substance even when its anchoring is
+accidental.** `check-biology` reported **6** formulas in L3B36 against a limit of 2, and
+the matches were bold-run *boundaries* catching table rows like `7 x 7 = **49**`. The
+regex was being lucky -- but the rows really were arithmetic on the page, and rewriting
+them structurally (*the **five by five** block inside*) is better prose as well as a pass.
+**Before widening a checker that fires oddly, check whether the thing it stumbled onto is
+real.**
+
+**Three names will not share two rows on a 180px scale.** L3C36's ladder put *viruses* and
+*Cryptosporidium* on one row and they met exactly, at x = 81, because the long one was
+right-aligned off the scale's end. Giving each organism **its own row with a leader line
+down to its own tick** makes a collision impossible by construction rather than by
+arithmetic. The sweep found it; reading never would.
+
+**A cap chosen for a phone is a floor on a desktop, and it bit twice in one sitting** --
+L3P36's bed capped at 150px in a 264px stage and L3C36's tank at 120 in a 183px slot.
+**And the opposite mistake was in the third lab**: L3B36 stood its speck and dish on the
+stage floor, which left the whole picture in the bottom third. Centring the pair in the
+stage fixed it with no resizing at all. **Derive from the room available, then ask whether
+the thing is standing on the floor for a reason.**
+
+**`est_len`'s five-characters-per-interpolation over-estimate flagged three strings whose
+true maxima fit**, and all three were cheap to satisfy -- `dirt 5 x 5 = 25 g/m²/h` became
+`dirt arrives: 25 g/m²/h`, and L3C36's single long product line split into its factors and
+its result across the two footers. **The backlog only means something if nobody argues with
+it**, so the corpus finished where it started: **337 strings in 147 labs, 15 findings, and
+three new labs adding none.** `check-plainness` gained `reservoir` -- measured first, one
+row flips and it is the true positive, with the word also clearing L2C21 and L2P21 -- for a
+backlog of 146/361 to **145/358**.
+
 **A word a lesson never bolds is a word `check-clarity` cannot see, and *colony* was
 the whole lesson.** A reader asked the question L2B36 had been inviting since its first
 line: *why use the word colony? colony means a group of germs. However, you say each dot

@@ -364,6 +364,9 @@ import { getL2B35Script } from './l2b35-why-a-small-heap-stays-cold';
 import { getL3P35Script } from './l3p35-what-the-sorter-cannot-see';
 import { getL3C35Script } from './l3c35-the-iron-that-will-not-leave';
 import { getL3B35Script } from './l3b35-the-heap-that-cooks-its-own-workers';
+import { getL3P36Script } from './l3p36-a-filter-bed-fills-up';
+import { getL3C36Script } from './l3c36-a-chlorine-contact-tank';
+import { getL3B36Script } from './l3b36-germs-clumped-on-a-particle';
 import { getL2P36Script } from './l2p36-how-much-filter-a-town-needs';
 import { getL2C36Script } from './l2c36-the-chlorine-the-water-eats';
 import { getL2B36Script } from './l2b36-what-a-clean-test-proves';
@@ -1510,6 +1513,9 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l2p36': getL2P36Script,
     'l2c36': getL2C36Script,
     'l2b36': getL2B36Script,
+    'l3p36': getL3P36Script,
+    'l3c36': getL3C36Script,
+    'l3b36': getL3B36Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -1810,6 +1816,9 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'b36', title: 'Water Detectives', subtitle: 'Growing invisible germs until you can count them', discipline: 'biology', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🔬', accentColor: 'rose', crossLinks: ['p36', 'c36'] },
     { id: 'l2p36', title: 'How Much Filter a Town Needs', subtitle: 'Finer holes pass less water, so the finest filter needs 250 times the area', discipline: 'physics', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🚰', accentColor: 'indigo', crossLinks: ['p36', 'l2c36'], level: 2 },
     { id: 'l2c36', title: 'The Chlorine the Water Eats', subtitle: 'Only what is left after the demand can kill anything', discipline: 'chemistry', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🧪', accentColor: 'emerald', crossLinks: ['c36', 'l2p36'], level: 2 },
+    { id: 'l3p36', title: 'A Filter Bed Fills Up', subtitle: 'The run is a capacity divided by a rate, and the flow cancels out of it', discipline: 'physics', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🚰', accentColor: 'indigo', crossLinks: ['l2p36', 'l3b36'], level: 3 },
+    { id: 'l3c36', title: 'A Chlorine Contact Tank', subtitle: 'Killing is a rate, so a tank buys concentration multiplied by time', discipline: 'chemistry', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🧪', accentColor: 'emerald', crossLinks: ['l2c36', 'l3p36'], level: 3 },
+    { id: 'l3b36', title: 'Germs Clumped on a Particle', subtitle: 'A dot is one clump, and the clump that hides them also shelters them', discipline: 'biology', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🧫', accentColor: 'rose', crossLinks: ['l2b36', 'l3c36'], level: 3 },
     { id: 'l2b36', title: 'What a Clean Test Proves', subtitle: 'One dot is the smallest reading, so zero is short for a volume', discipline: 'biology', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🧫', accentColor: 'rose', crossLinks: ['b36', 'l2c36'], level: 2 },
 
     // Big Idea 37: "How Do We Store Energy for Later?"
