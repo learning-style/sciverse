@@ -1280,6 +1280,101 @@ cases is for the artwork to **reserve the room its own labels need** before it s
 itself. The one pair to exclude is a label drawn ON its object deliberately -- white text
 inside a coloured block is not a collision.
 
+**Big Idea 37 was built at both levels in one sitting, and the collision scan decided
+almost everything.** Its ground is pumped storage, batteries and body fat -- and
+**Big Idea 7 owns batteries outright**: L2C7 derives cell voltage from electrode
+potentials, L3C7 is the Nernst equation, L3P7 is internal resistance. **L3C28 owns
+glycogen's structure** (osmotic particle count, branching, the alpha-1,6 links) and
+**L2B21 owns the ATP pool**. So the chemistry could not be about how a battery makes
+voltage, and the biology could not be about what glycogen is.
+
+**What was left was the question the Big Idea actually asks, and Level 1 had already
+asked it twice without answering.** C37 opens *P37 needed an entire mountain lake -- how
+does a battery do it in your pocket?* and B37 opens *it uses TWO. Why do you think that
+is?* **Reading the Level 1 lessons' own opening paragraphs gave three Level 2 lessons
+their questions for free**, which is cheaper than any scan.
+
+**Level 2 is three multiplications and one ranking.** L2P37: `energy = weight x height`,
+and a kilogram raised 100 m holds **980 J** against a kilowatt-hour's **3,600,000** -- so
+one home's evening is **36.7 tonnes**, which is **459 baths**. Dinorwig's 6.7 Mt behind a
+500 m drop is **9.1 GWh** and **912,000 homes**. L2C37: the big number on a label is
+**charge**, so `Wh = Ah x V`, and a phone's 14.8 Wh is **54 kg** of lifted water -- the
+cell is **900 times lighter**. The amp-hours are a **count of atoms**, which is why
+lithium (element **3**, the lightest metal there is) is in everything and no lighter
+option is coming. L2B37: `time = energy / rate`, and **glycogen is stored with three
+grams of water per gram**, so as carried it is **4.25 kJ/g** against fat's 37 -- **eight
+and a half times** worse, and holding the whole 444,000 kJ that way would add **92 kg** to
+the person.
+
+**The close is a ranking that reverses depending on one question.** A lake 500 m up is
+1.4 Wh/kg, a cell 250, fat **10,300** -- and the worst of the three is the one we build
+biggest. **What a store weighs only matters if something has to carry it**: a mountain
+carries itself, a phone goes in a pocket, and a body hauls its whole winter upstairs.
+
+**Level 3 then finds that the kilogram being weighed is mostly not the store.** L3P37:
+a store is a **round trip**, so every stage happens twice and every efficiency is
+**squared** -- two machines at 95% give 90.25% before any friction -- and the pipe is
+charged on **both** journeys, so 25 m of friction costs 50 m of a 500 m head. Friction
+goes as the **square** of the flow while power goes only as the flow, so **half the output
+buys six points** and L2P37's 9.1 GWh and 1,728 MW were never independent. L3C37: a 4 Ah
+cell shuttles **1.04 g of lithium in 60 g -- 1.7%**, and the biggest piece of the rest is
+**LiC6**, seventy-two grams of carbon per seven of lithium, which is why graphite manages
+372 mAh/g where the metal would manage **3,862**. Nobody ships the metal because it grows
+**dendrites**, so the ten-to-one dead weight is a safety device. L3B37: the fat is
+faultless and **in the wrong organ** -- five steps, four membranes, a **protein** at every
+one -- so it tops out at **430 W**, a brisk walk.
+
+**The spine is one sentence and it earns the trio: what limits a store is the part of it
+that is not the store.** Gravity loses nothing, lithium is the lightest metal that exists
+and gives the only electron it has, fat is the densest fuel a body makes. The losses are
+all in the pipe and the machines, the cage and the can, and the distance from the
+adipocyte to the mitochondrion.
+
+**L3B37's close is a reversal and the sixth instance of the pattern.** A runner who hits
+the wall at 157 minutes is standing on **444,000 kJ** of untouched fat with every delivery
+step working exactly as it was an hour earlier. **The wall is not an empty tank, it is a
+tap** -- which finally explains why L2B37's 2 kg of glycogen and water, holding under 2%
+of her energy, is worth carrying: **it buys power, not range**, and power is the one thing
+the dense store cannot sell. Losing fat moves the wall by nothing at all, because **the
+amount of fat is not in the expression.**
+
+Five process findings.
+
+**The main-path scan found the central step of three lessons out of six on the wrong-answer
+branch.** L3P37's `0.95 x 0.95` and the word *squared*, L3C37's entire `4 / 26.8 x 6.94 =
+1.04 g` count, and L3B37's *every step is a protein with a maximum rate* were all written
+into `misconception` as the full explanation, leaving `defining` to start from the
+conclusion. A learner who answered correctly got the worse lesson three times. **Writing
+the wrong-answer branch first is what produces this**, and it is worth running the scan
+before writing the `defining` node rather than after.
+
+**Six explore nodes, five of them describing a lab that does not exist.** L2P37 promised
+*a row of lit windows* the scene never drew, L2C37 *a column of water drawn to the same
+mass scale* where the lab has a small hill as a locator, L3C37 *the cathode it travels to*
+as a fourth band in a three-band bar, L3P37 a drop marking that is not there, and L3B37
+*beside the muscle sits the glycogen granule, already inside it*, which contradicts
+itself. This file has recorded the rule for six Big Ideas running and it failed again, so
+here it is as a cost: **writing the explore node from the design rather than from the
+render costs a full pass every time.**
+
+**A cap chosen for a phone is a floor on a desktop, and this time the audit was cheap.**
+Computing where each lab's artwork sits in its stage -- no pixels, just the slot
+arithmetic -- showed L2C37 filling **31%** and L3C37 **15%**, both because an absolute
+cap was binding on a 352px stage. That audit is three lines and should run on every lab.
+
+**A label squeezed into a narrow gap does not fail, it hits the 8px floor and spills.**
+L2P37's `500 m drop` was placed beside the dimension line in a 12px gap, where
+`outlineText` shrank it to 8px and drew it back across the hill anyway. **Where the gap is
+smaller than the string, put the label ON the object** -- the hill at mid height is always
+wider than ten characters, and a dark label on pale rock reads perfectly.
+
+**`check-visual` did not know what a battery is sold in.** `Wh` and `Ah` are two letters,
+so the three-letter naming-word fallback could not rescue them and `energy = 14.8 Wh`
+reported as a result with no unit -- the same gap that once rewarded the code `GBP` over
+the pound sign. Widened with `Wh/kWh/MWh/GWh/Ah/mAh/mg/ug/Mt/mV/kV/mA/uA` and measured
+first: **exactly one row changes and it is the true positive**, with both directions
+pinned in `--selftest`.
+
 **Big Idea 36's Level 3 is the fifth trio built entirely from Level 2's confessions,
 and the first where the three lessons converge on a single OBJECT rather than a shape.**
 Each *still standing* line was the next lesson's first paragraph: L2P36 said its filter

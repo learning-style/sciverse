@@ -490,7 +490,12 @@ def shape_count(src):
 SUPERS = '\u00b2\u00b3\u00b9\u2070\u2074\u2075\u2076\u2077\u2078\u2079'
 UNITISH = re.compile(r"(?:%|\u00b0|\u00b5|\u00a3|\u20ac|\$|[" + SUPERS + r"]|\bx\b|\btimes\b|\bper\b|"
                      r"\b(?:mm|cm|m|km|nm|s|ms|us|min|h|hr|g|kg|t|N|J|kJ|W|K|V|A|L|mL|Hz"
-                     r"|MHz|eV|atm|bar|Pa|hPa|kPa|mol|cal|kcal|ppm|dB|rpm|yr)\b)")
+                     r"|MHz|eV|atm|bar|Pa|hPa|kPa|mol|cal|kcal|ppm|dB|rpm|yr"
+                     # Wh, Ah and mAh are the units a battery is actually sold in, and
+                     # the three-letter naming-word fallback cannot rescue a two-letter
+                     # symbol -- the same gap that once rewarded 'GBP' over the pound
+                     # sign. Measured before adding: 0 rows change anywhere else.
+                     r"|Wh|kWh|MWh|GWh|Ah|mAh|mg|ug|Mt|mV|kV|mA|uA)\b)")
 
 # Quantities that are dimensionless BY DEFINITION and already named on the canvas.
 # Giving one of these a unit would be a lie, so each is listed with its reason
@@ -872,6 +877,21 @@ def selftest():
          unitless_results("outlineText(ctx, 'cost = $' + c, x, y);"), [])
     want('a bare money number is still caught',
          bool(unitless_results("outlineText(ctx, 'damage = ' + d, x, y);")), True)
+
+    # A battery is sold in watt-hours and amp-hours, and those symbols are two letters,
+    # so the three-letter naming-word fallback could not rescue them -- the same gap
+    # that once rewarded the code GBP over the pound sign. Both directions pinned.
+    want('watt-hours are a unit',
+         unitless_results("outlineText(ctx, 'energy = ' + wh + ' Wh', x, y);"), [])
+    want('amp-hours are a unit',
+         unitless_results("outlineText(ctx, 'charge = ' + ah + ' Ah', x, y);"), [])
+    want('a bare energy number is still caught',
+         bool(unitless_results("outlineText(ctx, 'energy = ' + wh, x, y);")), True)
+    # \b keeps the new symbols from matching inside a longer word; this row is quiet
+    # for the ordinary reason -- 'Wheels' is a naming word of three letters or more --
+    # and the assertion exists so that a future widening cannot make it quiet twice.
+    want('a longer word starting Wh is quiet as a naming word, not as a unit',
+         unitless_results("outlineText(ctx, 'total = ' + n + ' Wheels', x, y);"), [])
 
     want('a superscript unit counts as a unit',
          unitless_results("outlineText(ctx, 'I = \u03c0 r / 4 = ' + i + ' mm\u2074', x, y);"), [])

@@ -367,6 +367,12 @@ import { getL3B35Script } from './l3b35-the-heap-that-cooks-its-own-workers';
 import { getL3P36Script } from './l3p36-a-filter-bed-fills-up';
 import { getL3C36Script } from './l3c36-a-chlorine-contact-tank';
 import { getL3B36Script } from './l3b36-germs-clumped-on-a-particle';
+import { getL2P37Script } from './l2p37-how-big-a-lake-you-need';
+import { getL2C37Script } from './l2c37-what-a-battery-label-means';
+import { getL2B37Script } from './l2b37-the-bodys-two-fuel-stores';
+import { getL3P37Script } from './l3p37-the-pipe-between-two-lakes';
+import { getL3C37Script } from './l3c37-the-lithium-in-a-phone-battery';
+import { getL3B37Script } from './l3b37-the-path-from-fat-to-muscle';
 import { getL2P36Script } from './l2p36-how-much-filter-a-town-needs';
 import { getL2C36Script } from './l2c36-the-chlorine-the-water-eats';
 import { getL2B36Script } from './l2b36-what-a-clean-test-proves';
@@ -1516,6 +1522,12 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l3p36': getL3P36Script,
     'l3c36': getL3C36Script,
     'l3b36': getL3B36Script,
+    'l2p37': getL2P37Script,
+    'l2c37': getL2C37Script,
+    'l2b37': getL2B37Script,
+    'l3p37': getL3P37Script,
+    'l3c37': getL3C37Script,
+    'l3b37': getL3B37Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -1814,6 +1826,12 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'p36', title: 'Trapped by the Filter', subtitle: 'Hole size decides what gets caught', discipline: 'physics', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🕳️', accentColor: 'indigo', crossLinks: ['c36', 'b36'] },
     { id: 'c36', title: 'Chlorine Patrol', subtitle: 'Chemistry destroys what filters miss', discipline: 'chemistry', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🧴', accentColor: 'emerald', crossLinks: ['p36', 'b36'] },
     { id: 'b36', title: 'Water Detectives', subtitle: 'Growing invisible germs until you can count them', discipline: 'biology', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🔬', accentColor: 'rose', crossLinks: ['p36', 'c36'] },
+    { id: 'l2p37', title: 'How Big a Lake You Need', subtitle: 'Energy is weight times height, and gravity turns out to be a very weak store', discipline: 'physics', bigIdea: 37, bigIdeaTitle: 'How Do We Store Energy for Later?', icon: '⛰️', accentColor: 'indigo', crossLinks: ['p37', 'l2c37'], level: 2 },
+    { id: 'l2c37', title: 'What a Battery Label Means', subtitle: 'The big number is charge, and only charge times voltage is energy', discipline: 'chemistry', bigIdea: 37, bigIdeaTitle: 'How Do We Store Energy for Later?', icon: '🔋', accentColor: 'emerald', crossLinks: ['c37', 'l2p37'], level: 2 },
+    { id: 'l2b37', title: "The Body's Two Fuel Stores", subtitle: 'Glycogen is stored with three times its weight in water, so fat wins by 8.5', discipline: 'biology', bigIdea: 37, bigIdeaTitle: 'How Do We Store Energy for Later?', icon: '🍞', accentColor: 'rose', crossLinks: ['b37', 'l2c37'], level: 2 },
+    { id: 'l3p37', title: 'The Pipe Between Two Lakes', subtitle: 'A store is a round trip, so every efficiency is squared and the pipe paid twice', discipline: 'physics', bigIdea: 37, bigIdeaTitle: 'How Do We Store Energy for Later?', icon: '🌊', accentColor: 'indigo', crossLinks: ['l2p37', 'l3b37'], level: 3 },
+    { id: 'l3c37', title: 'The Lithium in a Phone Battery', subtitle: 'A 4 Ah cell holds one gram of lithium, and the other 59 store nothing', discipline: 'chemistry', bigIdea: 37, bigIdeaTitle: 'How Do We Store Energy for Later?', icon: '⚡', accentColor: 'emerald', crossLinks: ['l2c37', 'l3p37'], level: 3 },
+    { id: 'l3b37', title: 'The Path From Fat to Muscle', subtitle: 'Five steps and four membranes cap the fat at 430 watts, whatever is stored', discipline: 'biology', bigIdea: 37, bigIdeaTitle: 'How Do We Store Energy for Later?', icon: '🏃', accentColor: 'rose', crossLinks: ['l2b37', 'l3c37'], level: 3 },
     { id: 'l2p36', title: 'How Much Filter a Town Needs', subtitle: 'Finer holes pass less water, so the finest filter needs 250 times the area', discipline: 'physics', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🚰', accentColor: 'indigo', crossLinks: ['p36', 'l2c36'], level: 2 },
     { id: 'l2c36', title: 'The Chlorine the Water Eats', subtitle: 'Only what is left after the demand can kill anything', discipline: 'chemistry', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🧪', accentColor: 'emerald', crossLinks: ['c36', 'l2p36'], level: 2 },
     { id: 'l3p36', title: 'A Filter Bed Fills Up', subtitle: 'The run is a capacity divided by a rate, and the flow cancels out of it', discipline: 'physics', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🚰', accentColor: 'indigo', crossLinks: ['l2p36', 'l3b36'], level: 3 },
