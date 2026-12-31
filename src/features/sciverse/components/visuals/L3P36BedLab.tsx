@@ -37,7 +37,6 @@ export const L3P36BedLab = ({ state, onStateChange }: Props) => {
         const arriving = flux * dirt;                               // g/m2/h, a whole number
         const run = Math.round((CAP / arriving) * 10) / 10;         // hours
         const vol = Math.round(CAP / dirt);                         // m3 per m2 in one run
-        const share = Math.round((WASH / vol) * 1000) / 10;         // per cent
 
         const artTop = stageTop + 16;
         const artBottom = stageBottom - 52;
@@ -153,7 +152,7 @@ export const L3P36BedLab = ({ state, onStateChange }: Props) => {
                     Math.min(safeRight - 24, 150));
             }
             if (fit >= 2) {
-                outlineText(ctx, 'washing takes ' + WASH + ' of them',
+                outlineText(ctx, 'a wash spends ' + WASH + ' m³/m²',
                     safeRight / 2, artBase + 28, 'bold 11px monospace', MUTED,
                     'center', safeRight - 24);
             }
@@ -166,22 +165,22 @@ export const L3P36BedLab = ({ state, onStateChange }: Props) => {
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', SAND_INK, 'center',
             safeRight - 30);
 
-        fitText(ctx, 'a filter run: ' + run + ' hours', safeRight / 2, 94,
+        fitText(ctx, run + ' hours between washes', safeRight / 2, 94,
             safeRight - 24, 16);
         fitText(ctx, vol + ' m³ from every m² of bed', safeRight / 2, 118,
             safeRight - 24, 13);
 
         return {
             meter: {
-                fraction: Math.max(0, Math.min(1, (share - 1.6) / 8.5)),
-                caption: 'Water Spent Washing',
-                low: '1.7%: almost none',
-                high: '10%: one in ten',
-                stops: ['#15803d', '#fcd34d', '#b45309'] as [string, string, string],
+                fraction: Math.max(0, Math.min(1, (vol - 50) / 250)),
+                caption: 'Water Made in One Run',
+                low: '50 m³: dirty',
+                high: '300 m³: clean',
+                stops: ['#b45309', '#fcd34d', WATER] as [string, string, string],
             },
-            note: 'A filter bed cut down the middle, with all the dirt it can hold, and the '
-                + 'water one run makes standing beside it. Faster water drives the dirt '
-                + 'deeper. Dirtier water shortens the run and the column together.',
+            note: 'A filter bed cut down the middle at the end of a run -- the working '
+                + 'stretch between one wash and the next, when it is holding all the '
+                + 'dirt it can. Beside it stands the water that run made.',
         };
     };
 
