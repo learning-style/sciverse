@@ -137,6 +137,10 @@ export const L3P36BedLab = ({ state, onStateChange }: Props) => {
                 outlineText(ctx, flux + ' m³/m²/h', bedX + bedW / 2, bedY - 16,
                     'bold 11px monospace', WATER, 'center', bedW - 6);
             }
+            if (waterH >= 15) {
+                outlineText(ctx, 'dirt ' + dirt + ' mg/L', bedX + bedW - 5, bedY + 13,
+                    'bold 11px monospace', WATER, 'right', bedW - 8);
+            }
             outlineText(ctx, 'sand', bedX + 5, sandY + sandH - 5,
                 'bold 11px monospace', SAND_INK, 'left', bedW * 0.5);
             if (dirtH >= 11) {
@@ -155,7 +159,7 @@ export const L3P36BedLab = ({ state, onStateChange }: Props) => {
             }
         }
 
-        outlineText(ctx, 'dirt arrives: ' + arriving + ' g/m²/h',
+        outlineText(ctx, flux + ' x ' + dirt + ' = ' + arriving + ' g/m²/h',
             safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center',
             safeRight - 30);
         outlineText(ctx, 'run = ' + CAP + ' / ' + arriving + ' = ' + run + ' h',
