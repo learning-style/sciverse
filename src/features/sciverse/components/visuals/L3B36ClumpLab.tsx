@@ -15,10 +15,10 @@ const INK = '#0f172a';
 const GRIT = '#a8a29e';
 const GRIT_INK = '#57534e';
 const ALIVE = '#be123c';
-const DEAD = '#fda4af';
+const ALIVE_INK = '#881337';
+const EMPTY = '#ffffff';
 const JELLY = '#fde68a';
 const DISH = '#92400e';
-const MUTED = '#475569';
 
 const widthOf = (dial: number): number => Math.max(1, Math.min(11, Math.round(dial)));
 const reachOf = (dial: number): number => Math.max(0, Math.min(5, Math.round(dial)));
@@ -94,9 +94,14 @@ export const L3B36ClumpLab = ({ state, onStateChange }: Props) => {
                     if (inCore) {
                         ctx.fillStyle = ALIVE;
                         ctx.fill();
+                        ctx.strokeStyle = ALIVE_INK;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
                     } else {
-                        ctx.strokeStyle = DEAD;
-                        ctx.lineWidth = 1.2;
+                        ctx.fillStyle = EMPTY;
+                        ctx.fill();
+                        ctx.strokeStyle = GRIT_INK;
+                        ctx.lineWidth = 1.1;
                         ctx.stroke();
                     }
                 }
@@ -126,27 +131,27 @@ export const L3B36ClumpLab = ({ state, onStateChange }: Props) => {
                 Math.min(fullW * 0.74, 150));
             outlineText(ctx, 'the dish', dx, dy - dishR - 6,
                 'bold 11px monospace', DISH, 'center', dishR * 2 + 34);
-            if (fit >= 1) {
-                outlineText(ctx, 'solid = alive, hollow = killed', safeRight / 2,
-                    artBase + 13, 'bold 11px monospace', MUTED, 'center',
-                    safeRight - 24);
+            if (dishR >= 30) {
+                outlineText(ctx, '1 colony', dx, dy + dishR * 0.45,
+                    'bold 11px monospace', DISH, 'center', dishR * 1.7);
             }
-            if (fit >= 2) {
-                outlineText(ctx, 'one dot, at every setting', safeRight / 2,
-                    artBase + 28, 'bold 11px monospace', DISH, 'center',
+            if (fit >= 1) {
+                outlineText(ctx, 'one dot at every setting', safeRight / 2,
+                    artBase + 13, 'bold 11px monospace', DISH, 'center',
                     safeRight - 24);
             }
         }
 
-        outlineText(ctx, wide + ' across, so ' + cells + ' cells', safeRight / 2,
-            stageBottom - 34, 'bold 12px monospace', INK, 'center', safeRight - 30);
-        outlineText(ctx, 'core ' + core + ', so ' + alive + ' alive',
+        outlineText(ctx, wide + ' x ' + wide + ' = ' + cells + ' cells',
+            safeRight / 2, stageBottom - 34, 'bold 12px monospace', INK, 'center',
+            safeRight - 30);
+        outlineText(ctx, core + ' x ' + core + ' = ' + alive + ' alive',
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', ALIVE, 'center',
             safeRight - 30);
 
-        fitText(ctx, cells + ' cells, ' + alive + ' alive', safeRight / 2, 94,
+        fitText(ctx, cells + ' cells, ' + alive + ' still alive', safeRight / 2, 94,
             safeRight - 24, 16);
-        fitText(ctx, 'the dish still says 1 dot', safeRight / 2, 118,
+        fitText(ctx, 'solid = alive, empty = killed', safeRight / 2, 118,
             safeRight - 24, 13);
 
         return {
