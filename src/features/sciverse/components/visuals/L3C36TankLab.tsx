@@ -14,11 +14,16 @@ interface Props {
 // ten, because the organisms span a factor of three hundred thousand.
 const PER_DOT = 10;                // mg.min/L that one drawn dot stands for
 const LEGS = 6;                    // folds in the channel
-const DECADES = 5;                 // the scale runs from Ct 1 to Ct 100,000
+// The gauge's left end reads 'bacteria only', so the bacteria have to be ON the
+// scale for a reader to have anywhere to look. E. coli's Ct is 0.05, which needs
+// two decades below 1 -- hence a seven-step scale rather than a five-step one.
+const DEC_LO = -2;                 // the scale starts at Ct 0.01 ...
+const DEC_SPAN = 7;                // ... and runs to 100,000, seven steps of ten
 const NEED = [
-    { name: 'viruses', ct: 6, above: false },
-    { name: 'Giardia', ct: 100, above: true },
-    { name: 'Cryptosporidium', ct: 15000, above: false },
+    { name: 'bacteria', ct: 0.05 },
+    { name: 'viruses', ct: 6 },
+    { name: 'Giardia', ct: 100 },
+    { name: 'Cryptosporidium', ct: 15000 },
 ];
 const INK = '#0f172a';
 const TANK = '#065f46';
@@ -58,7 +63,7 @@ export const L3C36TankLab = ({ state, onStateChange }: Props) => {
             // from the floor up: one row per organism, then the scale, then whatever
             // is left above goes to the tank. The scale and its names are the first
             // things to go when the stage is short, because the tank is the object.
-            const ladder = avail >= 116;
+            const ladder = avail >= 130;
             const rowsH = ladder ? NEED.length * 13 + 2 : 0;
             const scaleY = artBase - rowsH - 6;
             const scaleX = left + 4;
@@ -159,8 +164,8 @@ export const L3C36TankLab = ({ state, onStateChange }: Props) => {
                 ctx.lineTo(scaleX + scaleW, scaleY);
                 ctx.stroke();
                 const at = (value: number) =>
-                    scaleX + scaleW * Math.max(0, Math.min(1, Math.log(value)
-                        / Math.LN10 / DECADES));
+                    scaleX + scaleW * Math.max(0, Math.min(1,
+                        (Math.log(value) / Math.LN10 - DEC_LO) / DEC_SPAN));
                 ctx.fillStyle = CHLOR;
                 ctx.fillRect(scaleX, scaleY - 6, Math.max(2, at(ct) - scaleX), 6);
                 for (const n of NEED) {
@@ -200,13 +205,13 @@ export const L3C36TankLab = ({ state, onStateChange }: Props) => {
             safeRight / 2, stageBottom - 14, 'bold 12px monospace', INK, 'center',
             safeRight - 30);
 
-        fitText(ctx, cleared + ' of 3 germs cleared', safeRight / 2, 94,
+        fitText(ctx, cleared + ' of 4 germs cleared', safeRight / 2, 94,
             safeRight - 24, 16);
         fitText(ctx, 'a dot is 10 mg·min/L', safeRight / 2, 118, safeRight - 24, 13);
 
         return {
             meter: {
-                fraction: Math.max(0, Math.min(1, cleared / 3)),
+                fraction: Math.max(0, Math.min(1, (cleared - 1) / 2)),
                 caption: 'Germs the Tank Clears',
                 low: 'bacteria only',
                 high: 'Giardia as well',
