@@ -164,7 +164,7 @@ export const L3P37PipeLab = ({ state, onStateChange }: Props) => {
         <LabCanvas
             title="The Pipe Between Two Lakes"
             readout={({ raw }) => 'friction goes as flow²: ' + shareOf(raw) + '%'}
-            controlLabel="How Hard the Station Is Working"
+            controlLabel="How Hard the Store Is Working"
             controlKey="pipeShare"
             controlMin={10}
             controlMax={100}
