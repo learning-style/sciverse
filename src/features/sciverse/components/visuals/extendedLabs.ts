@@ -269,6 +269,12 @@ import { L2B37StoresLab } from './L2B37StoresLab';
 import { L3P37PipeLab } from './L3P37PipeLab';
 import { L3C37CellLab } from './L3C37CellLab';
 import { L3B37PathLab } from './L3B37PathLab';
+import { L2P38RobotLab } from './L2P38RobotLab';
+import { L2C38SensorLab } from './L2C38SensorLab';
+import { L2B38BatLab } from './L2B38BatLab';
+import { L3P38DelayLab } from './L3P38DelayLab';
+import { L3C38NoiseLab } from './L3C38NoiseLab';
+import { L3B38EarLab } from './L3B38EarLab';
 import { L2P36BedLab } from './L2P36BedLab';
 import { L2C36TankLab } from './L2C36TankLab';
 import { L2B36DishLab } from './L2B36DishLab';
@@ -557,6 +563,12 @@ export const EXTENDED_LAB_COMPONENTS: Record<string, ComponentType<LabProps>> = 
     l3p37: L3P37PipeLab,
     l3c37: L3C37CellLab,
     l3b37: L3B37PathLab,
+    l2p38: L2P38RobotLab,
+    l2c38: L2C38SensorLab,
+    l2b38: L2B38BatLab,
+    l3p38: L3P38DelayLab,
+    l3c38: L3C38NoiseLab,
+    l3b38: L3B38EarLab,
     l2p36: L2P36BedLab,
     l2c36: L2C36TankLab,
     l2b36: L2B36DishLab,

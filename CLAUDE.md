@@ -1280,6 +1280,68 @@ cases is for the artwork to **reserve the room its own labels need** before it s
 itself. The one pair to exclude is a label drawn ON its object deliberately -- white text
 inside a coloured block is not a collision.
 
+**Big Idea 38 is the first trio built after the pitch audit, and the carrier was chosen
+before the science was.** Its question is *How Do Robots Sense and Act?*, and every
+example is something a learner has in reach: a **shower tap** that oscillates, a **TV
+remote pointed at a phone camera**, a **bat**. Nothing in it is a plant, a works or an
+operator. That was deliberate, and it cost nothing -- the shower carries proportional
+gain better than any robot does, because everybody has already run the experiment.
+
+**Level 2 is a chain of three links, and the learner only gets to choose the last.**
+L2P38: `correction = gain x error`, so `error left = (1 - gain) x error`, which answers
+everything by being repeated -- the loop works for **0 < gain < 2**, is perfect at **1**,
+and flips between +100% and -100% for ever at exactly 2. The finding that feels backwards
+is that **weaving means the gain is too HIGH**, so the fix for a wobbling shower is to
+turn the tap *less*. L2C38: a sensor is a **threshold**, not a dimmer, because freeing an
+electron takes one packet strong enough and two weak ones will not do it between them --
+so `cut-off / wavelength` must reach **1**. An eye stops at 700 nm and silicon reaches
+1,100, which is why a remote at **940** scores 0.74 against your eye and **1.17** against
+your phone. L2B38: a bat cannot call again until the echo is back, so `1 / the delay` caps
+it at **57 a second at three metres and 343 at half a metre** -- the target sets the rate.
+
+**Level 3 finds that the three links are prices, and that two of them are paid in the
+same currency.** L3P38: a delayed loop corrects for the error it saw **last time**, so
+part of every correction undoes work already in flight, and the gain ceiling falls from
+**1.99 to 0.97** on one step. L3C38: a reading is a **count**, counts wobble by their own
+square root, and averaging **n** of them divides the wobble by root n while costing n
+times the time -- **which is delay, which is gain.** So **you cannot have a precise
+measurement and a fast loop**, and that is two rules multiplied rather than an engineering
+shortfall. L3B38: the **stapedius** shuts a bat's ear before each of up to 200 calls a
+second, giving the loop a second ceiling that crosses the air's at **0.86 m**.
+
+**The close is the third price and the only one nobody has engineered away.** A bat cannot
+look without shouting, so it cannot look without being heard -- the moth hears the call
+after **one** journey while the bat hears the echo after **two**. Barbastelle bats answer
+by calling at **94 dB instead of 120** and catching *more* moths, because quietening the
+call collapses the one-way warning far faster than the two-way echo. **An active sensor is
+a transmitter, and anything you can detect can detect you.**
+
+Five process findings, and the first two are the same two as last time.
+
+**The main-path scan found the mechanism on the wrong-answer branch in two of six
+lessons**, and in both it was the rule the lesson is named for -- L2C38's *one packet, not
+two weak ones* and L3C38's *1 / root(the count)*. Both `defining` nodes opened from the
+conclusion. **Writing `misconception` first is what does it**, every time, and the scan is
+now worth running before `defining` is written rather than after.
+
+**Two explore nodes described drawings that do not exist** -- a *band* of sound where the
+lab draws arcs, a *column* of dots where it draws a row. Seven Big Ideas running.
+
+**A dial whose range is set by the widest true value makes the interesting part
+invisible.** L2B38's distance dial reached **10 m** because a searching bat really does,
+and at the default 3 m that put the whole scene in the left quarter of the stage with the
+blind zone **seven pixels** wide -- when the blind zone is the lesson. Cutting the dial to
+**5 m** fixed it, and the prose's 10 m figures moved to 5 with it, because **a figure the
+dial cannot reach is a figure a reader will try**.
+
+**A label that will not fit inside the thing it names goes under it.** `blind inside
+1.72 m` needs 125px and the strip it was drawn in is 45px at its widest, so it was
+shrinking and spilling over the bat. Under the strip it has the full width.
+
+**And `check-visual`'s unitless rule needed its fourth allowlist entry, for the same
+reason as L2C22's**: `cut-off nm / wavelength nm` is dimensionless *on purpose*, because
+the cancelling is what keeps a constant out of Level 2.
+
 **Big Idea 37 was built at both levels in one sitting, and the collision scan decided
 almost everything.** Its ground is pumped storage, batteries and body fat -- and
 **Big Idea 7 owns batteries outright**: L2C7 derives cell voltage from electrode

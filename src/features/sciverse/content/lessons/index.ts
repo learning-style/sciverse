@@ -373,6 +373,12 @@ import { getL2B37Script } from './l2b37-the-bodys-two-fuel-stores';
 import { getL3P37Script } from './l3p37-the-pipe-between-two-lakes';
 import { getL3C37Script } from './l3c37-the-lithium-in-a-phone-battery';
 import { getL3B37Script } from './l3b37-the-path-from-fat-to-muscle';
+import { getL2P38Script } from './l2p38-how-hard-to-correct';
+import { getL2C38Script } from './l2c38-why-a-camera-sees-a-remote';
+import { getL2B38Script } from './l2b38-a-bats-call-and-its-echo';
+import { getL3P38Script } from './l3p38-when-the-correction-arrives-late';
+import { getL3C38Script } from './l3c38-the-price-of-a-steady-reading';
+import { getL3B38Script } from './l3b38-the-muscle-that-deafens-a-bat';
 import { getL2P36Script } from './l2p36-how-much-filter-a-town-needs';
 import { getL2C36Script } from './l2c36-the-chlorine-the-water-eats';
 import { getL2B36Script } from './l2b36-what-a-clean-test-proves';
@@ -1528,6 +1534,12 @@ const BASE_LESSON_SCRIPTS: Record<string, ScriptFactory> = {
     'l3p37': getL3P37Script,
     'l3c37': getL3C37Script,
     'l3b37': getL3B37Script,
+    'l2p38': getL2P38Script,
+    'l2c38': getL2C38Script,
+    'l2b38': getL2B38Script,
+    'l3p38': getL3P38Script,
+    'l3c38': getL3C38Script,
+    'l3b38': getL3B38Script,
 };
 
 const LEVEL1_NORMALIZE_ALL_LESSONS = LEVEL1_NORMALIZATION_ENABLED;
@@ -1826,6 +1838,12 @@ export const LESSON_REGISTRY: LessonMeta[] = [
     { id: 'p36', title: 'Trapped by the Filter', subtitle: 'Hole size decides what gets caught', discipline: 'physics', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🕳️', accentColor: 'indigo', crossLinks: ['c36', 'b36'] },
     { id: 'c36', title: 'Chlorine Patrol', subtitle: 'Chemistry destroys what filters miss', discipline: 'chemistry', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🧴', accentColor: 'emerald', crossLinks: ['p36', 'b36'] },
     { id: 'b36', title: 'Water Detectives', subtitle: 'Growing invisible germs until you can count them', discipline: 'biology', bigIdea: 36, bigIdeaTitle: 'How Do We Make Water Safe to Drink?', icon: '🔬', accentColor: 'rose', crossLinks: ['p36', 'c36'] },
+    { id: 'l2p38', title: 'How Hard to Correct', subtitle: 'Correction = gain x error, and weaving means the gain is too high', discipline: 'physics', bigIdea: 38, bigIdeaTitle: 'How Do Robots Sense and Act?', icon: '🤖', accentColor: 'indigo', crossLinks: ['p38', 'l2c38'], level: 2 },
+    { id: 'l2c38', title: 'Why a Camera Sees a Remote', subtitle: 'A sensor is a door with a height limit, not a dimmer that fades out', discipline: 'chemistry', bigIdea: 38, bigIdeaTitle: 'How Do Robots Sense and Act?', icon: '📡', accentColor: 'emerald', crossLinks: ['c38', 'l2p38'], level: 2 },
+    { id: 'l2b38', title: "A Bat's Call and Its Echo", subtitle: 'You cannot look again until the last look comes back', discipline: 'biology', bigIdea: 38, bigIdeaTitle: 'How Do Robots Sense and Act?', icon: '🦇', accentColor: 'rose', crossLinks: ['b38', 'l2c38'], level: 2 },
+    { id: 'l3p38', title: 'When the Correction Is Late', subtitle: 'One step of delay halves the gain you are allowed to use', discipline: 'physics', bigIdea: 38, bigIdeaTitle: 'How Do Robots Sense and Act?', icon: '⏱️', accentColor: 'indigo', crossLinks: ['l2p38', 'l3c38'], level: 3 },
+    { id: 'l3c38', title: 'The Price of a Steady Reading', subtitle: 'A count wobbles by its own square root, and averaging costs the square', discipline: 'chemistry', bigIdea: 38, bigIdeaTitle: 'How Do Robots Sense and Act?', icon: '📊', accentColor: 'emerald', crossLinks: ['l2c38', 'l3p38'], level: 3 },
+    { id: 'l3b38', title: 'The Muscle That Deafens a Bat', subtitle: 'A bat cannot look without shouting, so it cannot look without being heard', discipline: 'biology', bigIdea: 38, bigIdeaTitle: 'How Do Robots Sense and Act?', icon: '👂', accentColor: 'rose', crossLinks: ['l2b38', 'l3b38'], level: 3 },
     { id: 'l2p37', title: 'How Big a Lake You Need', subtitle: 'Energy is weight times height, and gravity turns out to be a very weak store', discipline: 'physics', bigIdea: 37, bigIdeaTitle: 'How Do We Store Energy for Later?', icon: '⛰️', accentColor: 'indigo', crossLinks: ['p37', 'l2c37'], level: 2 },
     { id: 'l2c37', title: 'What a Battery Label Means', subtitle: 'The big number is charge, and only charge times voltage is energy', discipline: 'chemistry', bigIdea: 37, bigIdeaTitle: 'How Do We Store Energy for Later?', icon: '🔋', accentColor: 'emerald', crossLinks: ['c37', 'l2p37'], level: 2 },
     { id: 'l2b37', title: "The Body's Two Fuel Stores", subtitle: 'Glycogen is stored with three times its weight in water, so fat wins by 8.5', discipline: 'biology', bigIdea: 37, bigIdeaTitle: 'How Do We Store Energy for Later?', icon: '🍞', accentColor: 'rose', crossLinks: ['b37', 'l2c37'], level: 2 },

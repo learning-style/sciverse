@@ -508,6 +508,7 @@ UNITLESS_OK = {
     'L3C18ExponentLab.tsx': 'b is an exponent',
     'L3C22LadderLab.tsx': 'n numbers the rungs',
     'L3P25MapLab.tsx': 'a slope of one quantity against itself',
+    'L2C38SensorLab.tsx': 'cut-off nm over wavelength nm -- the units cancel, which is\n                           the whole reason the lesson needs no constant',
 }
 
 
