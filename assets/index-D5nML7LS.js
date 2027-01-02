@@ -30457,7 +30457,7 @@ So Level 2's answer was the first half. It said a tiny change becomes a big effe
 - And buffering is **not luck**. A lineage with g above 1 does not have a risk, it has a **schedule** -- so every network alive today has g below 1, because the ones above it are not here to be studied
 - Which turns B25's question around: **in living things, tiny changes usually cannot cause big effects, and that is not an accident.** The ones that do are what a network has failed to buffer
 - **The three disciplines gave one answer.** A **slope**, a count of **carriers**, a count of **genes** -- and the same dividing line at **1**, with **1/(1 - multiplier)** accelerating into it. **Level 2 said the effect is multiplied. Level 3 says the only question is whether the multiplier is above or below 1**
-- **Still standing:** g is an **average** over a network that is not uniform. Real networks have **hubs** where g is locally far higher, and those are exactly where the catastrophic mutations live -- so an average below 1 does **not** make every mutation safe, and *Antennapedia* is a hub. And g is not a fixed property: the same mutation can be silent in one environment and lethal in another, which one number cannot express.`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"discovery"}},options:[{id:"done",label:"Complete L3B25",nextNodeId:"complete"}]},complete:{id:"complete",speaker:"AI",content:`**Level 3 Complete -- How Can Tiny Changes Cause Big Effects?**
+- **Still standing:** g is an **average** over a network that is not uniform. Real networks have **hubs** where g is locally far higher, and those are exactly where the catastrophic mutations live -- so an average below 1 does **not** make every mutation safe, and *Antennapedia* -- L2B25's gene, the one that grows legs where a fly's antennae should be -- is a hub. And g is not a fixed property: the same mutation can be silent in one environment and lethal in another, which one number cannot express.`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"discovery"}},options:[{id:"done",label:"Complete L3B25",nextNodeId:"complete"}]},complete:{id:"complete",speaker:"AI",content:`**Level 3 Complete -- How Can Tiny Changes Cause Big Effects?**
 
 Level 2 found that the effect is multiplied. Level 3 found the number that decides whether the multiplying ever stops.
 
@@ -41270,7 +41270,7 @@ That is the general fact about storage rather than a fact about water. **A store
 
 The second thing is the pipe -- and the pipe costs twice what it looks like it costs.
 
-Water being pushed along a pipe loses pressure to it. Engineers measure that loss in the same units as the head itself, as a number of **metres of water**, exactly as L3P27 measured a swallow and L2P31 measured a water tower. At Dinorwig's full flow the pipe eats about **25 metres**.
+Water being pushed along a pipe loses pressure to it. Engineers measure that loss in the same units as the head itself, as a number of **metres of water**, exactly as L3P27 measured a swallow and L2P31 measured a water tower. At **Dinorwig** -- the real pumped store L2P37 sized, built inside a slate mountain in north Wales -- the pipe eats about **25 metres** at full flow.
 
 Now be careful about which way it points, because this is where the factor of two hides.
 
@@ -41343,13 +41343,13 @@ So *site it for the drop* was not only advice about volume. **The height is puni
 
 Things worth doing:
 
-- Start at **100%** power and a **500 m** drop: the two bars read **525** and **475**, and the round trip is **81.7%**. Dinorwig
+- Start at **100%** power and a **500 m** drop: the two bars read **525** and **475**, and the round trip is **81.7%**. That is Dinorwig, the Welsh store L2P37 sized
 - Pull the power dial down to **50%** and watch the dark slice shrink to a quarter of itself. The round trip climbs to **88.0%**. **Half the output buys six points**
 - Take the power to its lowest, **10%**. The slice is almost gone and the round trip is **90.2%** -- and it stops there, because the two machines are the ceiling and no amount of gentleness gets past them
 - Now hold the power at **100%** and drag the drop dial down to **100 m**. The slice is the same size on the screen, but the bars it is a share of have shrunk -- round trip **54.2%**
 - Find where a store stops being worth building. At **100%** power the round trip passes **75%** at a drop of **275 m**, and below that it falls away fast`,onEnterAction:{type:"SET_VISUAL",payload:{phase:"explore"}},options:[{id:"cp",label:"Checkpoint",nextNodeId:"checkpoint"}]},checkpoint:{id:"checkpoint",speaker:"AI",content:`**The upper lake is not a fixed height. It empties as the store runs.**
 
-At Dinorwig the surface falls about **33 metres** between full and empty, out of a 500 metre drop.
+At Dinorwig the upper lake's surface falls about **33 metres** between full and empty, out of a 500 metre drop.
 
 It is tempting to argue that this hardly matters -- 33 out of 500 is under 7%, and the store is already accepting an 18% round-trip loss.
 
