@@ -2251,6 +2251,37 @@ finding, and shortening two footers took the readability backlog from 340 to 337
 **A string that duplicates the geometry is the cheapest one to cut**, and it is usually
 the one a reader was tripping over.
 
+**A gauge end is a scale marking, not a teaching slot -- and the rule below needs that
+qualification or it produces the opposite of clarity.** A reader looked at L3P37's bar
+reading `54%: half lost` against `90%: the machines` and asked the only question
+available: *what is the % and what is the connection with the word?* Both glosses are
+true and neither can be decoded without having read the lesson -- 54% returned is 46%
+lost, which is "about half" only after a subtraction, and "the machines" is three words
+standing in for a paragraph about two conversions at 95%. They then said something
+sharper: **"you have a tendency to write more than needed which adds to confusion, not
+clarity. I see a pattern."**
+
+They were right, and it was measurable. Of the twelve gauges in Big Ideas 36 and 37,
+**seven had the shape `<number>: <gloss>` and five had `<number><unit> <noun>`** -- and
+the five were exactly the ones no reader had ever queried. The working shape is the
+plain one:
+
+| | |
+|---|---|
+| works | `0 colonies` / `60 colonies`, `0 mg/L added` / `6.5 mg/L added`, `0% alive` / `100% alive` |
+| does not | `54%: half lost`, `10%: nothing is`, `1.2 Wh: under an AA`, `bacteria only` |
+
+All seven were rewritten to number, unit, noun -- `54% back` / `90% back`, `0% lithium` /
+`10% lithium`, `1 of 4 germs` / `3 of 4 germs` -- and every pair came in at 16 to 31
+characters against the 33 budget, so the plain version is **shorter** as well as clearer.
+
+**So the verdict belongs at the ends only where the direction is genuinely not obvious.**
+An echo is such a case: L3B22's `faint: you see deeper` against `total: no scan` earns
+its words because a reader cannot guess that faint is the good end. A percentage returned,
+a share alive, a count of colonies -- these carry their own direction, and a gloss on them
+is noise wearing a teacher's hat. **Where the reader can tell which end is better by
+looking at the number, say only what the number is.**
+
 **A gauge must say what is good, not just how big.** "Reflects 99.90%" tells a
 visual-only learner nothing about whether that is success or failure -- and in
 L3B22 it is failure, because nothing gets past and there is no scan, while the

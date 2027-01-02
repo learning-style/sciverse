@@ -137,7 +137,7 @@ export const L2C36TankLab = ({ state, onStateChange }: Props) => {
         return {
             meter: {
                 fraction: Math.max(0, Math.min(1, dose / MAX_DOSE)),
-                caption: 'Chlorine the Works Must Add',
+                caption: 'Chlorine to Add',
                 low: '0 mg/L added',
                 high: '6.5 mg/L added',
                 stops: [LEFT, '#fcd34d', EATEN] as [string, string, string],

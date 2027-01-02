@@ -140,8 +140,8 @@ export const L2C37CellLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, wh / 400)),
                 caption: 'Energy on the Label',
-                low: '1.2 Wh: under an AA',
-                high: '400 Wh: a car',
+                low: '1.2 Wh stored',
+                high: '400 Wh stored',
                 stops: ['#a7f3d0', '#34d399', CELL] as [string, string, string],
             },
             note: 'A battery with the two numbers that are printed on every label, and '

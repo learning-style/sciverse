@@ -150,8 +150,8 @@ export const L3P37PipeLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, (trip - 50) / 42)),
                 caption: 'Electricity Returned',
-                low: '54%: half lost',
-                high: '90%: the machines',
+                low: '54% back',
+                high: '90% back',
                 stops: [LOSS, '#fcd34d', GOOD] as [string, string, string],
             },
             note: 'The two lakes and the pipe between them, with the head paid going up and '
