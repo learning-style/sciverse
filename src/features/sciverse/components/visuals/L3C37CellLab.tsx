@@ -131,8 +131,8 @@ export const L3C37CellLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, share / 10)),
                 caption: 'How Much Is Lithium',
-                low: '0% lithium',
-                high: '10% lithium',
+                low: '0%',
+                high: '10%',
                 stops: [MUTED, '#fda4af', LITH] as [string, string, string],
             },
             note: 'A lithium cell drawn as a bar of its parts: the lithium that '

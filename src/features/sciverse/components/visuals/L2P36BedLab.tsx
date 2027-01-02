@@ -138,8 +138,8 @@ export const L2P36BedLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, area / 62500)),
                 caption: 'Filter Bed the Town Needs',
-                low: '0 m² of bed',
-                high: '62,500 m² of bed',
+                low: '0 m²',
+                high: '62,500 m²',
                 stops: [COURT_INK, '#fcd34d', BED] as [string, string, string],
             },
             note: 'A water plant’s filter bed seen from above, drawn to scale on the '

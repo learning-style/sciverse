@@ -741,11 +741,21 @@ def check(path):
                          + (txt[:46] if txt else '?'))
             break
 
-    # 10: the gauge's ends must say what they mean
+    # 10: the gauge's CAPTION AND ENDS TOGETHER must say what the bar means -- and
+    # together is the operative word. A reader asked why L3P37's ends read '54% back'
+    # under a caption reading 'Electricity Returned', and was right: the caption has
+    # already named the quantity, so repeating it at both ends is the same
+    # over-writing that made '54%: half lost' unreadable, one layer down. A bare
+    # value is correct where the caption names the thing; it is only a defect where
+    # NEITHER does.
     ends = gauge_ends(src)
-    if ends and not says_what_it_means(ends[0]) and not says_what_it_means(ends[1]):
-        probs.append('gauge ends say only how big, not what they mean: '
-                     + str(ends[0]) + ' .. ' + str(ends[1]))
+    cm = re.search(r"caption:\s*'([^']*)'", src)
+    cap = cm.group(1) if cm else ''
+    cap_names = bool(re.search(r'[A-Za-z]{3,}', UNIT_WORDS.sub('', cap)))
+    if (ends and not cap_names
+            and not says_what_it_means(ends[0]) and not says_what_it_means(ends[1])):
+        probs.append('neither the caption nor the gauge ends say what the bar is: '
+                     + repr(cap) + ' / ' + str(ends[0]) + ' .. ' + str(ends[1]))
     return probs, len(labels), shapes
 
 
@@ -811,6 +821,13 @@ def selftest():
          says_what_it_means("MAX_CM + ' cm'"), False)
     want('a worded end counts', says_what_it_means("'faint: you see deeper'"), True)
     want('a worded end with a unit counts', says_what_it_means("'25 cm deep'"), True)
+    # A caption that names the quantity makes a bare end correct rather than lazy:
+    # 'Electricity Returned' + '54%' says it once, which is what a reader asked for.
+    # The defect is only when NEITHER names it.
+    want('a caption that names the quantity',
+         bool(re.search(r'[A-Za-z]{3,}', UNIT_WORDS.sub('', 'Electricity Returned'))), True)
+    want('a caption of only units names nothing',
+         bool(re.search(r'[A-Za-z]{3,}', UNIT_WORDS.sub('', 'mg/L'))), False)
 
     # The label counter used `[^,]+` for the first argument, so it stopped inside
     # `toFixed(1)` and saw nothing behind a ternary -- both ordinary ways to write a

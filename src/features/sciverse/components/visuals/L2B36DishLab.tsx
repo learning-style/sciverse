@@ -137,8 +137,8 @@ export const L2B36DishLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, Math.min(dots, TNTC) / TNTC)),
                 caption: 'Colonies on the Filter',
-                low: '0 colonies',
-                high: '60 colonies',
+                low: '0',
+                high: '60',
                 stops: [OK, '#fcd34d', GERM] as [string, string, string],
             },
             note: 'The dish on the bench the next morning: the round filter lying on '

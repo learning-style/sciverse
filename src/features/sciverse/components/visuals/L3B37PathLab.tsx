@@ -165,8 +165,8 @@ export const L3B37PathLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, fromFat / pace)),
                 caption: 'Share the Fat Supplies',
-                low: '9% from fat',
-                high: '100% from fat',
+                low: '9%',
+                high: '100%',
                 stops: [GLY, '#fcd34d', GOOD] as [string, string, string],
             },
             note: 'The journey a fatty acid makes from fat tissue to a working muscle, '

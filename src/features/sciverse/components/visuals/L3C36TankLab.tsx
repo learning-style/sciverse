@@ -213,8 +213,8 @@ export const L3C36TankLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, (cleared - 1) / 2)),
                 caption: 'Germs the Tank Clears',
-                low: '1 of 4 germs',
-                high: '3 of 4 germs',
+                low: '1 of 4',
+                high: '3 of 4',
                 stops: ['#b45309', '#fcd34d', '#047857'] as [string, string, string],
             },
             note: 'A contact tank seen from above, with the water folded back and forth '

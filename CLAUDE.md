@@ -2275,6 +2275,21 @@ All seven were rewritten to number, unit, noun -- `54% back` / `90% back`, `0% l
 `10% lithium`, `1 of 4 germs` / `3 of 4 germs` -- and every pair came in at 16 to 31
 characters against the 33 budget, so the plain version is **shorter** as well as clearer.
 
+**And the same reader immediately found the next layer of it: the caption had already
+said the word.** `54% back` sits under a caption reading **Electricity Returned** -- so
+*back* is the quantity named twice, in a slot 33 characters wide. *"54% is enough. 90% is
+enough."* Checking the other eleven, **every single one repeated its caption at both
+ends**: `0 colonies` under *Colonies on the Filter*, `0% alive` under *How Much of the
+Clump Is Alive*, `50 m³ made` under *Water Made in One Run*. All twelve are now the value
+and its unit alone, and the pairs fell from 16-31 characters to **3-17**.
+
+**The rule is that the caption and the ends must name the quantity ONCE, between them.**
+`check-visual`'s end-label check was demanding a word at the ends regardless of the
+caption, which is what put the duplication there -- it now accepts a bare value when the
+caption names the thing, and reports only when **neither** does. Both directions are
+pinned in `--selftest`, and the corpus returns to its standing count with nothing else
+quieted. **A checker that enforces half a rule will enforce it in the wrong half.**
+
 **So the verdict belongs at the ends only where the direction is genuinely not obvious.**
 An echo is such a case: L3B22's `faint: you see deeper` against `total: no scan` earns
 its words because a reader cannot guess that faint is the good end. A percentage returned,

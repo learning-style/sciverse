@@ -122,8 +122,8 @@ export const L2B37StoresLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, (fatKj / glyKj - 10) / 120)),
                 caption: 'Fat Against Glycogen',
-                low: '22x the glycogen',
-                high: '130x the glycogen',
+                low: '22x',
+                high: '130x',
                 stops: ['#fde68a', '#fbbf24', FAT] as [string, string, string],
             },
             note: 'The two stores drawn as the body actually carries them, on one scale '

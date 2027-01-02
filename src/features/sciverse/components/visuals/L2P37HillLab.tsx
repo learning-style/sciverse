@@ -152,8 +152,8 @@ export const L2P37HillLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, kwh / 13611000)),
                 caption: 'Energy in the Upper Lake',
-                low: '0.005 GWh stored',
-                high: '13.6 GWh stored',
+                low: '0.005 GWh',
+                high: '13.6 GWh',
                 stops: ['#bae6fd', '#38bdf8', WATER] as [string, string, string],
             },
             note: 'A hill with a lake on top of it, and the lower lake the water is pumped '

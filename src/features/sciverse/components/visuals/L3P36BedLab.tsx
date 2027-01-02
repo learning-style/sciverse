@@ -174,8 +174,8 @@ export const L3P36BedLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, (vol - 50) / 250)),
                 caption: 'Water Made in One Run',
-                low: '50 m³ made',
-                high: '300 m³ made',
+                low: '50 m³',
+                high: '300 m³',
                 stops: ['#b45309', '#fcd34d', WATER] as [string, string, string],
             },
             note: 'A filter bed cut down the middle at the end of a run -- the working '

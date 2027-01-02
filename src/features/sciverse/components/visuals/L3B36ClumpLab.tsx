@@ -158,8 +158,8 @@ export const L3B36ClumpLab = ({ state, onStateChange }: Props) => {
             meter: {
                 fraction: Math.max(0, Math.min(1, alive / Math.max(1, cells))),
                 caption: 'How Much of the Clump Is Alive',
-                low: '0% alive',
-                high: '100% alive',
+                low: '0%',
+                high: '100%',
                 stops: ['#15803d', '#fcd34d', ALIVE] as [string, string, string],
             },
             note: 'One speck of river grit magnified, with the bacteria attached to it '
